@@ -501,7 +501,7 @@
     <div class="story">
         <div class="story-label">Background</div>
         <div class="story-title">왜 이 프로젝트를 시작했나?</div>
-        <div class="story-text">Python 자동화·Streamlit 경험은 있었지만 <strong>OCR · Elasticsearch · Document Parser · RAG</strong>는 직접 다뤄본 적이 없었습니다. 실무 엔터프라이즈 검색의 핵심 4가지인데, 튜토리얼만으로는 "왜 이렇게 설계하는지"가 잡히지 않았습니다.</div>
+        <div class="story-text">Python 자동화·Streamlit 경험은 있었지만 <strong>OCR · Elasticsearch · Document Parser · RAG</strong>는 직접 다뤄본 적이 없었습니다.<br> 실무 엔터프라이즈 검색의 핵심 4가지인데, 튜토리얼만으로는 "왜 이렇게 설계하는지"가 잡히지 않았습니다.</div>
         <div class="sh warn"><p><strong>문제:</strong> 사내 문서(PDF·Word·Excel·이미지…)는 포맷·스캔·한글이 뒤섞여 그냥은 검색되지 않음. 상용 LLM/OCR은 비용·데이터 유출 부담.</p></div>
         <div class="sh"><p><strong>해결:</strong> 파싱 → OCR → 임베딩 → 하이브리드 검색 → RAG 답변까지 <strong>전 구간 로컬·무료</strong>로 직접 구축. 빈 디렉터리에서 Sprint 단위로.</p></div>
     </div>
@@ -509,7 +509,18 @@
     <div class="story">
         <div class="story-label">Service Depth</div>
         <div class="story-title">색인 → 검색 → AI 답변 파이프라인</div>
-        <div class="carousel-slide-frame" style="max-width:860px;margin:0 auto 1.6rem"><img src="screenshots/doxa_card.png" alt="DoXA 개요"></div>
+        <div class="carousel" id="doxa-carousel">
+            <div class="carousel-track">
+                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/doxa_01_dashboard.png" alt="DoXA 대시보드"></div><div class="gi-cap"><strong>대시보드</strong> — 문서 수·청크 수·형식 분포(도넛)·누적 추이·최근 저장 파일을 한눈에(API·ES·Ollama 상태 표시)</div></div>
+                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/doxa_02_search.png" alt="검색 화면"></div><div class="gi-cap"><strong>검색</strong> — 스마트(의미)·키워드(BM25) 하이브리드. 검색어가 든 문장 발췌 + 파일명 목록, 미리보기로 문서 전체 확인</div></div>
+                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/doxa_03_documents.png" alt="문서 목록"></div><div class="gi-cap"><strong>문서 목록</strong> — 색인 문서 목록·미리보기·삭제/복구(내용 중복 자동 제거) · 개인정보라 파일명은 마스킹</div></div>
+                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/doxa_04_chatbot.png" alt="AI 도우미 챗봇"></div><div class="gi-cap"><strong>AI 도우미</strong> — 우측 하단 플로팅 챗봇 창. 문서를 근거로 질문에 답변</div></div>
+                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/doxa_05_chat.png" alt="RAG 답변"></div><div class="gi-cap"><strong>RAG 답변</strong> — 질문에 문서 근거로 번호 목록 답변 + 관련 파일·근거 접기(로컬 LLM qwen2.5:7b)</div></div>
+            </div>
+            <button class="carousel-btn carousel-prev" aria-label="이전 슬라이드" onclick="slideCarousel('doxa-carousel',-1)">&#8249;</button>
+            <button class="carousel-btn carousel-next" aria-label="다음 슬라이드" onclick="slideCarousel('doxa-carousel',1)">&#8250;</button>
+            <div class="carousel-thumbs" id="doxa-carousel-thumbs"></div>
+        </div>
         <div class="fcards">
             <div class="fc c1"><div class="fct">10개 포맷 파서 + OCR</div><ul><li>PDF·Word·PPT·Excel·CSV·MD·TXT·HWP·Jupyter·이미지</li><li>스캔/이미지는 Tesseract OCR(흑백·대비·업스케일 전처리로 인식률↑)</li></ul></div>
             <div class="fc c1"><div class="fct">하이브리드 검색</div><ul><li>BM25(키워드) + 벡터(의미) RRF 결합</li><li>한글 형태소(nori)로 "매출은 → 매출" 매칭</li></ul></div>
