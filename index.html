@@ -133,32 +133,31 @@
     <div class="sec-label reveal" style="margin-top:3rem">Side Projects</div>
     <div class="sec-title reveal">개인 프로젝트</div>
     <div class="cg">
+        <div class="cd reveal" onclick="go('pdoxa')">
+            <div class="ci"><img src="screenshots/doxa_card.png" alt="DoXA Enterprise AI Search"></div>
+            <div class="cb">
+                <div class="cn">PROJECT 01</div>
+                <div class="ct">DoXA — Enterprise AI Search</div>
+                <div class="cdesc">사내 문서(10개 포맷)를 OCR·임베딩해 검색 + RAG AI 답변. <br>전 구간 로컬·비용 0.</div>
+                <div class="ctags"><span class="ctag">FastAPI</span><span class="ctag">Elasticsearch</span><span class="ctag">RAG</span><span class="ctag">Ollama</span></div>
+            </div>
+        </div>
         <div class="cd reveal" onclick="go('p1')">
             <div class="ci"><img src="screenshots/fintech_dashboard.png"></div>
             <div class="cb">
-                <div class="cn">PROJECT 01</div>
+                <div class="cn">PROJECT 02</div>
                 <div class="ct">Fintech Intelligence</div>
                 <div class="cdesc">흩어진 데이터를 한눈에. <br>4개 탭 대시보드 + 시나리오 시뮬레이터로 의사결정 지원.</div>
                 <div class="ctags"><span class="ctag">Python</span><span class="ctag">DuckDB</span><span class="ctag">Streamlit</span><span class="ctag">n8n</span></div>
             </div>
         </div>
-        <div class="cd reveal" onclick="go('p2')">
-            <span class="cd-live"><span class="live-dot"></span>LIVE</span>
-            <div class="ci"><img src="screenshots/beauty_card.png"></div>
-            <div class="cb">
-                <div class="cn">PROJECT 02</div>
-                <div class="ct">Beauty AI Analyze</div>
-                <div class="cdesc">10만원짜리 퍼스널컬러 컨설팅을 AI로. <br>실서비스 운영 중, 비용 $0.</div>
-                <div class="ctags"><span class="ctag">FastAPI</span><span class="ctag">Gemini API</span><span class="ctag">Supabase</span><span class="ctag">Render</span></div>
-            </div>
-        </div>
-        <div class="cd reveal" onclick="go('p3')">
-            <div class="ci"><img src="screenshots/pet_card.png"></div>
+        <div class="cd reveal" onclick="go('p6')">
+            <div class="ci"><img src="screenshots/jobmate_card.jpg" alt="JobMate AI 채용공고 수집"></div>
             <div class="cb">
                 <div class="cn">PROJECT 03</div>
-                <div class="ct">Raising Pet</div>
-                <div class="cdesc">"아무리 잘해도 결국 죽는" 킹받는 펫 게임. <br>바이럴 설계 + 26개 테스트.</div>
-                <div class="ctags"><span class="ctag">Python</span><span class="ctag">JavaScript</span><span class="ctag">SVG</span><span class="ctag">pytest</span></div>
+                <div class="ct">JobMate AI</div>
+                <div class="cdesc">채용공고 URL → AI 파싱 → Google Sheets 저장 → 마감 Slack 알림 자동화.</div>
+                <div class="ctags"><span class="ctag">Gemini API</span><span class="ctag">Playwright</span><span class="ctag">Sheets API</span><span class="ctag">cron</span></div>
             </div>
         </div>
         <div class="cd reveal" onclick="go('p4')">
@@ -179,13 +178,23 @@
                 <div class="ctags"><span class="ctag">PyTorch</span><span class="ctag">LSTM</span><span class="ctag">FastAPI</span><span class="ctag">Streamlit</span></div>
             </div>
         </div>
-        <div class="cd reveal" onclick="go('p6')">
-            <div class="ci"><img src="screenshots/jobmate_card.jpg" alt="JobMate AI 채용공고 수집"></div>
+        <div class="cd reveal" onclick="go('p2')">
+            <span class="cd-live"><span class="live-dot"></span>LIVE</span>
+            <div class="ci"><img src="screenshots/beauty_card.png"></div>
             <div class="cb">
                 <div class="cn">PROJECT 06</div>
-                <div class="ct">JobMate AI</div>
-                <div class="cdesc">채용공고 URL → AI 파싱 → Google Sheets 저장 → 마감 Slack 알림 자동화.</div>
-                <div class="ctags"><span class="ctag">Gemini API</span><span class="ctag">Playwright</span><span class="ctag">Sheets API</span><span class="ctag">cron</span></div>
+                <div class="ct">Beauty AI Analyze</div>
+                <div class="cdesc">10만원짜리 퍼스널컬러 컨설팅을 AI로. <br>실서비스 운영 중, 비용 $0.</div>
+                <div class="ctags"><span class="ctag">FastAPI</span><span class="ctag">Gemini API</span><span class="ctag">Supabase</span><span class="ctag">Render</span></div>
+            </div>
+        </div>
+        <div class="cd reveal" onclick="go('p3')">
+            <div class="ci"><img src="screenshots/pet_card.png"></div>
+            <div class="cb">
+                <div class="cn">PROJECT 07</div>
+                <div class="ct">Raising Pet</div>
+                <div class="cdesc">"아무리 잘해도 결국 죽는" 킹받는 펫 게임. <br>바이럴 설계 + 26개 테스트.</div>
+                <div class="ctags"><span class="ctag">Python</span><span class="ctag">JavaScript</span><span class="ctag">SVG</span><span class="ctag">pytest</span></div>
             </div>
         </div>
     </div>
@@ -483,11 +492,63 @@
 </div>
 </div>
 
+<!-- ═══ PROJECT 01 · DoXA ═══ -->
+<div class="page" id="page-pdoxa">
+<div class="container" style="padding:3rem 2rem">
+    <button class="back" onclick="go('landing')">← 돌아가기</button>
+    <div class="ph"><div class="pn">01</div><div class="pt">DoXA — Enterprise AI Search</div><div class="ps">사내 문서 검색 + RAG AI 답변 시스템 · 전 구간 로컬·비용 0 · 개인 프로젝트</div></div>
+
+    <div class="story">
+        <div class="story-label">Background</div>
+        <div class="story-title">왜 이 프로젝트를 시작했나?</div>
+        <div class="story-text">Python 자동화·Streamlit 경험은 있었지만 <strong>OCR · Elasticsearch · Document Parser · RAG</strong>는 직접 다뤄본 적이 없었습니다. 실무 엔터프라이즈 검색의 핵심 4가지인데, 튜토리얼만으로는 "왜 이렇게 설계하는지"가 잡히지 않았습니다.</div>
+        <div class="sh warn"><p><strong>문제:</strong> 사내 문서(PDF·Word·Excel·이미지…)는 포맷·스캔·한글이 뒤섞여 그냥은 검색되지 않음. 상용 LLM/OCR은 비용·데이터 유출 부담.</p></div>
+        <div class="sh"><p><strong>해결:</strong> 파싱 → OCR → 임베딩 → 하이브리드 검색 → RAG 답변까지 <strong>전 구간 로컬·무료</strong>로 직접 구축. 빈 디렉터리에서 Sprint 단위로.</p></div>
+    </div>
+
+    <div class="story">
+        <div class="story-label">Service Depth</div>
+        <div class="story-title">색인 → 검색 → AI 답변 파이프라인</div>
+        <div class="carousel-slide-frame" style="max-width:860px;margin:0 auto 1.6rem"><img src="screenshots/doxa_card.png" alt="DoXA 개요"></div>
+        <div class="fcards">
+            <div class="fc c1"><div class="fct">10개 포맷 파서 + OCR</div><ul><li>PDF·Word·PPT·Excel·CSV·MD·TXT·HWP·Jupyter·이미지</li><li>스캔/이미지는 Tesseract OCR(흑백·대비·업스케일 전처리로 인식률↑)</li></ul></div>
+            <div class="fc c1"><div class="fct">하이브리드 검색</div><ul><li>BM25(키워드) + 벡터(의미) RRF 결합</li><li>한글 형태소(nori)로 "매출은 → 매출" 매칭</li></ul></div>
+            <div class="fc c1"><div class="fct">RAG 챗봇</div><ul><li>문서 근거로 답변 + 출처 · 파일 개수/목록 질의</li><li>로컬 LLM(Ollama qwen2.5)</li></ul></div>
+            <div class="fc c1"><div class="fct">운영 편의</div><ul><li>폴더 자동 색인(증분·삭제 동기화·내용 중복 방지)</li><li>대시보드 · 로그인 · 문서 삭제/복구</li></ul></div>
+        </div>
+    </div>
+
+    <div class="story">
+        <div class="story-label">Results</div>
+        <div class="story-title">핵심 성과</div>
+        <div class="fcards">
+            <div class="fc c2"><div class="fct">정량적</div><ul><li>실문서 <span class="stat" data-count="130" data-suffix="+">130+</span>건 색인(10개 포맷)</li><li>OCR 전처리로 '매 출' → '매출' 인식률 개선</li><li>내용(md5) 기반 중복 자동 제거</li></ul></div>
+            <div class="fc c2"><div class="fct">엔지니어링</div><ul><li>Clean Architecture · 타입/Pydantic · 예외/로깅</li><li>pytest <span class="stat" data-count="45">45</span> · 멀티에이전트 코드리뷰 반영</li><li>Docker · nori 커스텀 Elasticsearch 이미지</li></ul></div>
+        </div>
+    </div>
+
+    <div class="story">
+        <div class="story-label">Decisions</div>
+        <div class="story-title">기술 선택 · 트레이드오프</div>
+        <div class="sh">
+            <ul class="dlist">
+                <li><strong>전 구간 로컬·무료 스택</strong> — 비용 0·데이터 외부유출 0(온프레미스). 임베딩 ko-sroberta, LLM Ollama, OCR Tesseract, 검색 Elasticsearch 모두 로컬.</li>
+                <li><strong>작은 LLM 한계 → qwen2.5:7b 전환</strong> — 3b는 성과/실적 질문에서 청크를 그대로 덤프. 7b로 지시준수·요약 품질 확보(비교 검증), 3b는 옵션으로 유지.</li>
+                <li><strong>OCR 깨짐(낱글자·저해상도) 정면 대응</strong> — 흑백·대비·업스케일 전처리 + 300dpi + '다 운 로 드 → 다운로드' 후처리로 스캔 인식률 개선.</li>
+                <li><strong>내용 해시 기반 중복 방지</strong> — 파일명이 같아도 내용 다르면 유지, 이름 달라도 내용 같으면 스킵(md5). 실무형 폴더 색인 노이즈 제거.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="tb"><span class="tl">Tech</span><span class="sk">FastAPI</span><span class="sk">Streamlit</span><span class="sk">Elasticsearch</span><span class="sk">ko-sroberta</span><span class="sk">Ollama</span><span class="sk">Tesseract</span><span class="sk">PyMuPDF</span><span class="sk">Docker</span></div>
+    <div class="future"><div class="future-title">향후 계획</div><ul><li>Docker Compose 전체 통합 + 로깅/모니터링</li><li>표 인식(PaddleOCR)·페이지 레이아웃 분석</li><li>재랭킹(reranker)으로 검색 정밀도 향상</li><li>실제 UI 스크린샷으로 카드·상세 이미지 교체(현재 목업)</li></ul></div>
+</div>
+</div>
+
 <!-- ═══ PROJECT 1 ═══ -->
 <div class="page" id="page-p1">
 <div class="container" style="padding:3rem 2rem">
     <button class="back" onclick="go('landing')">← 돌아가기</button>
-    <div class="ph"><div class="pn">01</div><div class="pt">Fintech Intelligence</div><div class="ps">소규모 핀테크 경영 인텔리전스 시스템</div></div>
+    <div class="ph"><div class="pn">02</div><div class="pt">Fintech Intelligence</div><div class="ps">소규모 핀테크 경영 인텔리전스 시스템</div></div>
 
     <div class="story">
         <div class="story-label">Background</div>
@@ -550,7 +611,7 @@
 <div class="page" id="page-p2">
 <div class="container" style="padding:3rem 2rem">
     <button class="back" onclick="go('landing')">← 돌아가기</button>
-    <div class="ph"><div class="pn">02</div><div class="pt">Beauty AI Analyze</div><div class="ps">AI 퍼스널컬러 분석 — <a href="https://beauty-ai-analyze.onrender.com" target="_blank" rel="noopener noreferrer">Live Service</a></div></div>
+    <div class="ph"><div class="pn">06</div><div class="pt">Beauty AI Analyze</div><div class="ps">AI 퍼스널컬러 분석 — <a href="https://beauty-ai-analyze.onrender.com" target="_blank" rel="noopener noreferrer">Live Service</a></div></div>
 
     <div class="story">
         <div class="story-label">Background</div>
@@ -620,7 +681,7 @@
 <div class="page" id="page-p3">
 <div class="container" style="padding:3rem 2rem">
     <button class="back" onclick="go('landing')">← 돌아가기</button>
-    <div class="ph"><div class="pn">03</div><div class="pt">Raising Pet</div><div class="ps">"아무리 잘해도 결국 죽는" 킹받는 펫 키우기 게임</div></div>
+    <div class="ph"><div class="pn">07</div><div class="pt">Raising Pet</div><div class="ps">"아무리 잘해도 결국 죽는" 킹받는 펫 키우기 게임</div></div>
 
     <div class="story">
         <div class="story-label">Background</div>
@@ -787,7 +848,7 @@
 <div class="page" id="page-p6">
 <div class="container" style="padding:3rem 2rem">
     <button class="back" onclick="go('landing')">← 돌아가기</button>
-    <div class="ph"><div class="pn">06</div><div class="pt">JobMate AI</div><div class="ps">채용공고 자동 정리·마감 알림 도구 · 개인 프로젝트</div></div>
+    <div class="ph"><div class="pn">03</div><div class="pt">JobMate AI</div><div class="ps">채용공고 자동 정리·마감 알림 도구 · 개인 프로젝트</div></div>
     <div class="story">
         <div class="story-label">Background</div>
         <div class="story-title">왜 이 프로젝트를 시작했나?</div>
