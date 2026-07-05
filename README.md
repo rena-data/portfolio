@@ -20,12 +20,13 @@ AX 엔지니어 · AI 자동화 포트폴리오 (웹 버전)
 
 | # | 프로젝트 | 설명 | 기술 |
 |---|---------|------|------|
-| 01 | **Fintech Intelligence** | 소규모 핀테크 경영 인텔리전스 시스템 (MVP) | Python, DuckDB, Streamlit, n8n |
-| 02 | **Beauty AI Analyze** | AI 퍼스널컬러 분석 & 뷰티/패션 추천 ([Live](https://beauty-ai-analyze.onrender.com)) | FastAPI, Gemini API, Supabase, Kakao SDK |
-| 03 | **Raising Pet** | 상태 머신 기반 펫 키우기 게임 (MVP) | Python, JavaScript, SVG, pytest |
+| 01 | **DoXA — Enterprise AI Search** | 사내 문서(10개 포맷) OCR·임베딩 → 하이브리드 검색 + RAG 답변. 전 구간 로컬·비용 0 · 문서 3회 코드리뷰 반영 · CI | FastAPI, Elasticsearch(nori), ko-sroberta, cross-encoder 재랭킹, Ollama(qwen2.5), Tesseract, Docker Compose |
+| 02 | **Fintech Intelligence** | 소규모 핀테크 경영 인텔리전스 시스템 (MVP) | Python, DuckDB, Streamlit, n8n |
+| 03 | **JobMate AI** | 채용공고 URL → AI 파싱 → Google Sheets 저장 → 마감 Slack 알림 | Python, Streamlit, Playwright, Gemini API, Sheets API, Slack, cron |
 | 04 | **Fin Scraper** | 국내 전종목(4,000+) HTTP 크롤링 + 투자지표 스크리닝 (KRX 차단 → 네이버 금융 피벗) | Python, requests, BeautifulSoup, PyCryptodome |
 | 05 | **Stock Signal AI** | 반도체 7종목 LSTM 매매신호 예측 + 백테스트·리스크관리 (학습용) | PyTorch, LSTM, FastAPI, Streamlit |
-| 06 | **JobMate AI** | 채용공고 URL → AI 파싱 → Google Sheets 저장 → 마감 Slack 알림 | Python, Streamlit, Playwright, Gemini API, Sheets API, Slack, cron |
+| 06 | **Beauty AI Analyze** | AI 퍼스널컬러 분석 & 뷰티/패션 추천 ([Live](https://beauty-ai-analyze.onrender.com)) | FastAPI, Gemini API, Supabase, Kakao SDK |
+| 07 | **Raising Pet** | 상태 머신 기반 펫 키우기 게임 (MVP) | Python, JavaScript, SVG, pytest |
 
 ## Bootcamp Projects
 
@@ -50,9 +51,12 @@ AX 엔지니어 · AI 자동화 포트폴리오 (웹 버전)
 web/
 ├── index.html          # 메인 SPA (랜딩 + About + Work/프로젝트 상세)
 ├── styles.css          # 전체 스타일
-├── app.js              # 라우팅·인터랙션 (타이핑·양방향 스크롤 등장·카운트업·스킬바·캐러셀·진행바)
+├── app.js              # 라우팅·인터랙션 (타이핑·양방향 스크롤 등장·카운트업·스킬바·캐러셀·진행바·카드 키보드 접근성)
+├── Code.gs             # 문의 폼 백엔드 (Google Apps Script)
 ├── og-image.png        # OG 이미지
-└── screenshots/        # 스크린샷 (800x560 통일)
+├── lottie/             # Lottie 애니메이션 (hero · 문의 성공)
+├── docs/               # 설계 노트
+└── screenshots/        # 프로젝트 상세 스크린샷 (캐러셀 800×560)
 ```
 
 ## Contact
