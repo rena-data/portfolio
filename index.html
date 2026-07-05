@@ -523,7 +523,7 @@
         </div>
         <div class="fcards">
             <div class="fc c1"><div class="fct">10개 포맷 파서 + OCR</div><ul><li>PDF·Word·PPT·Excel·CSV·MD·TXT·HWP·Jupyter·이미지</li><li>스캔/이미지는 Tesseract OCR(흑백·대비·업스케일 전처리로 인식률↑)</li></ul></div>
-            <div class="fc c1"><div class="fct">하이브리드 검색</div><ul><li>BM25(키워드) + 벡터(의미) RRF 결합</li><li>한글 형태소(nori)로 "매출은 → 매출" 매칭</li></ul></div>
+            <div class="fc c1"><div class="fct">하이브리드 검색 + 재랭킹</div><ul><li>BM25(키워드) + 벡터(의미) RRF 결합, 한글 형태소(nori)</li><li>cross-encoder 재랭킹으로 상위 결과 정밀도↑</li></ul></div>
             <div class="fc c1"><div class="fct">RAG 챗봇</div><ul><li>문서 근거로 답변 + 출처 · 파일 개수/목록 질의</li><li>로컬 LLM(Ollama qwen2.5)</li></ul></div>
             <div class="fc c1"><div class="fct">운영 편의</div><ul><li>폴더 자동 색인(증분·삭제 동기화·내용 중복 방지)</li><li>대시보드 · 로그인 · 문서 삭제/복구</li></ul></div>
         </div>
@@ -534,7 +534,7 @@
         <div class="story-title">핵심 성과</div>
         <div class="fcards">
             <div class="fc c2"><div class="fct">정량적</div><ul><li>실문서 <span class="stat" data-count="130" data-suffix="+">130+</span>건 색인(10개 포맷)</li><li>OCR 전처리로 '매 출' → '매출' 인식률 개선</li><li>내용(md5) 기반 중복 자동 제거</li></ul></div>
-            <div class="fc c2"><div class="fct">엔지니어링</div><ul><li>Clean Architecture · 타입/Pydantic · 예외/로깅</li><li>pytest <span class="stat" data-count="45">45</span> · 멀티에이전트 코드리뷰 반영</li><li>Docker · nori 커스텀 Elasticsearch 이미지</li></ul></div>
+            <div class="fc c2"><div class="fct">엔지니어링</div><ul><li>Clean Architecture · 타입/Pydantic · 예외/로깅</li><li>pytest <span class="stat" data-count="55">55</span> · GitHub Actions CI · 멀티에이전트 코드리뷰</li><li>Docker Compose 풀스택(ES+Ollama+API+UI) · nori 커스텀 ES 이미지</li></ul></div>
         </div>
     </div>
 
@@ -550,8 +550,8 @@
             </ul>
         </div>
     </div>
-    <div class="tb"><span class="tl">Tech</span><span class="sk">FastAPI</span><span class="sk">Streamlit</span><span class="sk">Elasticsearch</span><span class="sk">ko-sroberta</span><span class="sk">Ollama</span><span class="sk">Tesseract</span><span class="sk">PyMuPDF</span><span class="sk">Docker</span></div>
-    <div class="future"><div class="future-title">향후 계획</div><ul><li>Docker Compose 전체 통합 + 로깅/모니터링</li><li>표 인식(PaddleOCR)·페이지 레이아웃 분석</li><li>재랭킹(reranker)으로 검색 정밀도 향상</li><li>실제 UI 스크린샷으로 카드·상세 이미지 교체(현재 목업)</li></ul></div>
+    <div class="tb"><span class="tl">Tech</span><span class="sk">FastAPI</span><span class="sk">Streamlit</span><span class="sk">Elasticsearch</span><span class="sk">ko-sroberta</span><span class="sk">cross-encoder</span><span class="sk">Ollama</span><span class="sk">Tesseract</span><span class="sk">PyMuPDF</span><span class="sk">Docker</span><span class="sk">GitHub Actions</span></div>
+    <div class="future"><div class="future-title">향후 계획</div><ul><li>스캔 문서 표 구조 인식(PaddleOCR PP-Structure)</li><li>검색 품질 평가 지표·A/B로 재랭킹 효과 정량화</li><li>권한 기반 문서 접근 제어(ACL)·SSO 연동</li></ul></div>
 </div>
 </div>
 

@@ -180,6 +180,18 @@ window.addEventListener('load', ()=>{
     initCarousel('stock-carousel');
     initCarousel('finscraper-carousel');
     initLottie();
+
+    // 카드 키보드 접근성(role/tabindex/Enter·Space) + 이미지 alt(카드 제목 기반). 스킬 아이콘은 장식(alt="").
+    document.querySelectorAll('.cd').forEach(function(c){
+        c.tabIndex = 0;
+        c.setAttribute('role', 'button');
+        c.addEventListener('keydown', function(e){
+            if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); c.click(); }
+        });
+        var img = c.querySelector('.ci img'), t = c.querySelector('.ct');
+        if(img && !img.getAttribute('alt') && t) img.setAttribute('alt', t.textContent.trim());
+    });
+    document.querySelectorAll('.sk-icon').forEach(function(i){ if(!i.getAttribute('alt')) i.setAttribute('alt', ''); });
 });
 
 // Contact Modal
@@ -266,12 +278,11 @@ function buildLottie(container,file,opts){
     if(!window.lottie||!container)return null;
     var anim=lottie.loadAnimation({
         container:container,renderer:'svg',loop:opts.loop!==false,autoplay:false,
-        path:'lottie/'+file+'.json',
-        rendererSettings:opts.preserve?{preserveAspectRatio:opts.preserve}:undefined
+        path:'lottie/'+file+'.json'
     });
     anim.addEventListener('DOMLoaded',function(){
         if(REDUCE_MOTION){var f=opts.still!=null?Math.min(opts.still,anim.totalFrames-1):(anim.totalFrames-1);anim.goToAndStop(f,true);return;}
-        if(opts.autoplay!==false&&!opts.playOnView)anim.play();
+        if(!opts.playOnView)anim.play();
     });
     return anim;
 }
