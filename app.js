@@ -172,6 +172,7 @@ window.addEventListener('hashchange', ()=>{
 window.addEventListener('load', ()=>{
     const id = location.hash.slice(1) || 'landing';
     showPage(id);
+    initCarousel('emoticon-carousel');
     initCarousel('doxa-carousel');
     initCarousel('beauty-carousel');
     initCarousel('fintech-carousel');
