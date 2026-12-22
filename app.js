@@ -245,19 +245,29 @@ function initDetailPagers(){
     });
 }
 
-// Active nav highlight on landing scroll
+// Active nav highlight on landing scroll (pixel margins derived from viewport height)
+let _navSpyIO=null;
 function initNavSpy(){
     const sections=['sec-about','sec-work','sec-projects','sec-bootcamp'];
     const links=document.querySelectorAll('.nav-link[data-sec]');
     if(!('IntersectionObserver' in window)||!links.length)return;
-    const io=new IntersectionObserver(ents=>{
-        ents.forEach(en=>{
-            if(en.isIntersecting){
-                links.forEach(l=>l.classList.toggle('active',l.dataset.sec===en.target.id));
-            }
-        });
-    },{rootMargin:'-30% 0px -60% 0px'});
-    sections.forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el);});
+    function setup(){
+        if(_navSpyIO) _navSpyIO.disconnect();
+        const vh=window.innerHeight||900;
+        const topPx=Math.round(vh*0.25);
+        const botPx=Math.round(vh*0.60);
+        _navSpyIO=new IntersectionObserver(ents=>{
+            ents.forEach(en=>{
+                if(en.isIntersecting){
+                    links.forEach(l=>l.classList.toggle('active',l.dataset.sec===en.target.id));
+                }
+            });
+        },{rootMargin:'-'+topPx+'px 0px -'+botPx+'px 0px'});
+        sections.forEach(id=>{const el=document.getElementById(id);if(el)_navSpyIO.observe(el);});
+    }
+    setup();
+    let _rTimer=null;
+    window.addEventListener('resize',()=>{clearTimeout(_rTimer);_rTimer=setTimeout(setup,150);},{passive:true});
 }
 
 window.addEventListener('load', ()=>{
