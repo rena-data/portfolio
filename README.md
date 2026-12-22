@@ -21,12 +21,12 @@ AX 엔지니어 · AI 자동화 포트폴리오 (웹 버전)
 | # | 프로젝트 | 설명 | 기술 | 링크 |
 |---|---------|------|------|------|
 | 01 | **Emoticon Studio** | 스케치·아이디어 → 10개 플랫폼 규격 이모티콘·인스타툰 (유료 이미지 API 없이 비용 $0) | FastAPI, Gemini API, Pillow, PWA | — |
-| 02 | **DoXA — Enterprise AI Search** | 사내 문서(10개 포맷) OCR·임베딩 → 하이브리드 검색 + RAG 답변. 전 구간 로컬·비용 0 · CI | FastAPI, Elasticsearch(nori), ko-sroberta, cross-encoder, Ollama(qwen2.5), Docker | [GitHub](https://github.com/rena-data/search-ai) |
+| 02 | **DoXA — Enterprise AI Search** | 사내 문서(10개 포맷) OCR·임베딩 → 하이브리드 검색 + SSE 스트리밍 RAG·인용 + FastAPI 인증/ACL + 4-Way Eval (pytest 76건 · CI) | FastAPI, Elasticsearch(nori), ko-sroberta, cross-encoder, Ollama(qwen2.5), Docker | [GitHub](https://github.com/rena-data/search-ai) |
 | 03 | **Fintech Intelligence** | 소규모 핀테크 경영 인텔리전스 시스템 (4탭 대시보드 + 시나리오 시뮬레이터) | Python, DuckDB, Streamlit, n8n | — |
-| 04 | **JobMate AI** | 채용공고 URL → AI 파싱 → Google Sheets 저장 → 마감 Slack 알림 | Python, Streamlit, Playwright, Gemini API, Sheets API, Slack, cron | [GitHub](https://github.com/rena-data/jobmate-ai) |
-| 05 | **Fin Scraper** | 국내 전종목(4,286종목) HTTP 크롤링 + 투자지표 스크리닝 (KRX 차단 → 네이버 금융 피벗) | Python, requests, BeautifulSoup, PyCryptodome | [GitHub](https://github.com/rena-data/fin-scraper) |
+| 04 | **JobMate AI** | 채용공고 URL → AI 파싱 → 이력서 매칭 스코어링 → Google Sheets 저장 → 마감 Slack 알림 (pytest 21건 · CI) | Python, Streamlit, Playwright, Gemini API, Sheets API, Slack, cron | [GitHub](https://github.com/rena-data/jobmate-ai) |
+| 05 | **Fin Scraper** | 국내 전종목(4,286종목) 동기/비동기 크롤링 + 결측치 보정 투자지표 스크리닝 (pytest 10건 · CI) | Python, asyncio, requests, BeautifulSoup, PyCryptodome | [GitHub](https://github.com/rena-data/fin-scraper) |
 | 06 | **Stock Signal AI** | 반도체 7종목 LSTM 매매신호 예측 + 백테스트·리스크관리 (학습용) | PyTorch, LSTM, FastAPI, Streamlit | — |
-| 07 | **Beauty AI Analyze** | AI 퍼스널컬러 분석 & 뷰티/패션 추천 실서비스 (운영비 $0) | FastAPI, Gemini API, Supabase, Kakao SDK | [Live](https://beauty-ai-analyze.onrender.com) · [GitHub](https://github.com/rena-data/beauty-ai-analyze) |
+| 07 | **Beauty AI Analyze** | AI 퍼스널컬러 분석 & 뷰티/패션 추천 실서비스 — 운영비 $0 · 관측성/전환 퍼널 뷰 · 보안 강화 (pytest 50건 · CI · Docker) | FastAPI, Gemini API, Pydantic v2, Supabase, Kakao SDK | [Live](https://beauty-ai-analyze.onrender.com) · [GitHub](https://github.com/rena-data/beauty-ai-analyze) |
 | 08 | **Raising Pet** | 상태 머신 기반 펫 키우기 게임 (MVP + 26개 테스트) | Python, JavaScript, SVG, pytest | — |
 
 ## Bootcamp Projects
