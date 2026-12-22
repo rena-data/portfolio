@@ -64,7 +64,6 @@ function prepareReveal(pageEl){
 }
 function observeReveal(pageEl){
     if(!pageEl)return;
-    const bidi=(pageEl.id==='page-landing'||pageEl.id==='page-about');
     const els=Array.prototype.slice.call(pageEl.querySelectorAll('.reveal'));
     if(!els.length)return;
     const groups=new Map();
@@ -74,16 +73,15 @@ function observeReveal(pageEl){
             const a=groups.get(p)||[];a.push(el);groups.set(p,a);
         }
     });
-    groups.forEach(function(a){a.forEach(function(el,i){el.style.transitionDelay=(i*70)+'ms';});});
+    groups.forEach(function(a){a.forEach(function(el,i){el.style.transitionDelay=(i*55)+'ms';});});
     if(REDUCE_MOTION||!('IntersectionObserver' in window)){
         els.forEach(function(el){el.classList.add('in');});return;
     }
     const io=new IntersectionObserver(function(ents){
         ents.forEach(function(en){
-            if(en.isIntersecting){en.target.classList.add('in');if(!bidi)io.unobserve(en.target);}
-            else if(bidi){en.target.classList.remove('in');}
+            if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
         });
-    },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+    },{threshold:0.05,rootMargin:'0px 0px -2% 0px'});
     els.forEach(function(el){io.observe(el);});
 }
 
@@ -99,10 +97,11 @@ function initCountUp(pageEl){
         return (el.getAttribute('data-prefix')||'')+parts.join('.')+(el.getAttribute('data-suffix')||'');
     }
     function run(el){
+        if(el.classList.contains('counted'))return;
         el.classList.add('counted');
         const target=parseFloat(el.getAttribute('data-count'))||0;
         if(REDUCE_MOTION){el.textContent=fmt(el,target);return;}
-        const dur=1100;let start=null;
+        const dur=900;let start=null;
         function step(ts){
             if(start===null)start=ts;
             const p=Math.min((ts-start)/dur,1);
@@ -112,16 +111,20 @@ function initCountUp(pageEl){
         requestAnimationFrame(step);
     }
     if(REDUCE_MOTION||!('IntersectionObserver' in window)){els.forEach(run);return;}
-    els.forEach(function(el){
-        if(el.classList.contains('stat')){el.style.display='inline-block';el.style.textAlign='right';el.style.minWidth=el.getBoundingClientRect().width+'px';}
-        var sr=document.createElement('span');sr.className='sr-only';sr.textContent=el.textContent;
-        el.setAttribute('aria-hidden','true');el.parentNode.insertBefore(sr,el.nextSibling);
-        el.textContent=fmt(el,0);
-    });
     const io=new IntersectionObserver(function(ents){
         ents.forEach(function(en){if(en.isIntersecting){io.unobserve(en.target);run(en.target);}});
-    },{threshold:0.5});
-    els.forEach(function(el){io.observe(el);});
+    },{threshold:0.1});
+    els.forEach(function(el){
+        if(el.classList.contains('stat')){
+            var w=el.getBoundingClientRect().width;
+            if(w>0){el.style.display='inline-block';el.style.textAlign='right';el.style.minWidth=w+'px';}
+        }
+        var sr=document.createElement('span');sr.className='sr-only';sr.textContent=el.textContent;
+        el.setAttribute('aria-hidden','true');el.parentNode.insertBefore(sr,el.nextSibling);
+        var rect=el.getBoundingClientRect();
+        if(rect.top>=0 && rect.top<window.innerHeight){run(el);}
+        else{io.observe(el);}
+    });
 }
 
 // P1.5 UX: reading progress bar (non-landing pages)
@@ -169,6 +172,104 @@ window.addEventListener('hashchange', ()=>{
     const id = location.hash.slice(1) || 'landing';
     showPage(id);
 });
+// Sticky Nav: jump to landing section
+function goSection(secId){
+    const landing=document.getElementById('page-landing');
+    const scrollToSec=()=>{
+        const target=document.getElementById(secId);
+        if(target) target.scrollIntoView({behavior:REDUCE_MOTION?'auto':'smooth',block:'start'});
+    };
+    if(!landing.classList.contains('active')){
+        go('landing');
+        setTimeout(scrollToSec,60);
+    }else{
+        scrollToSec();
+    }
+}
+
+// Side Projects category filter
+function filterProjects(cat,btn){
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.toggle('active',b===btn));
+    document.querySelectorAll('#side-projects-grid .cd').forEach(card=>{
+        const cats=(card.dataset.cat||'').split(' ');
+        const show=(cat==='all'||cats.includes(cat));
+        card.classList.toggle('is-hidden',!show);
+        if(show) card.classList.add('in');
+    });
+}
+
+// Detail page sequential prev/next navigation
+const DETAIL_ORDER=[
+    {id:'w1',title:'W1 · 네이버 검색광고 API 자동화'},
+    {id:'w2',title:'W2 · 웹 크롤링·경쟁사/시장 분석'},
+    {id:'w3',title:'W3 · 운영·안정화·데이터 정합성'},
+    {id:'pemoticon',title:'01 · Emoticon Studio'},
+    {id:'pdoxa',title:'02 · DoXA — Enterprise AI Search'},
+    {id:'p1',title:'03 · Fintech Intelligence'},
+    {id:'p6',title:'04 · JobMate AI'},
+    {id:'p4',title:'05 · Fin Scraper'},
+    {id:'p5',title:'06 · Stock Signal AI'},
+    {id:'p2',title:'07 · Beauty AI Analyze'},
+    {id:'p3',title:'08 · Raising Pet'},
+    {id:'bp1',title:'B1 · 보험 데이터 분석'},
+    {id:'bp2',title:'B2 · 배너 광고 성과 분석'},
+    {id:'bp3',title:'B3 · 은행 고객 이탈 예측'},
+    {id:'bp4',title:'B4 · K-선케어 일본 진출 전략'}
+];
+function initDetailPagers(){
+    DETAIL_ORDER.forEach((item,idx)=>{
+        const page=document.getElementById('page-'+item.id);
+        if(!page)return;
+        const container=page.querySelector('.container');
+        if(!container||container.querySelector('.detail-pager'))return;
+        const prev=idx>0?DETAIL_ORDER[idx-1]:null;
+        const next=idx<DETAIL_ORDER.length-1?DETAIL_ORDER[idx+1]:null;
+        const nav=document.createElement('nav');
+        nav.className='detail-pager';
+        nav.setAttribute('aria-label','프로젝트 이전/다음 이동');
+        if(prev){
+            const b=document.createElement('button');
+            b.className='pager-btn prev';
+            b.innerHTML='<span class="pager-dir">← 이전</span><span class="pager-title">'+prev.title+'</span>';
+            b.onclick=()=>go(prev.id);
+            nav.appendChild(b);
+        }
+        if(next){
+            const b=document.createElement('button');
+            b.className='pager-btn next';
+            b.innerHTML='<span class="pager-dir">다음 →</span><span class="pager-title">'+next.title+'</span>';
+            b.onclick=()=>go(next.id);
+            nav.appendChild(b);
+        }
+        container.appendChild(nav);
+    });
+}
+
+// Active nav highlight on landing scroll (pixel margins derived from viewport height)
+let _navSpyIO=null;
+function initNavSpy(){
+    const sections=['sec-about','sec-work','sec-projects','sec-bootcamp'];
+    const links=document.querySelectorAll('.nav-link[data-sec]');
+    if(!('IntersectionObserver' in window)||!links.length)return;
+    function setup(){
+        if(_navSpyIO) _navSpyIO.disconnect();
+        const vh=window.innerHeight||900;
+        const topPx=Math.round(vh*0.25);
+        const botPx=Math.round(vh*0.60);
+        _navSpyIO=new IntersectionObserver(ents=>{
+            ents.forEach(en=>{
+                if(en.isIntersecting){
+                    links.forEach(l=>l.classList.toggle('active',l.dataset.sec===en.target.id));
+                }
+            });
+        },{rootMargin:'-'+topPx+'px 0px -'+botPx+'px 0px'});
+        sections.forEach(id=>{const el=document.getElementById(id);if(el)_navSpyIO.observe(el);});
+    }
+    setup();
+    let _rTimer=null;
+    window.addEventListener('resize',()=>{clearTimeout(_rTimer);_rTimer=setTimeout(setup,150);},{passive:true});
+}
+
 window.addEventListener('load', ()=>{
     const id = location.hash.slice(1) || 'landing';
     showPage(id);
@@ -181,12 +282,15 @@ window.addEventListener('load', ()=>{
     initCarousel('stock-carousel');
     initCarousel('finscraper-carousel');
     initLottie();
+    initDetailPagers();
+    initNavSpy();
 
     // 카드 키보드 접근성(role/tabindex/Enter·Space) + 이미지 alt(카드 제목 기반). 스킬 아이콘은 장식(alt="").
-    document.querySelectorAll('.cd').forEach(function(c){
+    document.querySelectorAll('.cd, .wc').forEach(function(c){
         c.tabIndex = 0;
         c.setAttribute('role', 'button');
         c.addEventListener('keydown', function(e){
+            if(e.target !== c) return;
             if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); c.click(); }
         });
         var img = c.querySelector('.ci img'), t = c.querySelector('.ct');
