@@ -38,7 +38,7 @@ function typeRoles(){
     const landing=document.getElementById('page-landing');
     if(!landing||!landing.classList.contains('active'))return;
     _typingStarted=true;
-    const roles=['AI Automation Engineer','AX Engineer','AI Service Builder','Data Analyst'];
+    const roles=['AI Engineer','AI Automation Engineer','AX Engineer','AI Service Builder'];
     el.textContent=roles[0];
     if(REDUCE_MOTION)return;
     let r=0,c=roles[0].length,deleting=true;
