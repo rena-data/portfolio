@@ -187,7 +187,7 @@ function goSection(secId){
     }
 }
 
-// Side Projects category filter
+// Side Projects category filter (supports Featured 2-col + Standard 3x2 grids)
 function filterProjects(cat,btn){
     document.querySelectorAll('.filter-btn').forEach(b=>b.classList.toggle('active',b===btn));
     document.querySelectorAll('#side-projects-grid .cd').forEach(card=>{
@@ -196,6 +196,17 @@ function filterProjects(cat,btn){
         card.classList.toggle('is-hidden',!show);
         if(show) card.classList.add('in');
     });
+    const feat=document.getElementById('side-projects-featured');
+    if(feat){
+        const vis=feat.querySelectorAll('.cd:not(.is-hidden)').length;
+        feat.classList.toggle('is-hidden',vis===0);
+        feat.classList.toggle('is-single',vis===1);
+    }
+    const std=document.getElementById('side-projects-standard');
+    if(std){
+        const vis=std.querySelectorAll('.cd:not(.is-hidden)').length;
+        std.classList.toggle('is-hidden',vis===0);
+    }
 }
 
 // Detail page sequential prev/next navigation
