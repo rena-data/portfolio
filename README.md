@@ -18,15 +18,16 @@ AX 엔지니어 · AI 자동화 포트폴리오 (웹 버전)
 
 ## 개인 프로젝트
 
-| # | 프로젝트 | 설명 | 기술 |
-|---|---------|------|------|
-| 01 | **DoXA — Enterprise AI Search** | 사내 문서(10개 포맷) OCR·임베딩 → 하이브리드 검색 + RAG 답변. 전 구간 로컬·비용 0 · 문서 3회 코드리뷰 반영 · CI | FastAPI, Elasticsearch(nori), ko-sroberta, cross-encoder 재랭킹, Ollama(qwen2.5), Tesseract, Docker Compose |
-| 02 | **Fintech Intelligence** | 소규모 핀테크 경영 인텔리전스 시스템 (MVP) | Python, DuckDB, Streamlit, n8n |
-| 03 | **JobMate AI** | 채용공고 URL → AI 파싱 → Google Sheets 저장 → 마감 Slack 알림 | Python, Streamlit, Playwright, Gemini API, Sheets API, Slack, cron |
-| 04 | **Fin Scraper** | 국내 전종목(4,000+) HTTP 크롤링 + 투자지표 스크리닝 (KRX 차단 → 네이버 금융 피벗) | Python, requests, BeautifulSoup, PyCryptodome |
-| 05 | **Stock Signal AI** | 반도체 7종목 LSTM 매매신호 예측 + 백테스트·리스크관리 (학습용) | PyTorch, LSTM, FastAPI, Streamlit |
-| 06 | **Beauty AI Analyze** | AI 퍼스널컬러 분석 & 뷰티/패션 추천 ([Live](https://beauty-ai-analyze.onrender.com)) | FastAPI, Gemini API, Supabase, Kakao SDK |
-| 07 | **Raising Pet** | 상태 머신 기반 펫 키우기 게임 (MVP) | Python, JavaScript, SVG, pytest |
+| # | 프로젝트 | 설명 | 기술 | 링크 |
+|---|---------|------|------|------|
+| 01 | **Emoticon Studio** | 스케치·아이디어 → 10개 플랫폼 규격 이모티콘·인스타툰 (유료 이미지 API 없이 비용 $0) | FastAPI, Gemini API, Pillow, PWA | — |
+| 02 | **DoXA — Enterprise AI Search** | 사내 문서(10개 포맷) OCR·임베딩 → 하이브리드 검색 + RAG 답변. 전 구간 로컬·비용 0 · CI | FastAPI, Elasticsearch(nori), ko-sroberta, cross-encoder, Ollama(qwen2.5), Docker | [GitHub](https://github.com/rena-data/search-ai) |
+| 03 | **Fintech Intelligence** | 소규모 핀테크 경영 인텔리전스 시스템 (4탭 대시보드 + 시나리오 시뮬레이터) | Python, DuckDB, Streamlit, n8n | — |
+| 04 | **JobMate AI** | 채용공고 URL → AI 파싱 → Google Sheets 저장 → 마감 Slack 알림 | Python, Streamlit, Playwright, Gemini API, Sheets API, Slack, cron | [GitHub](https://github.com/rena-data/jobmate-ai) |
+| 05 | **Fin Scraper** | 국내 전종목(4,286종목) HTTP 크롤링 + 투자지표 스크리닝 (KRX 차단 → 네이버 금융 피벗) | Python, requests, BeautifulSoup, PyCryptodome | [GitHub](https://github.com/rena-data/fin-scraper) |
+| 06 | **Stock Signal AI** | 반도체 7종목 LSTM 매매신호 예측 + 백테스트·리스크관리 (학습용) | PyTorch, LSTM, FastAPI, Streamlit | — |
+| 07 | **Beauty AI Analyze** | AI 퍼스널컬러 분석 & 뷰티/패션 추천 실서비스 (운영비 $0) | FastAPI, Gemini API, Supabase, Kakao SDK | [Live](https://beauty-ai-analyze.onrender.com) · [GitHub](https://github.com/rena-data/beauty-ai-analyze) |
+| 08 | **Raising Pet** | 상태 머신 기반 펫 키우기 게임 (MVP + 26개 테스트) | Python, JavaScript, SVG, pytest | — |
 
 ## Bootcamp Projects
 
@@ -48,15 +49,14 @@ AX 엔지니어 · AI 자동화 포트폴리오 (웹 버전)
 ## Structure
 
 ```
-web/
-├── index.html          # 메인 SPA (랜딩 + About + Work/프로젝트 상세)
-├── styles.css          # 전체 스타일
-├── app.js              # 라우팅·인터랙션 (타이핑·양방향 스크롤 등장·카운트업·스킬바·캐러셀·진행바·카드 키보드 접근성)
-├── Code.gs             # 문의 폼 백엔드 (Google Apps Script)
-├── og-image.png        # OG 이미지
-├── lottie/             # Lottie 애니메이션 (hero · 문의 성공)
-├── docs/               # 설계 노트
-└── screenshots/        # 프로젝트 상세 스크린샷 (캐러셀 800×560)
+.
+├── .github/workflows/pages.yml  # GitHub Pages 자동 배포
+├── index.html                   # 메인 SPA (랜딩 + About + Work/프로젝트/부트캠프 상세)
+├── styles.css                   # 전체 스타일 (다크 코스믹 테마, 스티키 네비, 필터, 반응형)
+├── app.js                       # 라우팅·인터랙션 (타이핑·스크롤 등장·카운트업·필터·캐러셀·이전/다음 이동)
+├── og-image.png                 # OG 이미지
+├── lottie/                      # Lottie 애니메이션 (hero · 문의 성공)
+└── screenshots/                 # 프로젝트 상세 스크린샷 (캐러셀 800×560)
 ```
 
 ## Contact

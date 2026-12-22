@@ -20,6 +20,20 @@
 </head>
 <body>
 
+<!-- ═══ STICKY TOP NAV ═══ -->
+<header class="top-nav">
+    <div class="top-nav-inner">
+        <button class="nav-brand" onclick="go('landing')">이기쁨 <span>AX · AI</span></button>
+        <nav class="nav-links" aria-label="주요 섹션 이동">
+            <button class="nav-link" data-sec="sec-about" onclick="goSection('sec-about')">About</button>
+            <button class="nav-link" data-sec="sec-work" onclick="goSection('sec-work')">Work</button>
+            <button class="nav-link" data-sec="sec-projects" onclick="goSection('sec-projects')">Projects</button>
+            <button class="nav-link" data-sec="sec-bootcamp" onclick="goSection('sec-bootcamp')">Bootcamp</button>
+            <button class="nav-cta" onclick="openContact()">Contact</button>
+        </nav>
+    </div>
+</header>
+
 <!-- ═══ LANDING ═══ -->
 <div class="page active" id="page-landing">
 <div class="container">
@@ -82,7 +96,7 @@
     </section>
 
     <!-- Quick Profile -->
-    <div class="qp reveal">
+    <div class="qp reveal anchor-target" id="sec-about">
         <div class="qp-info">
             <div class="qp-name">이기쁨 <span style="font-size:.8rem;color:var(--sub);font-weight:400">Lee Gippeum</span></div>
             <div class="qp-role">AI Automation Engineer · AX(AI 전환)</div>
@@ -94,23 +108,23 @@
             </div>
         </div>
         <div class="qp-skills">
-            <div class="sk-cat"><span class="sk-cat-label">데이터</span><span class="sk">Python</span><span class="sk">SQL</span><span class="sk">Pandas</span><span class="sk">MongoDB</span><span class="sk">크롤링</span></div>
-            <div class="sk-cat"><span class="sk-cat-label">분석</span><span class="sk">Tableau</span><span class="sk">GA4</span><span class="sk">NumPy</span><span class="sk">Plotly</span></div>
-            <div class="sk-cat"><span class="sk-cat-label">백엔드</span><span class="sk">FastAPI</span><span class="sk">Streamlit</span><span class="sk">Docker</span><span class="sk">tmux</span><span class="sk">Supabase</span></div>
-            <div class="sk-cat"><span class="sk-cat-label">AI</span><span class="sk">Claude Code</span><span class="sk">Vision AI</span><span class="sk">Cursor</span><span class="sk">n8n</span></div>
-            <div class="sk-cat"><span class="sk-cat-label">도구</span><span class="sk">Git</span><span class="sk">GitHub</span><span class="sk">Jira</span><span class="sk">Slack</span></div>
+            <div class="sk-cat"><span class="sk-cat-label">데이터</span><div class="sk-list"><span class="sk">Python</span><span class="sk">SQL</span><span class="sk">Pandas</span><span class="sk">MongoDB</span><span class="sk">크롤링</span></div></div>
+            <div class="sk-cat"><span class="sk-cat-label">분석</span><div class="sk-list"><span class="sk">Tableau</span><span class="sk">GA4</span><span class="sk">NumPy</span><span class="sk">Plotly</span></div></div>
+            <div class="sk-cat"><span class="sk-cat-label">백엔드</span><div class="sk-list"><span class="sk">FastAPI</span><span class="sk">Streamlit</span><span class="sk">Docker</span><span class="sk">Supabase</span></div></div>
+            <div class="sk-cat"><span class="sk-cat-label">AI</span><div class="sk-list"><span class="sk">Claude Code</span><span class="sk">Vision AI</span><span class="sk">Cursor</span><span class="sk">n8n</span></div></div>
+            <div class="sk-cat"><span class="sk-cat-label">도구</span><div class="sk-list"><span class="sk">Git</span><span class="sk">GitHub</span><span class="sk">tmux</span><span class="sk">Jira</span><span class="sk">Slack</span></div></div>
         </div>
     </div>
 
     <!-- Work · 실무 자동화 -->
-    <div class="sec-label reveal">Work · 실무</div>
+    <div class="sec-label reveal anchor-target" id="sec-work">Work · 실무</div>
     <div class="sec-title reveal">마케팅 자동화 솔루션 <span style="font-size:.92rem;color:var(--sub);font-weight:600">— 4개 대형 광고주 · 1인 개발</span></div>
     <div class="cg">
         <div class="wc reveal" onclick="go('w1')">
             <div class="cn">WORK 01 · API 자동화</div>
             <div class="ct">네이버 검색광고 API 자동화</div>
             <div class="cdesc">광고성과·쇼핑검색 리포트 자동 다운로드·병합 + 소재·키워드 등록/수정/삭제 + 입찰가·세그먼트 일괄 변경(예약 실행 포함).</div>
-            <div class="wc-metrics"><span class="wc-m"><b>세그먼트 80%</b>↓</span><span class="wc-m"><b>파일 50%</b>↓</span><span class="wc-m">리포트·데이터 등록·수정·삭제(CRUD) 자동화</span></div>
+            <div class="wc-metrics"><span class="wc-m"><b>세그먼트 80%</b>↓</span><span class="wc-m"><b>파일 50%</b>↓</span><span class="wc-m">리포트·CRUD 자동화</span></div>
             <div class="ctags"><span class="ctag">FastAPI</span><span class="ctag">네이버 광고 API</span><span class="ctag">Streamlit</span><span class="ctag">asyncio</span></div>
         </div>
         <div class="wc reveal" onclick="go('w2')">
@@ -130,118 +144,157 @@
     </div>
 
     <!-- Side Projects -->
-    <div class="sec-label reveal" style="margin-top:3rem">Side Projects</div>
-    <div class="sec-title reveal">개인 프로젝트</div>
-    <div class="cg">
-        <div class="cd reveal" onclick="go('pemoticon')">
-            <div class="ci"><img src="screenshots/emoticon_card.png" alt="Emoticon Studio"></div>
+    <div class="sec-label reveal anchor-target" id="sec-projects" style="margin-top:3rem">Side Projects</div>
+    <div class="proj-header reveal">
+        <div class="sec-title">개인 프로젝트</div>
+        <div class="filter-bar" role="tablist" aria-label="개인 프로젝트 카테고리 필터">
+            <button class="filter-btn active" onclick="filterProjects('all',this)">전체 (8)</button>
+            <button class="filter-btn" onclick="filterProjects('ai',this)">AI · RAG</button>
+            <button class="filter-btn" onclick="filterProjects('data',this)">자동화 · 데이터</button>
+            <button class="filter-btn" onclick="filterProjects('service',this)">웹 · 서비스</button>
+        </div>
+    </div>
+    <div class="cg" id="side-projects-grid">
+        <div class="cd reveal" data-cat="ai service" onclick="go('pemoticon')">
+            <div class="ci ci-contain"><img src="screenshots/emoticon_card.png" alt="Emoticon Studio"></div>
             <div class="cb">
                 <div class="cn">PROJECT 01</div>
                 <div class="ct">Emoticon Studio</div>
                 <div class="cdesc">스케치·아이디어 → 10개 플랫폼 규격 이모티콘·인스타툰. <br>유료 이미지 API 없이 완전 무료.</div>
                 <div class="ctags"><span class="ctag">FastAPI</span><span class="ctag">Gemini API</span><span class="ctag">Pillow</span><span class="ctag">PWA</span></div>
+                <div class="cd-footer"><span class="cd-more">상세 보기 →</span></div>
             </div>
         </div>
-        <div class="cd reveal" onclick="go('pdoxa')">
-            <div class="ci"><img src="screenshots/doxa_card.png" alt="DoXA Enterprise AI Search"></div>
+        <div class="cd reveal" data-cat="ai" onclick="go('pdoxa')">
+            <div class="ci ci-contain"><img src="screenshots/doxa_card.png" alt="DoXA Enterprise AI Search"></div>
             <div class="cb">
                 <div class="cn">PROJECT 02</div>
                 <div class="ct">DoXA — Enterprise AI Search</div>
                 <div class="cdesc">사내 문서(10개 포맷)를 글자 인식(OCR)·의미 기반 검색으로 찾고 + 문서 근거 기반 AI 답변(RAG). <br>전 구간 로컬·비용 0.</div>
                 <div class="ctags"><span class="ctag">FastAPI</span><span class="ctag">Elasticsearch</span><span class="ctag">RAG</span><span class="ctag">Ollama</span></div>
+                <div class="cd-footer">
+                    <div class="cd-links"><a class="cd-ext" href="https://github.com/rena-data/search-ai" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">GitHub ↗</a></div>
+                    <span class="cd-more">상세 보기 →</span>
+                </div>
             </div>
         </div>
-        <div class="cd reveal" onclick="go('p1')">
-            <div class="ci"><img src="screenshots/fintech_dashboard.png"></div>
+        <div class="cd reveal" data-cat="data" onclick="go('p1')">
+            <div class="ci ci-framed"><img src="screenshots/fintech_dashboard.png" alt="Fintech Intelligence 대시보드"></div>
             <div class="cb">
                 <div class="cn">PROJECT 03</div>
                 <div class="ct">Fintech Intelligence</div>
                 <div class="cdesc">흩어진 데이터를 한눈에. <br>4개 탭 대시보드 + 시나리오 시뮬레이터로 의사결정 지원.</div>
                 <div class="ctags"><span class="ctag">Python</span><span class="ctag">DuckDB</span><span class="ctag">Streamlit</span><span class="ctag">n8n</span></div>
+                <div class="cd-footer"><span class="cd-more">상세 보기 →</span></div>
             </div>
         </div>
-        <div class="cd reveal" onclick="go('p6')">
+        <div class="cd reveal" data-cat="ai data" onclick="go('p6')">
             <div class="ci"><img src="screenshots/jobmate_card.jpg" alt="JobMate AI 채용공고 수집"></div>
             <div class="cb">
                 <div class="cn">PROJECT 04</div>
                 <div class="ct">JobMate AI</div>
                 <div class="cdesc">채용공고 링크(URL) → AI가 내용 자동 추출(파싱) → Google Sheets 저장 → 마감 Slack 알림 자동화.</div>
                 <div class="ctags"><span class="ctag">Gemini API</span><span class="ctag">Playwright</span><span class="ctag">Sheets API</span><span class="ctag">cron</span></div>
+                <div class="cd-footer">
+                    <div class="cd-links"><a class="cd-ext" href="https://github.com/rena-data/jobmate-ai" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">GitHub ↗</a></div>
+                    <span class="cd-more">상세 보기 →</span>
+                </div>
             </div>
         </div>
-        <div class="cd reveal" onclick="go('p4')">
+        <div class="cd reveal" data-cat="data" onclick="go('p4')">
             <div class="ci"><img src="screenshots/finscraper_card.jpg" alt="Fin Scraper 수집 대시보드"></div>
             <div class="cb">
                 <div class="cn">PROJECT 05</div>
                 <div class="ct">Fin Scraper</div>
                 <div class="cdesc">국내 전종목(4,000+) 웹 데이터 수집 + 투자지표로 종목 선별(스크리닝). <br>한국거래소(KRX) 차단 → 네이버 금융으로 전환.</div>
                 <div class="ctags"><span class="ctag">Python</span><span class="ctag">requests</span><span class="ctag">BeautifulSoup</span><span class="ctag">크롤링</span></div>
+                <div class="cd-footer">
+                    <div class="cd-links"><a class="cd-ext" href="https://github.com/rena-data/fin-scraper" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">GitHub ↗</a></div>
+                    <span class="cd-more">상세 보기 →</span>
+                </div>
             </div>
         </div>
-        <div class="cd reveal" onclick="go('p5')">
+        <div class="cd reveal" data-cat="ai data" onclick="go('p5')">
             <div class="ci"><img src="screenshots/stock_card.jpg" alt="Stock Signal AI 대시보드"></div>
             <div class="cb">
                 <div class="cn">PROJECT 06</div>
                 <div class="ct">Stock Signal AI</div>
                 <div class="cdesc">반도체 7종목을 딥러닝(LSTM)으로 매매신호 예측 + 과거 데이터 검증(백테스트)·리스크 관리. <br>딥러닝·백테스트 학습 실험.</div>
                 <div class="ctags"><span class="ctag">PyTorch</span><span class="ctag">LSTM</span><span class="ctag">FastAPI</span><span class="ctag">Streamlit</span></div>
+                <div class="cd-footer"><span class="cd-more">상세 보기 →</span></div>
             </div>
         </div>
-        <div class="cd reveal" onclick="go('p2')">
+        <div class="cd reveal" data-cat="ai service" onclick="go('p2')">
             <span class="cd-live"><span class="live-dot"></span>LIVE</span>
-            <div class="ci"><img src="screenshots/beauty_card.png"></div>
+            <div class="ci"><img src="screenshots/beauty_card.png" alt="Beauty AI Analyze"></div>
             <div class="cb">
                 <div class="cn">PROJECT 07</div>
                 <div class="ct">Beauty AI Analyze</div>
                 <div class="cdesc">10만원짜리 퍼스널컬러 컨설팅을 AI로. <br>실서비스 운영 중, 비용 $0.</div>
                 <div class="ctags"><span class="ctag">FastAPI</span><span class="ctag">Gemini API</span><span class="ctag">Supabase</span><span class="ctag">Render</span></div>
+                <div class="cd-footer">
+                    <div class="cd-links">
+                        <a class="cd-ext live" href="https://beauty-ai-analyze.onrender.com" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Live ↗</a>
+                        <a class="cd-ext" href="https://github.com/rena-data/beauty-ai-analyze" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">GitHub ↗</a>
+                    </div>
+                    <span class="cd-more">상세 보기 →</span>
+                </div>
             </div>
         </div>
-        <div class="cd reveal" onclick="go('p3')">
-            <div class="ci"><img src="screenshots/pet_card.png"></div>
+        <div class="cd reveal" data-cat="service" onclick="go('p3')">
+            <div class="ci"><img src="screenshots/pet_card.png" alt="Raising Pet"></div>
             <div class="cb">
                 <div class="cn">PROJECT 08</div>
                 <div class="ct">Raising Pet</div>
                 <div class="cdesc">"아무리 잘해도 결국 죽는" 킹받는 펫 게임. <br>바이럴 설계 + 26개 테스트.</div>
                 <div class="ctags"><span class="ctag">Python</span><span class="ctag">JavaScript</span><span class="ctag">SVG</span><span class="ctag">pytest</span></div>
+                <div class="cd-footer"><span class="cd-more">상세 보기 →</span></div>
             </div>
         </div>
     </div>
 
-    <div class="sec-label reveal" style="margin-top:3rem">Bootcamp Projects</div>
+    <div class="sec-label reveal anchor-target" id="sec-bootcamp" style="margin-top:3rem">Bootcamp Projects</div>
     <div class="sec-title reveal">데이터 분석 프로젝트</div>
     <div class="cg cg-4">
         <div class="cd reveal" onclick="go('bp1')">
-            <div class="ci"><img src="screenshots/bootcamp_insurance.png"></div>
+            <div class="bc-head b1">
+                <span class="bc-tag">BOOTCAMP 01 · SQL</span>
+                <div><div class="bc-kpi">3배+</div><div class="bc-kpi-sub">흡연자 보험료 격차 규명</div></div>
+            </div>
             <div class="cb">
-                <div class="cn">BOOTCAMP 01 · SQL</div>
                 <div class="ct">보험 데이터 분석</div>
                 <div class="cdesc">의료 보험 데이터 기반 보험료 모델링 및 마케팅 전략 수립</div>
                 <div class="ctags"><span class="ctag">SQL</span><span class="ctag">데이터분석</span><span class="ctag">마케팅</span></div>
             </div>
         </div>
         <div class="cd reveal" onclick="go('bp2')">
-            <div class="ci"><img src="screenshots/bootcamp_banner.png"></div>
+            <div class="bc-head b2">
+                <span class="bc-tag">BOOTCAMP 02 · Python</span>
+                <div><div class="bc-kpi">+7%</div><div class="bc-kpi-sub">혼합 운영 수익 개선 여지</div></div>
+            </div>
             <div class="cb">
-                <div class="cn">BOOTCAMP 02 · Python</div>
                 <div class="ct">배너 광고 성과 분석</div>
                 <div class="cdesc">내부/외부 배너 광고 비교 분석 → 혼합 운영 시 수익 약 7% 개선 여지 도출(분석 기준)</div>
                 <div class="ctags"><span class="ctag">Python</span><span class="ctag">퍼포먼스마케팅</span><span class="ctag">RFM</span></div>
             </div>
         </div>
         <div class="cd reveal" onclick="go('bp3')">
-            <div class="ci"><img src="screenshots/bootcamp_churn.png"></div>
+            <div class="bc-head b3">
+                <span class="bc-tag">BOOTCAMP 03 · ML</span>
+                <div><div class="bc-kpi">80.3%</div><div class="bc-kpi-sub">LightGBM 이탈 예측 Recall</div></div>
+            </div>
             <div class="cb">
-                <div class="cn">BOOTCAMP 03 · ML</div>
                 <div class="ct">고객 이탈 예측</div>
                 <div class="cdesc">머신러닝 기반 은행 고객 이탈 예측 모델 (Recall 80.3%) + 군집화 전략</div>
                 <div class="ctags"><span class="ctag">ML</span><span class="ctag">LightGBM</span><span class="ctag">K-means</span></div>
             </div>
         </div>
         <div class="cd reveal" onclick="go('bp4')">
-            <div class="ci"><img src="screenshots/bootcamp_suncare.png"></div>
+            <div class="bc-head b4">
+                <span class="bc-tag">BOOTCAMP 04 · Tableau</span>
+                <div><div class="bc-kpi">1,490건</div><div class="bc-kpi-sub">한·일 6개 플랫폼 크롤링</div></div>
+            </div>
             <div class="cb">
-                <div class="cn">BOOTCAMP 04 · Tableau</div>
                 <div class="ct">K-선케어 일본 진출 전략</div>
                 <div class="cdesc">한·일 뷰티 플랫폼 크롤링 + Tableau 대시보드 → STP(시장세분화·타깃팅·포지셔닝) 전략 기반 제품 추천</div>
                 <div class="ctags"><span class="ctag">크롤링</span><span class="ctag">Tableau</span><span class="ctag">STP</span></div>
@@ -570,7 +623,7 @@
 <div class="page" id="page-pdoxa">
 <div class="container" style="padding:3rem 2rem">
     <button class="back" onclick="go('landing')">← 돌아가기</button>
-    <div class="ph"><div class="pn">02</div><div class="pt">DoXA — Enterprise AI Search</div><div class="ps"><span style="color:var(--accent)">DoXA</span> = Doc + AI · 그리스어 doxa(δόξα) ‘공통 지식’ — 흩어진 문서를 공유 지식으로<br>사내 문서 검색 + RAG(문서 근거 기반 AI 답변) 시스템 · 전 구간 로컬·비용 0 · 개인 프로젝트</div></div>
+    <div class="ph"><div class="pn">02</div><div class="pt">DoXA — Enterprise AI Search</div><div class="ps"><span style="color:var(--accent)">DoXA</span> = Doc + AI · 그리스어 doxa(δόξα) ‘공통 지식’ — 흩어진 문서를 공유 지식으로<br>사내 문서 검색 + RAG(문서 근거 기반 AI 답변) 시스템 · 전 구간 로컬·비용 0 · 개인 프로젝트</div><div class="ph-links"><a class="ph-link" href="https://github.com/rena-data/search-ai" target="_blank" rel="noopener noreferrer">GitHub 레포지토리 ↗</a></div></div>
 
     <div class="story">
         <div class="story-label">Background</div>
@@ -696,7 +749,7 @@
 <div class="page" id="page-p2">
 <div class="container" style="padding:3rem 2rem">
     <button class="back" onclick="go('landing')">← 돌아가기</button>
-    <div class="ph"><div class="pn">07</div><div class="pt">Beauty AI Analyze</div><div class="ps">AI 퍼스널컬러 분석 — <a href="https://beauty-ai-analyze.onrender.com" target="_blank" rel="noopener noreferrer">Live Service</a></div></div>
+    <div class="ph"><div class="pn">07</div><div class="pt">Beauty AI Analyze</div><div class="ps">AI 퍼스널컬러 분석 & 뷰티/패션 추천 실서비스 · 운영비 $0</div><div class="ph-links"><a class="ph-link primary" href="https://beauty-ai-analyze.onrender.com" target="_blank" rel="noopener noreferrer">Live Service ↗</a><a class="ph-link" href="https://github.com/rena-data/beauty-ai-analyze" target="_blank" rel="noopener noreferrer">GitHub 레포지토리 ↗</a></div></div>
 
     <div class="story">
         <div class="story-label">Background</div>
@@ -826,7 +879,7 @@
 <div class="page" id="page-p4">
 <div class="container" style="padding:3rem 2rem">
     <button class="back" onclick="go('landing')">← 돌아가기</button>
-    <div class="ph"><div class="pn">05</div><div class="pt">Fin Scraper</div><div class="ps">국내 주식 전종목 크롤링·투자지표 스크리닝 · 개인 프로젝트</div></div>
+    <div class="ph"><div class="pn">05</div><div class="pt">Fin Scraper</div><div class="ps">국내 주식 전종목 크롤링·투자지표 스크리닝 · 개인 프로젝트</div><div class="ph-links"><a class="ph-link" href="https://github.com/rena-data/fin-scraper" target="_blank" rel="noopener noreferrer">GitHub 레포지토리 ↗</a></div></div>
     <div class="story">
         <div class="story-label">Background</div>
         <div class="story-title">왜 이 프로젝트를 시작했나?</div>
@@ -839,7 +892,7 @@
         <div class="story-title">구현</div>
         <div class="carousel" id="finscraper-carousel">
             <div class="carousel-track">
-                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/finscraper_01_collect.png" alt="전종목 수집"></div><div class="gi-cap">전종목 수집 — KOSPI+KOSDAQ 4,285종목 · 12개 항목 파싱 → CSV/JSON</div></div>
+                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/finscraper_01_collect.png" alt="전종목 수집"></div><div class="gi-cap">전종목 수집 — KOSPI+KOSDAQ 4,286종목 · 12개 항목 파싱 → CSV/JSON</div></div>
                 <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/finscraper_02_screen.png" alt="투자지표 스크리닝"></div><div class="gi-cap">투자지표 스크리닝 — 저PER·고ROE(저평가·고수익 지표)·외국인 보유 상위 자동 선별</div></div>
             </div>
             <button class="carousel-btn carousel-prev" aria-label="이전 슬라이드" onclick="slideCarousel('finscraper-carousel',-1)">&#8249;</button>
@@ -933,7 +986,7 @@
 <div class="page" id="page-p6">
 <div class="container" style="padding:3rem 2rem">
     <button class="back" onclick="go('landing')">← 돌아가기</button>
-    <div class="ph"><div class="pn">04</div><div class="pt">JobMate AI</div><div class="ps">채용공고 자동 정리·마감 알림 도구 · 개인 프로젝트</div></div>
+    <div class="ph"><div class="pn">04</div><div class="pt">JobMate AI</div><div class="ps">채용공고 자동 정리·마감 알림 도구 · 개인 프로젝트</div><div class="ph-links"><a class="ph-link" href="https://github.com/rena-data/jobmate-ai" target="_blank" rel="noopener noreferrer">GitHub 레포지토리 ↗</a></div></div>
     <div class="story">
         <div class="story-label">Background</div>
         <div class="story-title">왜 이 프로젝트를 시작했나?</div>
@@ -1261,7 +1314,6 @@
 <footer><div class="container"><a href="javascript:void(0)" onclick="go('about')" style="text-decoration:none;cursor:pointer">이기쁨</a> | <a href="javascript:void(0)" onclick="openContact()" style="text-decoration:none;cursor:pointer">ldsjoy@naver.com</a> | <a href="https://github.com/rena-data" target="_blank" rel="noopener noreferrer">GitHub</a></div><div class="container" style="margin-top:.5rem;font-size:.66rem;opacity:.5">Icons by <a href="https://icons8.com" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Icons8</a></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js" integrity="sha512-jEnuDt6jfecCjthQAJ+ed0MTVA++5ZKmlUcmDGBv2vUI/REn6FuIdixLNnQT+vKusE2hhTk2is3cFvv5wA+Sgg==" crossorigin="anonymous"></script>
-<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
 <script src="app.js"></script>
 </body>
 </html>
