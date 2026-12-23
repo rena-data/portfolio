@@ -417,3 +417,19 @@ function playContactSuccess(){
 // 이미지 라이트박스 (Work 갤러리 이미지 클릭 확대)
 document.addEventListener('click',function(e){var box=document.getElementById('img-lightbox');if(!box)return;var g=e.target.closest?e.target.closest('.gi img'):null;if(g){box.querySelector('img').src=g.currentSrc||g.src;box.classList.add('on');return;}if(box.classList.contains('on')&&box.contains(e.target)){box.classList.remove('on');}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=document.getElementById('img-lightbox');if(b)b.classList.remove('on');}});
+
+// Skills 카테고리 필터
+function filterSkills(cat, btn){
+    if(btn&&btn.parentElement){
+        btn.parentElement.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active');});
+        btn.classList.add('active');
+    }
+    var grid=document.getElementById('skills-grid');
+    if(!grid)return;
+    grid.querySelectorAll('.skill-group').forEach(function(g){
+        var cats=(g.getAttribute('data-skcat')||'').split(/\s+/);
+        var show=cat==='all'||cats.indexOf(cat)!==-1;
+        g.style.display=show?'':'none';
+        if(show)g.classList.add('in');
+    });
+}
