@@ -218,6 +218,7 @@
         </div>
         <div class="cg cg-standard" id="side-projects-standard">
             <div class="cd reveal" data-cat="ai service" onclick="go('pemoticon')">
+                <span class="cd-live"><span class="live-dot"></span>LIVE</span>
                 <div class="ci ci-contain"><img src="screenshots/emoticon_card.png" alt="Emoticon Studio"></div>
                 <div class="cb">
                     <div class="cn">PROJECT 01</div>
@@ -225,7 +226,10 @@
                     <div class="cdesc">스케치·아이디어 → 10개 플랫폼 규격 이모티콘·인스타툰. <br>순수 Pillow 배경제거 · 자동 검수/보정 · 94 tests.</div>
                     <div class="ctags"><span class="ctag">FastAPI</span><span class="ctag">Gemini API</span><span class="ctag">Pillow</span><span class="ctag">PWA</span></div>
                     <div class="cd-footer">
-                        <div class="cd-links"><a class="cd-ext" href="https://github.com/rena-data/emoticon-studio" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">GitHub ↗</a></div>
+                        <div class="cd-links">
+                            <a class="cd-ext live" href="https://emoticon-studio-ieqs.onrender.com" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Live ↗</a>
+                            <a class="cd-ext" href="https://github.com/rena-data/emoticon-studio" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">GitHub ↗</a>
+                        </div>
                         <span class="cd-more">상세 보기 →</span>
                     </div>
                 </div>
@@ -637,7 +641,7 @@
 <div class="page" id="page-pemoticon">
 <div class="container" style="padding:3rem 2rem">
     <button class="back" onclick="go('landing')">← 돌아가기</button>
-    <div class="ph"><div class="pn">01</div><div class="pt">Emoticon Studio</div><div class="ps">스케치·아이디어 → 플랫폼 규격 이모티콘·인스타툰 · 유료 이미지 API 없이 <span style="color:var(--accent)">완전 무료</span> · 개인 프로젝트</div><div class="ph-links"><a class="ph-link" href="https://github.com/rena-data/emoticon-studio" target="_blank" rel="noopener noreferrer">GitHub 레포지토리 ↗</a></div></div>
+    <div class="ph"><div class="pn">01</div><div class="pt">Emoticon Studio</div><div class="ps">스케치·아이디어 → 플랫폼 규격 이모티콘·인스타툰 · 유료 이미지 API 없이 <span style="color:var(--accent)">완전 무료</span> · 개인 프로젝트</div><div class="ph-links"><a class="ph-link primary" href="https://emoticon-studio-ieqs.onrender.com" target="_blank" rel="noopener noreferrer">Live Service ↗</a><a class="ph-link" href="https://github.com/rena-data/emoticon-studio" target="_blank" rel="noopener noreferrer">GitHub 레포지토리 ↗</a></div></div>
 
     <div class="story">
         <div class="story-label">Background</div>
@@ -694,7 +698,7 @@
         </div>
     </div>
     <div class="tb"><span class="tl">Tech</span><span class="sk">FastAPI</span><span class="sk">Python</span><span class="sk">Pillow</span><span class="sk">Gemini API</span><span class="sk">Vanilla JS</span><span class="sk">Canvas</span><span class="sk">PWA</span><span class="sk">pytest</span><span class="sk">GitHub Actions</span><span class="sk">Render</span></div>
-    <div class="future"><div class="future-title">향후 계획 · 로드맵</div><ul><li><strong>구현 완료(최근):</strong> <code>POST /api/validate</code> 자동 검수 + <code>POST /api/optimize</code> 원클릭 규격 자동 보정·압축 · <code>localStorage</code> ‘내 작업’ 히스토리 &amp; 납품 ZIP · <code>render.yaml</code> 배포 매니페스트</li><li>Render 공개 배포 및 카톡 큰·움직이는 WebP 실전 납품 검증</li></ul></div>
+    <div class="future"><div class="future-title">향후 계획 · 로드맵</div><ul><li><strong>구현 완료(최근):</strong> Render 무료 공개 배포(<code>/health</code> 200) · <code>POST /api/validate</code> 자동 검수 + <code>POST /api/optimize</code> 원클릭 규격 보정 · 애니메이션 FPS/루프 라이브 프리뷰 · 시트 컷 그리드 오버레이 · <code>localStorage</code> ‘내 작업’ &amp; 납품 ZIP</li><li>카톡 큰·움직이는 WebP 실전 납품 검증 및 사용자 피드백 기반 프리셋 확장</li></ul></div>
 </div>
 </div>
 
