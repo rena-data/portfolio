@@ -129,12 +129,23 @@
         .cd-more{font-size:.72rem;color:var(--sub);font-weight:600;margin-left:auto;transition:color .2s}
         .cd:hover .cd-more{color:var(--text)}
 
-        /* ═══ BOOTCAMP KPI CARD HEADERS ═══ */
-        .bc-head{min-height:132px;padding:1.15rem 1.25rem;display:flex;flex-direction:column;justify-content:space-between;gap:.55rem;border-bottom:1px solid var(--border);position:relative;overflow:hidden;background:linear-gradient(180deg,#141418 0%,#111114 100%)}
-        .bc-head.b1,.bc-head.b2,.bc-head.b3,.bc-head.b4{background:linear-gradient(180deg,#141418 0%,#111114 100%)}
-        .bc-tag{font-size:.66rem;font-family:'JetBrains Mono',monospace;color:var(--sub);font-weight:600;letter-spacing:.08em}
+        /* ═══ BOOTCAMP KPI CARD HEADERS (Editorial Jewel-Tone 4-Color) ═══ */
+        .bc-head{min-height:132px;padding:1.15rem 1.25rem;display:flex;flex-direction:column;justify-content:space-between;gap:.55rem;border-bottom:1px solid var(--border);position:relative;overflow:hidden;border-top:2px solid transparent}
+        .bc-head.b1{background:linear-gradient(145deg,#0D2622 0%,#101A1D 60%,#111114 100%);border-top-color:#34D399}
+        .bc-head.b1 .bc-tag{color:#6EE7B7}
+        .bc-head.b1 .bc-kpi{color:#34D399}
+        .bc-head.b2{background:linear-gradient(145deg,#121D36 0%,#121626 60%,#111114 100%);border-top-color:#60A5FA}
+        .bc-head.b2 .bc-tag{color:#93C5FD}
+        .bc-head.b2 .bc-kpi{color:#60A5FA}
+        .bc-head.b3{background:linear-gradient(145deg,#231636 0%,#181326 60%,#111114 100%);border-top-color:#C084FC}
+        .bc-head.b3 .bc-tag{color:#D8B4FE}
+        .bc-head.b3 .bc-kpi{color:#C084FC}
+        .bc-head.b4{background:linear-gradient(145deg,#2C1B14 0%,#1C1514 60%,#111114 100%);border-top-color:#FB923C}
+        .bc-head.b4 .bc-tag{color:#FDBA74}
+        .bc-head.b4 .bc-kpi{color:#FB923C}
+        .bc-tag{font-size:.66rem;font-family:'JetBrains Mono',monospace;color:var(--sub);font-weight:700;letter-spacing:.08em}
         .bc-kpi{font-size:2rem;font-weight:800;line-height:1.08;color:#FFFFFF;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
-        .bc-kpi-sub{font-size:.74rem;color:var(--sub);margin-top:.25rem}
+        .bc-kpi-sub{font-size:.74rem;color:#D4D4D8;margin-top:.25rem}
 
         /* ═══ DETAIL HEADER LINKS & PREV/NEXT NAV ═══ */
         .ph-links{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.95rem}
