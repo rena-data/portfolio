@@ -5,6 +5,13 @@ function initCarousel(id){
     const thumbsWrap=el.querySelector('[id$="-thumbs"]');
     if(!slides.length)return;
     el._idx=0;el._total=slides.length;
+    var counter=el.querySelector('.carousel-counter');
+    if(!counter){
+        counter=document.createElement('div');
+        counter.className='carousel-counter';
+        el.appendChild(counter);
+    }
+    counter.textContent='1 / '+el._total;
     thumbsWrap.innerHTML='';
     slides.forEach((s,i)=>{
         const img=s.querySelector('img');
@@ -20,7 +27,16 @@ function initCarousel(id){
 function updateCarousel(id){
     const el=document.getElementById(id);if(!el)return;
     el.querySelector('.carousel-track').style.transform='translateX(-'+el._idx*100+'%)';
-    el.querySelectorAll('.carousel-thumb').forEach((t,i)=>{var on=i===el._idx;t.classList.toggle('active',on);t.setAttribute('aria-current',on?'true':'false');});
+    var counter=el.querySelector('.carousel-counter');
+    if(counter) counter.textContent=(el._idx+1)+' / '+el._total;
+    el.querySelectorAll('.carousel-thumb').forEach((t,i)=>{
+        var on=i===el._idx;
+        t.classList.toggle('active',on);
+        t.setAttribute('aria-current',on?'true':'false');
+        if(on && typeof t.scrollIntoView==='function'){
+            t.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+        }
+    });
 }
 function slideCarousel(id,dir){
     const el=document.getElementById(id);if(!el)return;
@@ -417,7 +433,7 @@ function playContactSuccess(){
 }
 
 // 이미지 라이트박스 (Work 갤러리 이미지 클릭 확대)
-document.addEventListener('click',function(e){var box=document.getElementById('img-lightbox');if(!box)return;var g=e.target.closest?e.target.closest('.gi img'):null;if(g){box.querySelector('img').src=g.currentSrc||g.src;box.classList.add('on');return;}if(box.classList.contains('on')&&box.contains(e.target)){box.classList.remove('on');}});
+document.addEventListener('click',function(e){var box=document.getElementById('img-lightbox');if(!box)return;var g=e.target.closest?e.target.closest('.gi img, .carousel-slide-frame img'):null;if(g){box.querySelector('img').src=g.currentSrc||g.src;box.classList.add('on');return;}if(box.classList.contains('on')&&box.contains(e.target)){box.classList.remove('on');}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=document.getElementById('img-lightbox');if(b)b.classList.remove('on');}});
 
 // Skills 카테고리 필터
