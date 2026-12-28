@@ -230,14 +230,14 @@
         .gi-cap{padding:.65rem 1rem;font-size:.76rem;color:var(--sub);text-align:center;background:#FFFFFF;flex:1;display:flex;align-items:center;justify-content:center;min-height:2.8em;line-height:1.45;border-top:1px solid var(--border)}
 
         /* ═══ UNIFIED PROJECT CAROUSEL (Zero-Clipping, All Aspect Ratios) ═══ */
-        .carousel{position:relative;margin:1.5rem 0;overflow:hidden;border-radius:16px;border:1px solid var(--border);background:var(--card);box-shadow:var(--shadow-sm)}
-        .carousel-track{display:flex;transition:transform .38s cubic-bezier(.22,1,.36,1)}
+        .carousel{--carousel-h:500px;position:relative;margin:1.5rem 0;overflow:hidden;border-radius:16px;border:1px solid var(--border);background:var(--card);box-shadow:var(--shadow-sm)}
+        .carousel-track{display:flex;align-items:stretch;transition:transform .38s cubic-bezier(.22,1,.36,1)}
         .carousel-slide{min-width:100%;flex-shrink:0;display:flex;flex-direction:column}
-        .carousel-slide-frame{background:linear-gradient(180deg,#EEF2F7 0%,#E5EBF3 100%);width:100%;height:clamp(260px,50vw,520px);padding:18px 58px;display:flex;align-items:center;justify-content:center;overflow:hidden;line-height:0;flex-shrink:0;box-sizing:border-box}
+        .carousel-slide-frame{background:linear-gradient(180deg,#EEF2F7 0%,#E5EBF3 100%);width:100%;height:var(--carousel-h);min-height:var(--carousel-h);max-height:var(--carousel-h);padding:18px 58px;display:flex;align-items:center;justify-content:center;overflow:hidden;line-height:0;flex-shrink:0;box-sizing:border-box}
         .carousel-slide-frame img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;border-radius:10px;border:1px solid rgba(15,23,42,.08);box-shadow:0 8px 24px -8px rgba(15,23,42,.18);background:#FFFFFF;cursor:zoom-in}
         .carousel-slide .gi-cap{padding:.85rem 1.35rem;font-size:.85rem;color:var(--text);text-align:center;background:var(--card);line-height:1.58;border-top:1px solid var(--border);min-height:64px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px}
         .carousel-counter{position:absolute;top:12px;right:14px;z-index:3;padding:.2rem .62rem;border-radius:999px;background:rgba(15,23,42,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#F8FAFC;font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:700;letter-spacing:.04em;pointer-events:none}
-        .carousel-btn{position:absolute;top:calc(clamp(260px,50vw,520px) / 2);transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:rgba(255,255,255,.96);color:var(--text);font-size:1.25rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(15,23,42,.14);transition:border-color .2s,background .2s,color .2s,transform .2s;z-index:3}
+        .carousel-btn{position:absolute;top:calc(var(--carousel-h) / 2);transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:rgba(255,255,255,.96);color:var(--text);font-size:1.25rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(15,23,42,.14);transition:border-color .2s,background .2s,color .2s,transform .2s;z-index:3}
         .carousel-btn:hover{border-color:var(--accent);color:var(--accent);background:#FFFFFF;transform:translateY(-50%) scale(1.06)}
         .carousel-prev{left:10px}
         .carousel-next{right:10px}
@@ -247,9 +247,13 @@
         .carousel-thumb:hover{opacity:.92;transform:translateY(-1px)}
         .carousel-thumb:focus-visible{outline:2px solid var(--accent);outline-offset:2px;opacity:1}
         .carousel-thumb img{width:100%;height:100%;object-fit:contain;border-radius:4px;display:block}
+        @media(max-width:1024px){
+            .carousel{--carousel-h:380px}
+        }
         @media(max-width:768px){
-            .carousel-slide-frame{height:clamp(220px,62vw,340px);padding:12px 42px}
-            .carousel-btn{top:calc(clamp(220px,62vw,340px) / 2);width:32px;height:32px;font-size:1.05rem}
+            .carousel{--carousel-h:260px}
+            .carousel-slide-frame{padding:12px 42px}
+            .carousel-btn{width:32px;height:32px;font-size:1.05rem}
             .carousel-prev{left:6px}
             .carousel-next{right:6px}
             .carousel-thumb{width:68px;height:46px}
