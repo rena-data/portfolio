@@ -629,18 +629,22 @@ function initLiveHealthBadges(){
 
         fetch(url, {
             method: 'GET',
-            mode: 'no-cors',
+            mode: 'cors',
             cache: 'no-store',
             signal: controller ? controller.signal : undefined
-        }).then(function(){
+        }).then(function(resp){
             clearTimeout(timer);
+            if(!resp || !resp.ok){
+                badge.setAttribute('title', 'Live Deployment (Standby / Unverified)');
+                return;
+            }
             var ms = Math.max(1, Date.now() - started);
             badge.classList.add('is-verified');
-            badge.setAttribute('title', 'Production Verified (' + ms + 'ms)');
+            badge.setAttribute('title', 'Production Verified (HTTP ' + resp.status + ', ' + ms + 'ms)');
             if(statusSpan) statusSpan.textContent = '· ONLINE';
         }).catch(function(){
             clearTimeout(timer);
-            // Graceful fallback: keep default LIVE/PLAY badge without showing error
+            // Graceful fallback: keep default LIVE/PLAY badge without marking verified/online
             badge.setAttribute('title', 'Live Deployment (Standby / Offline view)');
         });
     });
