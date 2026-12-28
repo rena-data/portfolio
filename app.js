@@ -649,3 +649,35 @@ function initLiveHealthBadges(){
         });
     });
 }
+
+// ═══ LIGHT / DARK THEME TOGGLE (Option C: Editorial Light Default) ═══
+function applyTheme(theme){
+    var next = theme === 'dark' ? 'dark' : 'light';
+    if(next === 'dark'){
+        document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+        document.documentElement.removeAttribute('data-theme');
+    }
+    var btn = document.getElementById('theme-toggle');
+    if(btn){
+        btn.textContent = next === 'dark' ? '☀️' : '🌙';
+        btn.setAttribute('aria-label', next === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환');
+        btn.setAttribute('title', next === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환');
+    }
+}
+
+function toggleTheme(){
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var next = isDark ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem('portfolio_theme', next); } catch(e){}
+}
+
+(function initTheme(){
+    var saved = 'light';
+    try {
+        var stored = localStorage.getItem('portfolio_theme');
+        if(stored === 'dark' || stored === 'light') saved = stored;
+    } catch(e){}
+    applyTheme(saved);
+})();
