@@ -161,9 +161,9 @@
             <div class="qp-core-list">
                 <div class="qp-core-item"><span class="qp-core-name">Python · FastAPI</span><span class="qp-core-sub">비동기 API · 업무 자동화</span></div>
                 <div class="qp-core-item"><span class="qp-core-name">RAG · Langflow · MCP</span><span class="qp-core-sub">AI 에이전트 · 하이브리드 검색</span></div>
-                <div class="qp-core-item"><span class="qp-core-name">Claude · Gemini · Ollama</span><span class="qp-core-sub">멀티 LLM · 로컬 모델 운영</span></div>
+                <div class="qp-core-item"><span class="qp-core-name">Claude · Codex · Gemini · Ollama</span><span class="qp-core-sub">멀티 AI 에이전트 · 로컬 LLM</span></div>
                 <div class="qp-core-item"><span class="qp-core-name">SQL · Elasticsearch</span><span class="qp-core-sub">데이터 파이프라인 · 정합성</span></div>
-                <div class="qp-core-item"><span class="qp-core-name">Docker · GitOps · CI/CD</span><span class="qp-core-sub">컨테이너 배포 · 무중단 운영</span></div>
+                <div class="qp-core-item"><span class="qp-core-name">Docker · Dokploy · GitOps</span><span class="qp-core-sub">셀프호스팅 배포 · CI/CD</span></div>
             </div>
         </div>
     </div>
@@ -1191,7 +1191,7 @@
                 <li><strong>AI SaaS 구상 접고 로컬 Streamlit 앱으로 피벗</strong> — $0 예산에서 무료 서버(Render 512MB)로는 Playwright Chromium(300MB+)을 못 띄워 ‘무료+크롤링’이 물리적으로 불가 → ‘나만 쓰는 도구’로 바꾸자 서버·인증·과금·법적 제약이 모두 사라짐.</li>
                 <li><strong>저장은 Google Sheets(전문 데이터베이스 대신)</strong> — 개인용 수십~수백 건엔 DB가 과하고, 무료에 시트에서 데이터를 바로 확인·수정할 수 있어 운영이 편리.</li>
                 <li><strong>전용 파서 + Gemini 폴백 하이브리드, 본문만 전달</strong> — 쉽게 말해 ‘사이트마다 맞춤 추출기를 기본으로, 안 되는 곳만 AI로 보완’한다는 뜻. 전용만으론 신규 사이트 불가·AI만으론 정확도/비용 부담이라 균형. 잡코리아는 초기엔 셀렉터가 불안정해 Gemini 폴백을 썼으나 ld+json(JobPosting)+iframe 전용 파서로 전환해 Gemini 의존을 제거. 폴백 경로에선 HTML 전체가 노이즈라 trafilatura+BS4로 본문만 전달(잡코리아 543→1,048자).</li>
-                <li><strong>로켓펀치는 우회 대신 ‘미지원 + 명확한 안내’</strong> — 사이트의 자동 접속 차단(봇 차단)을 우회 기술로 뚫는 건 불안정·과해서, 우회보다 사용자에게 상태를 명확히 안내하는 쪽을 택함.</li>
+                <li><strong>로켓펀치 등 WAF 보호 사이트는 정책 준수 + 텍스트 붙여넣기 수집으로 대응</strong> — CloudFront 봇 차단을 무리하게 우회하지 않고, 공고 본문 복붙 파서(<code>text_paste.py</code>)를 제공해 어떤 채용 사이트 공고든 안정적으로 구조화·매칭할 수 있게 설계함.</li>
             </ul>
         </div>
         </div>
