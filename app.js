@@ -295,6 +295,8 @@ window.addEventListener('load', ()=>{
     initLottie();
     initDetailPagers();
     initNavSpy();
+    initLanguage();
+    initLiveHealthBadges();
 
     // 카드 키보드 접근성(role/tabindex/Enter·Space) + 이미지 alt(카드 제목 기반). 스킬 아이콘은 장식(alt="").
     document.querySelectorAll('.cd, .wc').forEach(function(c){
@@ -431,5 +433,215 @@ function filterSkills(cat, btn){
         var show=cat==='all'||cats.indexOf(cat)!==-1;
         g.style.display=show?'':'none';
         if(show)g.classList.add('in');
+    });
+}
+
+// ═══ KO / EN LANGUAGE TOGGLE ═══
+const I18N_TEXT = {
+    ko: {
+        'nav.about': 'About',
+        'nav.work': 'Work',
+        'nav.projects': 'Projects',
+        'nav.bootcamp': 'Bootcamp',
+        'nav.contact': 'Contact',
+        'nav.print': '1분 요약 PDF',
+        'hero.h1.pre': '숫자를 읽고, 문제를 정의하고',
+        'hero.h1.hl': '서비스로 해결합니다',
+        'hero.desc': '회계·재무 5년의 비즈니스 감각 위에, AI 에이전트·워크플로우와 자동화 솔루션을 직접 기획·개발·운영합니다. 문제 정의부터 배포·운영까지 직무 경계 없이 해결합니다.',
+        'hero.btn.about': 'About Me 상세',
+        'hero.btn.print': '1분 요약 PDF',
+        'hero.n1.title': '재무·회계 5년',
+        'hero.n1.sub': '자금·결산·표준화 · 숫자 기반 문제 정의',
+        'hero.n2.title': 'AI 자동화 · 데이터',
+        'hero.n2.sub': 'Python · FastAPI · RAG · 크롤링 · CI/CD',
+        'hero.n3.title': '$0 실서비스 운영',
+        'hero.n3.sub': 'Render · Supabase · 로컬 LLM · 무중단',
+        'hero.m1': '업무 절감',
+        'hero.m2': '자동화 테스트',
+        'hero.m3': '운영비',
+        'hero.meta.focus': 'AI 업무 자동화',
+        'hero.meta.reading': 'AI 서비스 프로덕트 설계',
+        'sum.career': '총 경력',
+        'sum.save': '핵심 반복업무 절감',
+        'sum.cost': '실서비스 운영비',
+        'sum.clients': '실무 자동화 광고주',
+        'qp.role': 'AI Engineer · AI Automation & AX',
+        'qp.more': '경력 상세 보기 →',
+        'qp.sk.data': '데이터',
+        'qp.sk.analytics': '분석',
+        'qp.sk.backend': '백엔드',
+        'qp.sk.ai': 'AI',
+        'qp.sk.tools': '도구',
+        'sec.work.label': 'Work · 실무',
+        'sec.work.title': '마케팅 자동화 솔루션',
+        'sec.work.sub': '— 4개 대형 광고주 · 1인 개발',
+        'sec.proj.label': 'Side Projects',
+        'sec.proj.title': '개인 프로젝트',
+        'filter.all': '전체 (8)',
+        'filter.ai': 'AI · RAG',
+        'filter.data': '자동화 · 데이터',
+        'filter.service': '웹 · 서비스',
+        'sec.boot.label': 'Bootcamp Projects',
+        'sec.boot.title': '데이터 분석 프로젝트',
+        'print.sec.summary': 'Executive Summary',
+        'print.sec.exp': 'Experience',
+        'print.sec.proj': 'Selected Projects (8)',
+        'print.sec.skills': 'Core Skills & Education',
+        'print.summary': '회계·재무 5년+의 도메인 감각 위에 AI 에이전트·RAG·업무 자동화 솔루션을 직접 기획·개발·운영하는 AX/AI 엔지니어입니다. 현재 야몬(Yamon) AI 개발자로 Langflow·멀티 에이전트·RAG·GitOps 파이프라인을 구축하고 있으며, 이전 에이원퍼포먼스팩토리에서 4개 대형 광고주 마케팅 자동화를 1인 개발·운영해 핵심 반복업무를 80% 절감했습니다.'
+    },
+    en: {
+        'nav.about': 'About',
+        'nav.work': 'Work',
+        'nav.projects': 'Projects',
+        'nav.bootcamp': 'Bootcamp',
+        'nav.contact': 'Contact',
+        'nav.print': '1-Min PDF',
+        'hero.h1.pre': 'Read the numbers, frame the problem,',
+        'hero.h1.hl': 'ship it as a live service',
+        'hero.desc': 'Combining 5+ years of finance & accounting business sense with hands-on AI agent, RAG, and automation engineering. I own the full cycle from problem discovery to $0-cost production operations.',
+        'hero.btn.about': 'About Me',
+        'hero.btn.print': '1-Min PDF Resume',
+        'hero.n1.title': '5+ Yrs Finance',
+        'hero.n1.sub': 'Treasury · Closing · Number-Driven Framing',
+        'hero.n2.title': 'AI Automation & Data',
+        'hero.n2.sub': 'Python · FastAPI · RAG · Scraping · CI/CD',
+        'hero.n3.title': '$0 Live Production',
+        'hero.n3.sub': 'Render · Supabase · Local LLM · Always-On',
+        'hero.m1': 'Time Saved',
+        'hero.m2': 'Automated Tests',
+        'hero.m3': 'Ops Cost',
+        'hero.meta.focus': 'AI Workflow Automation',
+        'hero.meta.reading': 'AI Product Architecture',
+        'sum.career': 'Total Experience',
+        'sum.save': 'Repetitive Work Cut',
+        'sum.cost': 'Live Ops Cost',
+        'sum.clients': 'Enterprise Clients',
+        'qp.role': 'AI Engineer · AI Automation & AX',
+        'qp.more': 'View Full Career →',
+        'qp.sk.data': 'Data',
+        'qp.sk.analytics': 'Analytics',
+        'qp.sk.backend': 'Backend',
+        'qp.sk.ai': 'AI',
+        'qp.sk.tools': 'Tools',
+        'sec.work.label': 'Work · Production',
+        'sec.work.title': 'Marketing Automation Solutions',
+        'sec.work.sub': '— 4 Enterprise Advertisers · Solo Build',
+        'sec.proj.label': 'Side Projects',
+        'sec.proj.title': 'AI & Engineering Projects',
+        'filter.all': 'All (8)',
+        'filter.ai': 'AI · RAG',
+        'filter.data': 'Automation · Data',
+        'filter.service': 'Web · Service',
+        'sec.boot.label': 'Bootcamp Projects',
+        'sec.boot.title': 'Data Analytics Projects',
+        'print.sec.summary': 'Executive Summary',
+        'print.sec.exp': 'Experience',
+        'print.sec.proj': 'Selected Projects (8)',
+        'print.sec.skills': 'Core Skills & Education',
+        'print.summary': 'AX & AI Engineer combining 5+ years of finance domain acumen with end-to-end AI agent, RAG, and automation engineering. Currently building Langflow multi-agent workflows, RAG services, and Dokploy GitOps pipelines at Yamon; previously solo-built marketing automation for 4 enterprise advertisers at A1 Performance Factory, cutting core manual work by 80%.'
+    }
+};
+
+function renderQuickProfileBio(lang){
+    var el = document.getElementById('qp-exp-text');
+    if(!el) return;
+    while(el.firstChild) el.removeChild(el.firstChild);
+    var parts = lang === 'en'
+        ? [
+            'Currently an ', ['strong', 'AI Engineer'], ' at ', ['strong', 'Yamon'],
+            ', building Langflow multi-agent workflows, RAG pipelines, and GitOps-deployed AI solutions. Previously solo-built and operated marketing automation for 4 major advertisers at ',
+            ['strong', 'A1 Performance Factory'], ', after 5 years 4 months in Finance & Accounting at ',
+            ['strong', 'Jeunesse Global Korea'], '.'
+        ]
+        : [
+            '현재 ', ['strong', '야몬(Yamon)'], '에서 ', ['strong', 'AI 개발자'],
+            '로 Langflow·멀티 에이전트 워크플로우·RAG 기반 AI 솔루션을 개발하고 있습니다. 이전 ',
+            ['strong', '에이원퍼포먼스팩토리'], '에서 마케팅 업무 자동화 솔루션을 1인 기획·개발·운영했고, ',
+            ['strong', '주네스글로벌코리아'], ' 재경부에서 5년 4개월간 자금·결산을 담당했습니다.'
+        ];
+    parts.forEach(function(p){
+        if(typeof p === 'string'){
+            el.appendChild(document.createTextNode(p));
+        }else{
+            var node = document.createElement(p[0]);
+            node.textContent = p[1];
+            el.appendChild(node);
+        }
+    });
+}
+
+function applyLanguage(lang){
+    var safeLang = lang === 'en' ? 'en' : 'ko';
+    var dict = I18N_TEXT[safeLang];
+    document.documentElement.lang = safeLang;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+        var key = el.getAttribute('data-i18n');
+        if(dict[key] !== undefined) el.textContent = dict[key];
+    });
+    renderQuickProfileBio(safeLang);
+    var btn = document.getElementById('lang-toggle');
+    if(btn){
+        btn.setAttribute('data-lang', safeLang);
+        btn.textContent = safeLang === 'ko' ? 'EN' : 'KO';
+        btn.setAttribute('aria-label', safeLang === 'ko' ? 'Switch to English' : '한국어로 전환');
+    }
+    try{ localStorage.setItem('portfolio-lang', safeLang); }catch(_e){}
+    if(window.RenaAssistant && typeof window.RenaAssistant.setLang === 'function'){
+        window.RenaAssistant.setLang(safeLang);
+    }
+}
+
+function toggleLanguage(){
+    var next = document.documentElement.lang === 'en' ? 'ko' : 'en';
+    applyLanguage(next);
+}
+
+function initLanguage(){
+    var saved = 'ko';
+    try{ saved = localStorage.getItem('portfolio-lang') || 'ko'; }catch(_e){}
+    if(saved === 'en') applyLanguage('en');
+    else applyLanguage('ko');
+}
+
+// ═══ 1-MINUTE EXECUTIVE PRINT / PDF SUMMARY ═══
+function printExecutiveSummary(){
+    if(window.RenaAssistant && typeof window.RenaAssistant.close === 'function'){
+        window.RenaAssistant.close();
+    }
+    window.print();
+}
+
+// ═══ LIVE PRODUCTION HEALTH STATUS BADGES ═══
+function initLiveHealthBadges(){
+    var badges = document.querySelectorAll('.cd-live[data-health-url]');
+    if(!badges.length || typeof window.fetch !== 'function') return;
+    if(navigator.onLine === false) return;
+
+    badges.forEach(function(badge){
+        var url = badge.getAttribute('data-health-url');
+        if(!url) return;
+        var statusSpan = badge.querySelector('.live-status');
+        var started = Date.now();
+        var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        var timer = setTimeout(function(){
+            if(controller) controller.abort();
+        }, 4500);
+
+        fetch(url, {
+            method: 'GET',
+            mode: 'no-cors',
+            cache: 'no-store',
+            signal: controller ? controller.signal : undefined
+        }).then(function(){
+            clearTimeout(timer);
+            var ms = Math.max(1, Date.now() - started);
+            badge.classList.add('is-verified');
+            badge.setAttribute('title', 'Production Verified (' + ms + 'ms)');
+            if(statusSpan) statusSpan.textContent = '· ONLINE';
+        }).catch(function(){
+            clearTimeout(timer);
+            // Graceful fallback: keep default LIVE/PLAY badge without showing error
+            badge.setAttribute('title', 'Live Deployment (Standby / Offline view)');
+        });
     });
 }
