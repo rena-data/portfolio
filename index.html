@@ -37,7 +37,7 @@
     <meta name="twitter:image" content="https://rena-data.github.io/portfolio/og-image.png">
     <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261228g">
+    <link rel="stylesheet" href="styles.css?v=20261228i">
 </head>
 <body>
 
@@ -111,7 +111,7 @@
                     </div>
                     <div class="hi-metrics">
                         <div class="hi-metric"><strong>80%</strong><span data-i18n="hero.m1">업무 절감</span></div>
-                        <div class="hi-metric"><strong>660+</strong><span data-i18n="hero.m2">자동화 테스트</span></div>
+                        <div class="hi-metric"><strong>720+</strong><span data-i18n="hero.m2">자동화 테스트</span></div>
                         <div class="hi-metric"><strong>$0</strong><span data-i18n="hero.m3">운영비</span></div>
                     </div>
                 </div>
@@ -200,7 +200,7 @@
     <div class="proj-header reveal">
         <div class="sec-title" data-i18n="sec.proj.title">개인 프로젝트</div>
         <div class="filter-bar" role="tablist" aria-label="개인 프로젝트 카테고리 필터">
-            <button class="filter-btn active" data-i18n="filter.all" onclick="filterProjects('all',this)">전체 (8)</button>
+            <button class="filter-btn active" data-i18n="filter.all" onclick="filterProjects('all',this)">전체 (9)</button>
             <button class="filter-btn" data-i18n="filter.ai" onclick="filterProjects('ai',this)">AI · RAG</button>
             <button class="filter-btn" data-i18n="filter.data" onclick="filterProjects('data',this)">자동화 · 데이터</button>
             <button class="filter-btn" data-i18n="filter.service" onclick="filterProjects('service',this)">웹 · 서비스</button>
@@ -240,15 +240,14 @@
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="cg cg-standard" id="side-projects-standard">
-            <div class="cd reveal" data-cat="ai service" onclick="go('pemoticon')">
+            <div class="cd featured reveal" data-cat="ai service" onclick="go('pemoticon')">
                 <span class="cd-live" data-health-url="https://emoticon-studio-ieqs.onrender.com/health" title="Live Production Service"><span class="live-dot"></span>LIVE<span class="live-status"></span></span>
                 <div class="ci ci-contain"><img src="screenshots/emoticon_card.png" alt="Emoticon Studio"></div>
                 <div class="cb">
-                    <div class="cn">PROJECT 01</div>
+                    <div class="cd-flag-row"><div class="cn">PROJECT 01</div><span class="cd-flagship">★ FLAGSHIP</span></div>
                     <div class="ct">Emoticon Studio</div>
                     <div class="cdesc" data-i18n="proj.emoticon.desc">스케치·아이디어 → 10개 플랫폼 규격 이모티콘·인스타툰. Studio Tooling UI · 순수 Pillow 배경제거 · JSON 백업 · pytest 105건.</div>
+                    <div class="cd-kpis"><span class="cd-kpi"><b>/health</b> 200</span><span class="cd-kpi"><b>규격</b> 10종</span><span class="cd-kpi"><b>pytest</b> 105건</span></div>
                     <div class="ctags"><span class="ctag">FastAPI</span><span class="ctag">Gemini API</span><span class="ctag">Pillow</span><span class="ctag">PWA</span></div>
                     <div class="cd-footer">
                         <div class="cd-links">
@@ -259,6 +258,8 @@
                     </div>
                 </div>
             </div>
+        </div>
+        <div class="cg cg-standard" id="side-projects-standard">
             <div class="cd reveal" data-cat="data" onclick="go('p1')">
                 <div class="ci ci-framed"><img src="screenshots/fintech_dashboard.png" alt="Fintech Intelligence 대시보드"></div>
                 <div class="cb">
@@ -321,6 +322,19 @@
                             <a class="cd-ext live" href="https://rena-data.github.io/raising-pet/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Play ↗</a>
                             <a class="cd-ext" href="https://github.com/rena-data/raising-pet" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">GitHub ↗</a>
                         </div>
+                        <span class="cd-more">상세 보기 →</span>
+                    </div>
+                </div>
+            </div>
+            <div class="cd reveal" data-cat="ai service" onclick="go('pmbti')">
+                <div class="ci"><img src="screenshots/mbti_01_home.png" alt="MBTI Persona Chat"></div>
+                <div class="cb">
+                    <div class="cn">PROJECT 09</div>
+                    <div class="ct">MBTI Persona Chat</div>
+                    <div class="cdesc" data-i18n="proj.pmbti.desc">4축 양극 스펙트럼 로컬 0-LLM 진단 · Canvas PNG 공유 카드 · 16 페르소나 SSE 스트리밍 대화 · 친밀도 Lv · 강점 미션 · Vitest 64건.</div>
+                    <div class="ctags"><span class="ctag">React 19</span><span class="ctag">Vercel</span><span class="ctag">SSE</span><span class="ctag">64 tests</span></div>
+                    <div class="cd-footer">
+                        <div class="cd-links"><a class="cd-ext" href="https://github.com/rena-data/mbti-persona-chat" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">GitHub ↗</a></div>
                         <span class="cd-more">상세 보기 →</span>
                     </div>
                 </div>
@@ -1202,6 +1216,66 @@
 </div>
 </div>
 
+<!-- ═══ PROJECT 9: MBTI Persona Chat ═══ -->
+<div class="page" id="page-pmbti">
+<div class="container" style="padding:3rem 2rem">
+    <button class="back" onclick="go('landing')">← 돌아가기</button>
+    <div class="ph"><div class="pn">09</div><div class="pt">MBTI Persona Chat</div><div class="ps">4축 양극 스펙트럼 MBTI 진단 · 16 페르소나 SSE AI 대화 · $0 Vercel Serverless · 개인 프로젝트</div><div class="ph-links"><a class="ph-link" href="https://github.com/rena-data/mbti-persona-chat" target="_blank" rel="noopener noreferrer">GitHub 레포지토리 ↗</a></div></div>
+
+    <div class="story">
+        <div class="story-label">Background</div>
+        <div class="story-title">왜 이 프로젝트를 시작했나?</div>
+        <div class="story-text">기존 MBTI 테스트는 결과 텍스트를 한 번 읽고 끝나버려 재방문이나 깊은 자기 이해로 이어지지 않습니다.<br>진단 직후 16개 페르소나와 실시간으로 대화하며 친밀도를 쌓고 강점 미션을 수행하는 인터랙티브 AI 서비스를 $0 서버리스 구조로 구현했습니다.</div>
+        <div class="sh warn"><p><strong>문제:</strong> 단발성 MBTI 진단 페이지의 낮은 몰입도 + 프론트엔드 단독 AI 연동 시 API 키 노출·프롬프트 변조 및 무료 티어 할당량 초과(429/503) 위험.</p></div>
+        <div class="sh"><p><strong>해결:</strong> 4축 양극 스펙트럼 진단은 로컬 0-LLM으로 즉시 처리하고, 대화 단계에서만 Vercel Serverless Function이 16 페르소나 프롬프트를 서버사이드 조립 후 3단계 Gemini 폴백 + SSE 스트리밍으로 응답하는 $0 아키텍처를 설계했습니다.</p></div>
+    </div>
+
+    <div class="story">
+        <div class="story-label">Build</div>
+        <div class="story-title">진단 → 공유 카드 → SSE 페르소나 대화</div>
+        <div class="carousel" id="mbti-carousel">
+            <div class="carousel-track">
+                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/mbti_01_home.png" alt="홈 및 4 기질 16 페르소나 미리보기"></div><div class="gi-cap"><strong>홈 · 4 기질 · 16 페르소나 미리보기</strong> — 4개 기질 그룹과 16종 MBTI 페르소나 프리뷰 탐색 및 즉시 진단 진입</div></div>
+                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/mbti_02_result.png" alt="4축 양극 스펙트럼 결과 및 Canvas PNG 공유 카드"></div><div class="gi-cap"><strong>4축 양극 스펙트럼 결과 + Canvas PNG 공유 카드</strong> — 로컬 0-LLM 즉시 채점, 4축 성향 스펙트럼 시각화 및 브라우저 네이티브 Canvas PNG 카드 저장</div></div>
+                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/mbti_03_chat.png" alt="SSE 스트리밍 페르소나 대화 및 친밀도 강점 미션"></div><div class="gi-cap"><strong>SSE 스트리밍 페르소나 대화 + 친밀도 Lv · 강점 미션</strong> — 서버사이드 프롬프트 조립 기반 실시간 타이핑 스트리밍, 대화 누적 친밀도 레벨업 및 맞춤 강점 미션 트래커</div></div>
+            </div>
+            <button class="carousel-btn carousel-prev" aria-label="이전 슬라이드" onclick="slideCarousel('mbti-carousel',-1)">&#8249;</button>
+            <button class="carousel-btn carousel-next" aria-label="다음 슬라이드" onclick="slideCarousel('mbti-carousel',1)">&#8250;</button>
+            <div class="carousel-thumbs" id="mbti-carousel-thumbs"></div>
+        </div>
+        <div class="fcards">
+            <div class="fc c1"><div class="fct">0-LLM 진단 · Canvas 공유 카드</div><ul><li>4축 양극 스펙트럼(E/I · S/N · T/F · J/P) 로컬 순수 로직 채점 — API 비용·지연 0</li><li>4 기질 · 16 페르소나 성향 카드 탐색 및 브라우저 네이티브 Canvas PNG 공유 카드 자동 생성</li><li>반응형 UI · React 19 + TypeScript + Vite 기반 빠른 클라이언트 인터랙션</li></ul></div>
+            <div class="fc c1"><div class="fct">SSE 스트리밍 · 친밀도 · 강점 미션</div><ul><li>Vercel Serverless Function에서 페르소나·친밀도·미션 컨텍스트를 서버사이드 조립 후 SSE 스트리밍</li><li>3단계 Gemini 모델 폴백 체인으로 무료 티어 429/503 장애 시 자동 무중단 전환</li><li>대화 턴 누적 친밀도 Lv 시스템 + 유형별 강점 미션 체크리스트 트래커</li></ul></div>
+        </div>
+    </div>
+
+    <div class="story">
+        <div class="story-label">Results</div>
+        <div class="story-title">핵심 성과</div>
+        <div class="fcards">
+            <div class="fc c2"><div class="fct">정량적</div><ul><li>Vitest 자동화 테스트 <span class="stat" data-count="64" data-suffix="개">64개</span> 통과 (진단 엔진·SSE 파서·프롬프트 조립·UI 상태 검증)</li><li>3단계 Gemini 모델 폴백 + 로컬 0-LLM 진단으로 월 운영비 <b>$0</b> Vercel Serverless 운영</li><li>4 기질 · 16 페르소나 전체 시스템 프롬프트 및 강점 미션 데이터셋 완비</li></ul></div>
+            <div class="fc c2"><div class="fct">엔지니어링</div><ul><li>서버사이드 프롬프트 조립으로 API 키 보호 및 클라이언트 프롬프트 인젝션 표면 축소</li><li>외부 캡처 라이브러리 없이 순수 Canvas API로 고해상도 PNG 공유 카드 생성</li><li>스트리밍 중단·에러 복구·모바일 뷰포트까지 일관된 UX 설계</li></ul></div>
+        </div>
+    </div>
+
+    <div class="story">
+        <div class="story-label">Decisions</div>
+        <div class="story-title">기술 선택 · 트레이드오프</div>
+        <div class="sh">
+            <ul class="dlist">
+                <li><strong>서버사이드 프롬프트 조립 (Vercel Serverless)</strong> — 클라이언트에서 시스템 프롬프트를 보내면 API 키 노출뿐 아니라 악의적 프롬프트 변조가 가능해, Vercel Serverless Function 내부에서 16 페르소나·친밀도·미션 프롬프트를 조립하도록 격리.</li>
+                <li><strong>로컬 0-LLM 진단 엔진</strong> — MBTI 4축 채점은 결정적 로직으로 충분하므로 LLM 호출 없이 브라우저에서 즉시 계산해 지연·비용을 0으로 줄이고, LLM 할당량은 가치가 큰 실시간 대화에만 집중.</li>
+                <li><strong>3단계 Gemini 모델 폴백 + SSE 스트리밍</strong> — 무료 Gemini API의 일시적 429/503 오류에 대비해 3개 모델 폴백 체인을 구성하고, SSE 토큰 스트리밍으로 첫 토큰 응답 체감 속도를 개선.</li>
+                <li><strong>네이티브 Canvas API PNG 공유 카드</strong> — <code>html2canvas</code> 등 무거운 DOM 캡처 라이브러리 대신 순수 Canvas 드로잉을 선택해 번들 크기를 줄이고 OS·폰트별 렌더링 깨짐을 방지.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="tb"><span class="tl">Tech</span><span class="sk">React 19</span><span class="sk">TypeScript</span><span class="sk">Vite</span><span class="sk">Vercel Serverless</span><span class="sk">Gemini API</span><span class="sk">SSE</span><span class="sk">Canvas API</span><span class="sk">Vitest</span></div>
+    <div class="future"><div class="future-title">향후 계획</div><ul><li>16 페르소나별 심화 대화 시나리오·관계 궁합 모드 및 강점 미션 리워드 확장</li><li>대화 히스토리 로컬 내보내기·공유 링크 및 실사용자 피드백 기반 프롬프트 튜닝</li></ul></div>
+</div>
+</div>
+
 <!-- ═══ BOOTCAMP 1: 보험 데이터 ═══ -->
 <div class="page" id="page-bp1">
 <div class="container" style="padding:3rem 2rem">
@@ -1491,7 +1565,7 @@
     <div class="ps-kpis">
         <div class="ps-kpi"><strong>6년+</strong><span>Total Experience</span></div>
         <div class="ps-kpi"><strong>80%↓</strong><span>Core Manual Work</span></div>
-        <div class="ps-kpi"><strong>660+</strong><span>Automated Tests</span></div>
+        <div class="ps-kpi"><strong>720+</strong><span>Automated Tests</span></div>
         <div class="ps-kpi"><strong>$0/mo</strong><span>Live Ops Cost</span></div>
     </div>
 
@@ -1526,7 +1600,7 @@
     </div>
 
     <div class="ps-sec">
-        <div class="ps-sec-title" data-i18n="print.sec.proj">Selected Projects (8)</div>
+        <div class="ps-sec-title" data-i18n="print.sec.proj">Selected Projects (9)</div>
         <div class="ps-grid">
             <div class="ps-proj"><div class="ps-proj-top"><strong>DoXA — Enterprise AI Search</strong><span>Recall@3 1.000 · 138 tests</span></div><p>10포맷 OCR·BM25+Dense+RRF+Rerank·SSE RAG 인용·JWT/ES ACL/OIDC · 전 구간 로컬 $0</p></div>
             <div class="ps-proj"><div class="ps-proj-top"><strong>Beauty AI Analyze (LIVE)</strong><span>/health 200 · 114 tests</span></div><p>Gemini Vision 4모델 폴백·매거진 결과 6종·올리브영/무신사 커머스·Supabase /admin CTR</p></div>
@@ -1536,6 +1610,7 @@
             <div class="ps-proj"><div class="ps-proj-top"><strong>Fin Scraper</strong><span>4,286 Stocks · 47 tests</span></div><p>전종목 비동기 수집 · Quant Terminal 실시간 스크리너 · 네이버 JSON API 라이브 갱신·상대 PER</p></div>
             <div class="ps-proj"><div class="ps-proj-top"><strong>Stock Signal AI</strong><span>F1 64.2% · 73 tests</span></div><p>반도체 7종목 LSTM · Walk-Forward · 리밸런싱·Sharpe 히트맵 · Research Desk UI</p></div>
             <div class="ps-proj"><div class="ps-proj-top"><strong>Raising Pet (PLAY LIVE)</strong><span>PWA · 106 tests</span></div><p>정통 레트로 핸드헬드 UI · 밸런스 튜닝 · 오늘의 챌린지 · 8비트 Web Audio SFX</p></div>
+            <div class="ps-proj"><div class="ps-proj-top"><strong>MBTI Persona Chat</strong><span>Vercel SSE · 64 tests</span></div><p>로컬 0-LLM 4축 진단 · Canvas PNG 공유 카드 · 16 페르소나 SSE 대화 · 3단계 Gemini 폴백 $0</p></div>
         </div>
     </div>
 
@@ -1553,8 +1628,8 @@
 <footer><div class="container"><a href="javascript:void(0)" onclick="go('about')" style="text-decoration:none;cursor:pointer">이기쁨</a> | <a href="javascript:void(0)" onclick="openContact()" style="text-decoration:none;cursor:pointer">ldsjoy@naver.com</a> | <a href="https://github.com/rena-data" target="_blank" rel="noopener noreferrer">GitHub</a></div><div class="container" style="margin-top:.5rem;font-size:.66rem;opacity:.5">Icons by <a href="https://icons8.com" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Icons8</a></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js" integrity="sha512-jEnuDt6jfecCjthQAJ+ed0MTVA++5ZKmlUcmDGBv2vUI/REn6FuIdixLNnQT+vKusE2hhTk2is3cFvv5wA+Sgg==" crossorigin="anonymous"></script>
-<script src="i18n-details.js?v=20261228h"></script>
-<script src="app.js?v=20261228h"></script>
-<script src="ai-assistant.js?v=20261228f"></script>
+<script src="i18n-details.js?v=20261228i"></script>
+<script src="app.js?v=20261228i"></script>
+<script src="ai-assistant.js?v=20261228i"></script>
 </body>
 </html>
