@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https://cdn.jsdelivr.net https://cdn.simpleicons.org https://img.icons8.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://cdn.jsdelivr.net https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https://cdn.jsdelivr.net https://cdn.simpleicons.org https://img.icons8.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://cdn.jsdelivr.net https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://beauty-ai-analyze.onrender.com https://emoticon-studio-ieqs.onrender.com https://rena-data.github.io">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>document.documentElement.classList.add('js');</script>
     <title>이기쁨 포트폴리오 | AX · AI Automation</title>
@@ -25,11 +25,13 @@
     <div class="top-nav-inner">
         <button class="nav-brand" onclick="go('landing')">이기쁨 <span>AX · AI</span></button>
         <nav class="nav-links" aria-label="주요 섹션 이동">
-            <button class="nav-link" data-sec="sec-about" onclick="goSection('sec-about')">About</button>
-            <button class="nav-link" data-sec="sec-work" onclick="goSection('sec-work')">Work</button>
-            <button class="nav-link" data-sec="sec-projects" onclick="goSection('sec-projects')">Projects</button>
-            <button class="nav-link" data-sec="sec-bootcamp" onclick="goSection('sec-bootcamp')">Bootcamp</button>
-            <button class="nav-cta" onclick="openContact()">Contact</button>
+            <button class="nav-link" data-sec="sec-about" data-i18n="nav.about" onclick="goSection('sec-about')">About</button>
+            <button class="nav-link" data-sec="sec-work" data-i18n="nav.work" onclick="goSection('sec-work')">Work</button>
+            <button class="nav-link" data-sec="sec-projects" data-i18n="nav.projects" onclick="goSection('sec-projects')">Projects</button>
+            <button class="nav-link" data-sec="sec-bootcamp" data-i18n="nav.bootcamp" onclick="goSection('sec-bootcamp')">Bootcamp</button>
+            <button class="nav-util nav-lang" id="lang-toggle" data-lang="ko" onclick="toggleLanguage()" aria-label="Switch to English">EN</button>
+            <button class="nav-util nav-print" id="print-btn" data-i18n="nav.print" onclick="printExecutiveSummary()">1분 요약 PDF</button>
+            <button class="nav-cta" data-i18n="nav.contact" onclick="openContact()">Contact</button>
         </nav>
     </div>
 </header>
@@ -43,9 +45,9 @@
         <div class="hero-top">
             <div class="hero-left reveal">
                 <span class="hero-tag">PORTFOLIO 2026</span>
-                <h1>숫자를 읽고, 문제를 정의하고<br><span class="hl">서비스로 해결합니다</span></h1>
+                <h1><span data-i18n="hero.h1.pre">숫자를 읽고, 문제를 정의하고</span><br><span class="hl" data-i18n="hero.h1.hl">서비스로 해결합니다</span></h1>
                 <div class="hero-role"><span id="typed-role" aria-hidden="true">AI Automation Engineer</span><span class="type-cursor" aria-hidden="true"></span><span class="sr-only">AI Automation Engineer · AX Engineer · AI Service Builder · Data Analyst</span></div>
-                <p class="hero-desc">회계·재무 5년의 비즈니스 감각 위에, AI 에이전트·워크플로우와 자동화 솔루션을 직접 기획·개발·운영합니다. 문제 정의부터 배포·운영까지 직무 경계 없이 해결합니다.</p>
+                <p class="hero-desc" data-i18n="hero.desc">회계·재무 5년의 비즈니스 감각 위에, AI 에이전트·워크플로우와 자동화 솔루션을 직접 기획·개발·운영합니다. 문제 정의부터 배포·운영까지 직무 경계 없이 해결합니다.</p>
                 <div class="hero-timeline">
                     <span>[2026.08]</span> 야몬(Yamon) 합류 · AI 개발자<br>
                     <span>[2026.05]</span> Beauty AI 서비스 라이브<br>
@@ -56,7 +58,8 @@
                     <span>[2024.11]</span> 데이터 분석 부트캠프 시작
                 </div>
                 <div class="hero-btns">
-                    <button class="bf" onclick="go('about')">About Me 상세</button>
+                    <button class="bf" data-i18n="hero.btn.about" onclick="go('about')">About Me 상세</button>
+                    <button class="bo" data-i18n="hero.btn.print" onclick="printExecutiveSummary()">1분 요약 PDF</button>
                     <a href="https://github.com/rena-data" target="_blank" rel="noopener noreferrer" class="bo">GitHub</a>
                     <a href="https://ldsjoy.tistory.com/" target="_blank" rel="noopener noreferrer" class="bo">Blog</a>
                     <button class="bo" onclick="openContact()">Contact</button>
@@ -71,31 +74,31 @@
                     <div class="hi-flow">
                         <div class="hi-node hi-n1">
                             <div class="hi-node-top"><span class="hi-step">01 · DOMAIN</span><span class="hi-chip">Business</span></div>
-                            <div class="hi-node-title">재무·회계 5년</div>
-                            <div class="hi-node-sub">자금·결산·표준화 · 숫자 기반 문제 정의</div>
+                            <div class="hi-node-title" data-i18n="hero.n1.title">재무·회계 5년</div>
+                            <div class="hi-node-sub" data-i18n="hero.n1.sub">자금·결산·표준화 · 숫자 기반 문제 정의</div>
                         </div>
                         <div class="hi-conn" aria-hidden="true"><span class="hi-beam"></span></div>
                         <div class="hi-node hi-n2">
                             <div class="hi-node-top"><span class="hi-step">02 · BUILD</span><span class="hi-chip">Automation</span></div>
-                            <div class="hi-node-title">AI 자동화 · 데이터</div>
-                            <div class="hi-node-sub">Python · FastAPI · RAG · 크롤링 · CI/CD</div>
+                            <div class="hi-node-title" data-i18n="hero.n2.title">AI 자동화 · 데이터</div>
+                            <div class="hi-node-sub" data-i18n="hero.n2.sub">Python · FastAPI · RAG · 크롤링 · CI/CD</div>
                         </div>
                         <div class="hi-conn" aria-hidden="true"><span class="hi-beam hi-beam-2"></span></div>
                         <div class="hi-node hi-n3">
                             <div class="hi-node-top"><span class="hi-step">03 · SHIP</span><span class="hi-chip live">Production</span></div>
-                            <div class="hi-node-title">$0 실서비스 운영</div>
-                            <div class="hi-node-sub">Render · Supabase · 로컬 LLM · 무중단</div>
+                            <div class="hi-node-title" data-i18n="hero.n3.title">$0 실서비스 운영</div>
+                            <div class="hi-node-sub" data-i18n="hero.n3.sub">Render · Supabase · 로컬 LLM · 무중단</div>
                         </div>
                     </div>
                     <div class="hi-metrics">
-                        <div class="hi-metric"><strong>80%</strong><span>업무 절감</span></div>
-                        <div class="hi-metric"><strong>534+</strong><span>자동화 테스트</span></div>
-                        <div class="hi-metric"><strong>$0</strong><span>운영비</span></div>
+                        <div class="hi-metric"><strong>80%</strong><span data-i18n="hero.m1">업무 절감</span></div>
+                        <div class="hi-metric"><strong>530+</strong><span data-i18n="hero.m2">자동화 테스트</span></div>
+                        <div class="hi-metric"><strong>$0</strong><span data-i18n="hero.m3">운영비</span></div>
                     </div>
                 </div>
                 <div class="hero-meta">
-                    <div class="hero-meta-row"><span>FOCUS</span><span class="hero-meta-val">AI 업무 자동화</span></div>
-                    <div class="hero-meta-row"><span>READING</span><span class="hero-meta-val">AI 서비스 프로덕트 설계</span></div>
+                    <div class="hero-meta-row"><span>FOCUS</span><span class="hero-meta-val" data-i18n="hero.meta.focus">AI 업무 자동화</span></div>
+                    <div class="hero-meta-row"><span>READING</span><span class="hero-meta-val" data-i18n="hero.meta.reading">AI 서비스 프로덕트 설계</span></div>
                     <div class="hero-meta-row"><span>LOCATION</span><span class="hero-meta-val">Seoul, KR</span></div>
                 </div>
             </div>
@@ -105,19 +108,19 @@
         <div class="summary">
             <div class="sum-card reveal">
                 <div class="sum-num" data-count="6" data-suffix="년+">6년+</div>
-                <div class="sum-label">총 경력</div>
+                <div class="sum-label" data-i18n="sum.career">총 경력</div>
             </div>
             <div class="sum-card reveal">
                 <div class="sum-num" data-count="80" data-suffix="%">80%</div>
-                <div class="sum-label">핵심 반복업무 절감</div>
+                <div class="sum-label" data-i18n="sum.save">핵심 반복업무 절감</div>
             </div>
             <div class="sum-card reveal">
                 <div class="sum-num">$0</div>
-                <div class="sum-label">실서비스 운영비</div>
+                <div class="sum-label" data-i18n="sum.cost">실서비스 운영비</div>
             </div>
             <div class="sum-card reveal">
                 <div class="sum-num" data-count="4" data-suffix="개">4개</div>
-                <div class="sum-label">실무 자동화 광고주</div>
+                <div class="sum-label" data-i18n="sum.clients">실무 자동화 광고주</div>
             </div>
         </div>
     </section>
@@ -126,26 +129,26 @@
     <div class="qp reveal anchor-target" id="sec-about">
         <div class="qp-info">
             <div class="qp-name">이기쁨 <span style="font-size:.8rem;color:var(--sub);font-weight:400">Lee Gippeum</span></div>
-            <div class="qp-role">AI Engineer · AI Automation &amp; AX</div>
-            <div class="qp-exp">
+            <div class="qp-role" data-i18n="qp.role">AI Engineer · AI Automation &amp; AX</div>
+            <div class="qp-exp" id="qp-exp-text">
                 현재 <strong>야몬(Yamon)</strong>에서 <strong>AI 개발자</strong>로 Langflow·멀티 에이전트 워크플로우·RAG 기반 AI 솔루션을 개발하고 있습니다. 이전 <strong>에이원퍼포먼스팩토리</strong>에서 마케팅 업무 자동화 솔루션을 1인 기획·개발·운영했고, <strong>주네스글로벌코리아</strong> 재경부에서 5년 4개월간 자금·결산을 담당했습니다.
             </div>
             <div class="qp-more">
-                <button class="more-link" onclick="go('about')">경력 상세 보기 →</button>
+                <button class="more-link" data-i18n="qp.more" onclick="go('about')">경력 상세 보기 →</button>
             </div>
         </div>
         <div class="qp-skills">
-            <div class="sk-cat"><span class="sk-cat-label">데이터</span><div class="sk-list"><span class="sk">Python</span><span class="sk">SQL</span><span class="sk">Pandas</span><span class="sk">Elasticsearch</span><span class="sk">MongoDB</span></div></div>
-            <div class="sk-cat"><span class="sk-cat-label">분석</span><div class="sk-list"><span class="sk">Tableau</span><span class="sk">GA4</span><span class="sk">NumPy</span><span class="sk">Plotly</span></div></div>
-            <div class="sk-cat"><span class="sk-cat-label">백엔드</span><div class="sk-list"><span class="sk">FastAPI</span><span class="sk">Streamlit</span><span class="sk">Docker</span><span class="sk">Dokploy</span><span class="sk">GitOps</span><span class="sk">Supabase</span><span class="sk">Playwright</span></div></div>
-            <div class="sk-cat"><span class="sk-cat-label">AI</span><div class="sk-list"><span class="sk">Langflow</span><span class="sk">Claude Code</span><span class="sk">Codex</span><span class="sk">ChatGPT</span><span class="sk">Gemini</span><span class="sk">MCP</span><span class="sk">Ollama</span><span class="sk">Cursor</span><span class="sk">n8n</span></div></div>
-            <div class="sk-cat"><span class="sk-cat-label">도구</span><div class="sk-list"><span class="sk">Git</span><span class="sk">GitHub Actions</span><span class="sk">pytest</span><span class="sk">Linux</span><span class="sk">Jira</span><span class="sk">Slack</span></div></div>
+            <div class="sk-cat"><span class="sk-cat-label" data-i18n="qp.sk.data">데이터</span><div class="sk-list"><span class="sk">Python</span><span class="sk">SQL</span><span class="sk">Pandas</span><span class="sk">Elasticsearch</span><span class="sk">MongoDB</span></div></div>
+            <div class="sk-cat"><span class="sk-cat-label" data-i18n="qp.sk.analytics">분석</span><div class="sk-list"><span class="sk">Tableau</span><span class="sk">GA4</span><span class="sk">NumPy</span><span class="sk">Plotly</span></div></div>
+            <div class="sk-cat"><span class="sk-cat-label" data-i18n="qp.sk.backend">백엔드</span><div class="sk-list"><span class="sk">FastAPI</span><span class="sk">Streamlit</span><span class="sk">Docker</span><span class="sk">Dokploy</span><span class="sk">GitOps</span><span class="sk">Supabase</span><span class="sk">Playwright</span></div></div>
+            <div class="sk-cat"><span class="sk-cat-label" data-i18n="qp.sk.ai">AI</span><div class="sk-list"><span class="sk">Langflow</span><span class="sk">Claude Code</span><span class="sk">Codex</span><span class="sk">ChatGPT</span><span class="sk">Gemini</span><span class="sk">MCP</span><span class="sk">Ollama</span><span class="sk">Cursor</span><span class="sk">n8n</span></div></div>
+            <div class="sk-cat"><span class="sk-cat-label" data-i18n="qp.sk.tools">도구</span><div class="sk-list"><span class="sk">Git</span><span class="sk">GitHub Actions</span><span class="sk">pytest</span><span class="sk">Linux</span><span class="sk">Jira</span><span class="sk">Slack</span></div></div>
         </div>
     </div>
 
     <!-- Work · 실무 자동화 -->
-    <div class="sec-label reveal anchor-target" id="sec-work">Work · 실무</div>
-    <div class="sec-title reveal">마케팅 자동화 솔루션 <span style="font-size:.92rem;color:var(--sub);font-weight:600">— 4개 대형 광고주 · 1인 개발</span></div>
+    <div class="sec-label reveal anchor-target" id="sec-work" data-i18n="sec.work.label">Work · 실무</div>
+    <div class="sec-title reveal"><span data-i18n="sec.work.title">마케팅 자동화 솔루션</span> <span style="font-size:.92rem;color:var(--sub);font-weight:600" data-i18n="sec.work.sub">— 4개 대형 광고주 · 1인 개발</span></div>
     <div class="cg">
         <div class="wc reveal" onclick="go('w1')">
             <div class="cn">WORK 01 · API 자동화</div>
@@ -171,14 +174,14 @@
     </div>
 
     <!-- Side Projects -->
-    <div class="sec-label reveal anchor-target" id="sec-projects" style="margin-top:3rem">Side Projects</div>
+    <div class="sec-label reveal anchor-target" id="sec-projects" data-i18n="sec.proj.label" style="margin-top:3rem">Side Projects</div>
     <div class="proj-header reveal">
-        <div class="sec-title">개인 프로젝트</div>
+        <div class="sec-title" data-i18n="sec.proj.title">개인 프로젝트</div>
         <div class="filter-bar" role="tablist" aria-label="개인 프로젝트 카테고리 필터">
-            <button class="filter-btn active" onclick="filterProjects('all',this)">전체 (8)</button>
-            <button class="filter-btn" onclick="filterProjects('ai',this)">AI · RAG</button>
-            <button class="filter-btn" onclick="filterProjects('data',this)">자동화 · 데이터</button>
-            <button class="filter-btn" onclick="filterProjects('service',this)">웹 · 서비스</button>
+            <button class="filter-btn active" data-i18n="filter.all" onclick="filterProjects('all',this)">전체 (8)</button>
+            <button class="filter-btn" data-i18n="filter.ai" onclick="filterProjects('ai',this)">AI · RAG</button>
+            <button class="filter-btn" data-i18n="filter.data" onclick="filterProjects('data',this)">자동화 · 데이터</button>
+            <button class="filter-btn" data-i18n="filter.service" onclick="filterProjects('service',this)">웹 · 서비스</button>
         </div>
     </div>
     <div class="proj-grid-wrap" id="side-projects-grid">
@@ -188,7 +191,7 @@
                 <div class="cb">
                     <div class="cd-flag-row"><div class="cn">PROJECT 02</div><span class="cd-flagship">★ FLAGSHIP</span></div>
                     <div class="ct">DoXA — Enterprise AI Search</div>
-                    <div class="cdesc">사내 문서(10개 포맷)를 OCR·하이브리드 검색(BM25+Dense+RRF)으로 찾고 SSE 스트리밍 RAG·인용 답변까지. 전 구간 로컬·비용 $0.</div>
+                    <div class="cdesc">사내 문서(10개 포맷)를 OCR·하이브리드 검색(BM25+Dense+RRF)으로 찾고 SSE 스트리밍 RAG·인용 답변까지. Enterprise Knowledge Search UI · 전 구간 로컬·비용 $0.</div>
                     <div class="cd-kpis"><span class="cd-kpi"><b>Recall@3</b> 1.000</span><span class="cd-kpi"><b>P95</b> 72.8ms</span><span class="cd-kpi"><b>pytest</b> 118건</span></div>
                     <div class="ctags"><span class="ctag">FastAPI</span><span class="ctag">Elasticsearch</span><span class="ctag">RAG</span><span class="ctag">Ollama</span><span class="ctag">JWT/ACL</span></div>
                     <div class="cd-footer">
@@ -198,13 +201,13 @@
                 </div>
             </div>
             <div class="cd featured reveal" data-cat="ai service" onclick="go('p2')">
-                <span class="cd-live"><span class="live-dot"></span>LIVE</span>
+                <span class="cd-live" data-health-url="https://beauty-ai-analyze.onrender.com/health" title="Live Production Service"><span class="live-dot"></span>LIVE<span class="live-status"></span></span>
                 <div class="ci"><img src="screenshots/beauty_card.png" alt="Beauty AI Analyze"></div>
                 <div class="cb">
                     <div class="cd-flag-row"><div class="cn">PROJECT 07</div><span class="cd-flagship">★ FLAGSHIP</span></div>
                     <div class="ct">Beauty AI Analyze</div>
-                    <div class="cdesc">10만원짜리 퍼스널컬러 컨설팅을 AI Vision으로 10초 분석·실제 제품 추천까지. 실서비스 운영 중, 월 운영비 $0.</div>
-                    <div class="cd-kpis"><span class="cd-kpi"><b>/health</b> 200</span><span class="cd-kpi"><b>pytest</b> 88건</span><span class="cd-kpi"><b>운영비</b> $0</span></div>
+                    <div class="cdesc">AI Vision 10초 퍼스널컬러 진단·매거진 결과 페이지 6종·올리브영/무신사 커머스 카드 추천까지. 실서비스 운영 중, 월 운영비 $0.</div>
+                    <div class="cd-kpis"><span class="cd-kpi"><b>/health</b> 200</span><span class="cd-kpi"><b>pytest</b> 102건</span><span class="cd-kpi"><b>운영비</b> $0</span></div>
                     <div class="ctags"><span class="ctag">FastAPI</span><span class="ctag">Gemini API</span><span class="ctag">Supabase</span><span class="ctag">Render</span></div>
                     <div class="cd-footer">
                         <div class="cd-links">
@@ -218,12 +221,12 @@
         </div>
         <div class="cg cg-standard" id="side-projects-standard">
             <div class="cd reveal" data-cat="ai service" onclick="go('pemoticon')">
-                <span class="cd-live"><span class="live-dot"></span>LIVE</span>
+                <span class="cd-live" data-health-url="https://emoticon-studio-ieqs.onrender.com/health" title="Live Production Service"><span class="live-dot"></span>LIVE<span class="live-status"></span></span>
                 <div class="ci ci-contain"><img src="screenshots/emoticon_card.png" alt="Emoticon Studio"></div>
                 <div class="cb">
                     <div class="cn">PROJECT 01</div>
                     <div class="ct">Emoticon Studio</div>
-                    <div class="cdesc">스케치·아이디어 → 10개 플랫폼 규격 이모티콘·인스타툰. <br>순수 Pillow 배경제거 · 자동 검수/보정 · 94 tests.</div>
+                    <div class="cdesc">스케치·아이디어 → 10개 플랫폼 규격 이모티콘·인스타툰. <br>Studio Tooling UI · 순수 Pillow 배경제거 · JSON 백업 · 94 tests.</div>
                     <div class="ctags"><span class="ctag">FastAPI</span><span class="ctag">Gemini API</span><span class="ctag">Pillow</span><span class="ctag">PWA</span></div>
                     <div class="cd-footer">
                         <div class="cd-links">
@@ -239,7 +242,7 @@
                 <div class="cb">
                     <div class="cn">PROJECT 03</div>
                     <div class="ct">Fintech Intelligence</div>
-                    <div class="cdesc">흩어진 데이터를 한눈에. <br>4개 탭 대시보드 + 시나리오 시뮬레이터로 의사결정 지원.</div>
+                    <div class="cdesc">흩어진 데이터를 한눈에. <br>DuckDB↔BigQuery 분기 · 4탭 대시보드 + 12개월 런웨이 시뮬레이터.</div>
                     <div class="ctags"><span class="ctag">Python</span><span class="ctag">DuckDB</span><span class="ctag">Streamlit</span><span class="ctag">n8n</span></div>
                     <div class="cd-footer"><span class="cd-more">상세 보기 →</span></div>
                 </div>
@@ -249,7 +252,7 @@
                 <div class="cb">
                     <div class="cn">PROJECT 04</div>
                     <div class="ct">JobMate AI</div>
-                    <div class="cdesc">채용공고 URL → AI 파싱 · 이력서 A/B 매칭 · 면접 준비 → Sheets·Slack · 55 tests.</div>
+                    <div class="cdesc">Clean Workspace UI · 채용공고 AI 파싱 · 이력서 A/B · 면접 준비 · 오프라인 자동 폴백 · 55 tests.</div>
                     <div class="ctags"><span class="ctag">Gemini API</span><span class="ctag">Playwright</span><span class="ctag">Sheets API</span><span class="ctag">cron</span></div>
                     <div class="cd-footer">
                         <div class="cd-links"><a class="cd-ext" href="https://github.com/rena-data/jobmate-ai" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">GitHub ↗</a></div>
@@ -262,7 +265,7 @@
                 <div class="cb">
                     <div class="cn">PROJECT 05</div>
                     <div class="ct">Fin Scraper</div>
-                    <div class="cdesc">국내 전종목(4,286) 비동기 수집 + 스냅샷 변동 추적·상대 PER·Watchlist 리포트 · 33 tests.</div>
+                    <div class="cdesc">국내 전종목(4,286) 비동기 수집 + Quant Terminal 실시간 스크리너·상대 PER·Watchlist · 33 tests.</div>
                     <div class="ctags"><span class="ctag">Python</span><span class="ctag">asyncio</span><span class="ctag">BeautifulSoup</span><span class="ctag">크롤링</span></div>
                     <div class="cd-footer">
                         <div class="cd-links"><a class="cd-ext" href="https://github.com/rena-data/fin-scraper" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">GitHub ↗</a></div>
@@ -275,7 +278,7 @@
                 <div class="cb">
                     <div class="cn">PROJECT 06</div>
                     <div class="ct">Stock Signal AI</div>
-                    <div class="cdesc">반도체 7종목 LSTM 매매신호 + 리밸런싱 포트폴리오·Sharpe 히트맵 · 46 tests.</div>
+                    <div class="cdesc">Research Desk 다크 UI · 반도체 7종목 LSTM + 리밸런싱 포트폴리오·Sharpe 히트맵 · 46 tests.</div>
                     <div class="ctags"><span class="ctag">PyTorch</span><span class="ctag">LSTM</span><span class="ctag">FastAPI</span><span class="ctag">Streamlit</span></div>
                     <div class="cd-footer">
                         <div class="cd-links"><a class="cd-ext" href="https://github.com/rena-data/stock_trading_discriminator" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">GitHub ↗</a></div>
@@ -284,12 +287,12 @@
                 </div>
             </div>
             <div class="cd reveal" data-cat="service" onclick="go('p3')">
-                <span class="cd-live"><span class="live-dot"></span>PLAY</span>
+                <span class="cd-live" data-health-url="https://rena-data.github.io/raising-pet/" title="Live Playable Web App"><span class="live-dot"></span>PLAY<span class="live-status"></span></span>
                 <div class="ci"><img src="screenshots/pet_card.png" alt="Raising Pet"></div>
                 <div class="cb">
                     <div class="cn">PROJECT 08</div>
                     <div class="ct">Raising Pet</div>
-                    <div class="cdesc">"아무리 잘해도 결국 죽는" 킹받는 펫 게임. <br>PWA + 오늘의 챌린지 + 8비트 SFX · 82 tests.</div>
+                    <div class="cdesc">정통 레트로 핸드헬드 UI · 밸런스 튜닝 킹받는 펫 게임. <br>PWA + 오늘의 챌린지 + 8비트 SFX · 82 tests.</div>
                     <div class="ctags"><span class="ctag">Python</span><span class="ctag">JavaScript</span><span class="ctag">PWA</span><span class="ctag">pytest</span></div>
                     <div class="cd-footer">
                         <div class="cd-links">
@@ -303,8 +306,8 @@
         </div>
     </div>
 
-    <div class="sec-label reveal anchor-target" id="sec-bootcamp" style="margin-top:3rem">Bootcamp Projects</div>
-    <div class="sec-title reveal">데이터 분석 프로젝트</div>
+    <div class="sec-label reveal anchor-target" id="sec-bootcamp" data-i18n="sec.boot.label" style="margin-top:3rem">Bootcamp Projects</div>
+    <div class="sec-title reveal" data-i18n="sec.boot.title">데이터 분석 프로젝트</div>
     <div class="cg cg-4">
         <div class="cd reveal" onclick="go('bp1')">
             <div class="bc-head b1">
@@ -698,7 +701,7 @@
         </div>
     </div>
     <div class="tb"><span class="tl">Tech</span><span class="sk">FastAPI</span><span class="sk">Python</span><span class="sk">Pillow</span><span class="sk">Gemini API</span><span class="sk">Vanilla JS</span><span class="sk">Canvas</span><span class="sk">PWA</span><span class="sk">pytest</span><span class="sk">GitHub Actions</span><span class="sk">Render</span></div>
-    <div class="future"><div class="future-title">향후 계획 · 로드맵</div><ul><li><strong>구현 완료(최근):</strong> Render 무료 공개 배포(<code>/health</code> 200) · <code>POST /api/validate</code> 자동 검수 + <code>POST /api/optimize</code> 원클릭 규격 보정 · 애니메이션 FPS/루프 라이브 프리뷰 · 시트 컷 그리드 오버레이 · <code>localStorage</code> ‘내 작업’ &amp; 납품 ZIP</li><li>카톡 큰·움직이는 WebP 실전 납품 검증 및 사용자 피드백 기반 프리셋 확장</li></ul></div>
+    <div class="future"><div class="future-title">향후 계획 · 로드맵</div><ul><li><strong>구현 완료(최근):</strong> Studio Tooling Light 모노크롬 UI &amp; SVG 네비게이션 · 1클릭 JSON 백업/복원(내 작업) · Render 무료 공개 배포(<code>/health</code> 200) · <code>POST /api/validate</code> 자동 검수 + <code>POST /api/optimize</code> 원클릭 규격 보정 · 애니메이션 FPS/루프 라이브 프리뷰</li><li>카톡 큰·움직이는 WebP 실전 납품 검증 및 사용자 피드백 기반 프리셋 확장</li></ul></div>
 </div>
 </div>
 
@@ -811,7 +814,7 @@
         </div>
     </div>
     <div class="tb"><span class="tl">Tech</span><span class="sk">FastAPI</span><span class="sk">Streamlit</span><span class="sk">Elasticsearch</span><span class="sk">ko-sroberta</span><span class="sk">cross-encoder</span><span class="sk">Ollama</span><span class="sk">Tesseract</span><span class="sk">PyMuPDF</span><span class="sk">Docker</span><span class="sk">GitHub Actions</span></div>
-    <div class="future"><div class="future-title">향후 계획</div><ul><li><strong>구현 완료(최근):</strong> 4-Way Eval CI 실측 · FastAPI 인증/ES ACL · OIDC/JWKS RS256 훅 · 1,000건+ 합성 코퍼스 스케일 벤치마크(7,542 docs/s, RRF P95 22.3ms) · MD5 증분 매니페스트 &amp; 레이아웃 보존 OCR</li><li>실제 사내 IdP(Keycloak/Okta) 연동 검증 및 대용량 ES 샤딩 튜닝</li></ul></div>
+    <div class="future"><div class="future-title">향후 계획</div><ul><li><strong>구현 완료(최근):</strong> Enterprise Knowledge Search 테마 Streamlit UI 개편 · 4-Way Eval CI 실측 · FastAPI 인증/ES ACL · OIDC/JWKS RS256 훅 · 1,000건+ 합성 코퍼스 스케일 벤치마크(7,542 docs/s, RRF P95 22.3ms) · MD5 증분 매니페스트 &amp; 레이아웃 보존 OCR</li><li>실제 사내 IdP(Keycloak/Okta) 연동 검증 및 대용량 ES 샤딩 튜닝</li></ul></div>
 </div>
 </div>
 
@@ -918,7 +921,7 @@
         </div>
         <div class="fcards">
             <div class="fc c1"><div class="fct">AI 분석</div><ul><li>4계절 비교 + 별점 + S/A/B/C 등급</li><li>레이더 차트 (밝기/채도/대비/온기/선명도)</li><li>4분류 팔레트 (베이스/메인/포인트/뉴트럴)</li><li>아이섀도/립 컬러 진단</li></ul></div>
-            <div class="fc c1"><div class="fct">추천 + 액션</div><ul><li>뷰티 80개 + 패션 37개 실제 제품</li><li>옷 매칭 (S/A/B/C) + UTM 추적(유입 경로 추적)</li><li>리포트 다운로드 + SNS 5채널 공유</li></ul></div>
+            <div class="fc c1"><div class="fct">추천 + 액션</div><ul><li>올리브영·무신사 실제 제품 미디어 &amp; 커머스 카드 고도화(뷰티 80 + 패션 37)</li><li>유료 컨설팅급 매거진 결과 페이지 6종 개편 + 옷 매칭(S/A/B/C) + UTM 추적</li><li>리포트 다운로드 + SNS 5채널 공유</li></ul></div>
         </div>
     </div>
 
@@ -927,11 +930,11 @@
         <div class="story-title">기술적 챌린지 · 프로덕션 견고화</div>
         <div class="fcards">
             <div class="fc c2"><div class="fct">모델 폴백 + 스키마 검증</div><ul><li>공통 <code>gemini_client</code>로 4모델 폴백 + 2 API 키 로테이션 통합(일 3,000건 설계)</li><li>Pydantic v2 스키마 검증 + 3단계 JSON 자동 복구</li><li>EXIF 회전 보정 + Pillow 이미지 품질/조명 사전 가이드</li></ul></div>
-            <div class="fc c2"><div class="fct">$0 인프라 + 관측성·CI</div><ul><li>Render Free(<code>/health</code> 200 + <code>prompt_version</code>) + UptimeRobot + Supabase + Dockerfile</li><li>Supabase 관측성/퍼널 + 관리자 <code>/admin</code> 기간 필터·CSV 내보내기 + 모바일 스티키 CTA 바</li><li>pytest <span class="stat" data-count="88">88</span>건(100% 오프라인 모킹) · ruff · GitHub Actions CI · 보안 핫픽스(XSS/UUID/RateLimiter)</li></ul></div>
+            <div class="fc c2"><div class="fct">$0 인프라 + 관측성·CI</div><ul><li>Render Free(<code>/health</code> 200 + <code>prompt_version</code>) + UptimeRobot + Supabase + Dockerfile</li><li>Supabase 관측성/퍼널 + 관리자 <code>/admin</code> 기간 필터·CSV 내보내기 + 모바일 스티키 CTA 바</li><li>pytest <span class="stat" data-count="102">102</span>건(100% 오프라인 모킹) · ruff · GitHub Actions CI · 보안 핫픽스(XSS/UUID/RateLimiter)</li></ul></div>
         </div>
     </div>
 
-    <div class="sh"><p><strong>성과:</strong> 실서비스 배포 완료(<code>/health</code> 200) | 운영비 $0/월 | pytest 88건 · GitHub Actions CI | Supabase 관측성/퍼널 · <code>/admin</code> CTR/CSV 대시보드 | 8개 탭 + SNS 5채널 공유</p></div>
+    <div class="sh"><p><strong>성과:</strong> 실서비스 배포 완료(<code>/health</code> 200) | 운영비 $0/월 | pytest 102건 · GitHub Actions CI | 매거진 결과 페이지 6종 · 올리브영/무신사 커머스 카드 | Supabase 관측성/퍼널 · <code>/admin</code> CTR/CSV 대시보드</p></div>
     <div class="story">
         <div class="story-label">Decisions</div>
         <div class="story-title">기술 선택 · 트레이드오프</div>
@@ -945,7 +948,7 @@
         </div>
         </div>
     <div class="tb"><span class="tl">Tech</span><span class="sk">FastAPI</span><span class="sk">Gemini API</span><span class="sk">Supabase</span><span class="sk">JavaScript</span><span class="sk">Render</span><span class="sk">GA4</span><span class="sk">html2canvas</span><span class="sk">UptimeRobot</span><span class="sk">Kakao SDK</span></div>
-    <div class="future"><div class="future-title">향후 계획</div><ul><li><strong>구현 완료(최근):</strong> 실시간 촬영 품질 체크리스트 · 9:16 1장 요약 카드 · Supabase 관측성/퍼널 뷰 · 관리자 <code>/admin</code> 대시보드 · 제휴/UTM 링크 어트리뷰션 &amp; 추천 클릭 CTR 패널</li><li>실운영 트래픽 누적 후 모델 폴백률·전환 퍼널 회고 및 제휴 파트너스 ID 연결</li></ul></div>
+    <div class="future"><div class="future-title">향후 계획</div><ul><li><strong>구현 완료(최근):</strong> 유료 컨설팅급 매거진 결과 페이지 6종 개편 · 올리브영/무신사 제품 미디어 &amp; 커머스 카드 고도화 · 실시간 촬영 품질 체크리스트 · 9:16 1장 요약 카드 · Supabase 관측성/퍼널 뷰 · 관리자 <code>/admin</code> 대시보드 &amp; 추천 클릭 CTR 패널</li><li>실운영 트래픽 누적 후 모델 폴백률·전환 퍼널 회고 및 제휴 파트너스 ID 연결</li></ul></div>
 </div>
 </div>
 
@@ -1005,7 +1008,7 @@
         </div>
         </div>
     <div class="tb"><span class="tl">Tech</span><span class="sk">Python</span><span class="sk">JavaScript</span><span class="sk">Streamlit</span><span class="sk">SVG</span><span class="sk">CSS Animation</span><span class="sk">localStorage</span><span class="sk">pytest</span><span class="sk">GitHub Actions</span></div>
-    <div class="future"><div class="future-title">향후 계획</div><ul><li><strong>구현 완료(최근):</strong> GitHub Pages 공개 배포 · PWA(<code>manifest.json</code>·<code>sw.js</code>) · 추모카드 PNG 저장 · 칭호/엔딩 도감 · 명예의 전당 TOP 5 · <strong>🗓️ 오늘의 챌린지</strong> 결정적 시드 모드</li><li>실사용자 플레이 피드백 기반 난이도 곡선 튜닝 및 시즌 이벤트 확장</li></ul></div>
+    <div class="future"><div class="future-title">향후 계획</div><ul><li><strong>구현 완료(최근):</strong> 정통 레트로 핸드헬드 UI 리디자인 · 난이도·피로도·연쇄붕괴·이벤트 밸런스 튜닝 · GitHub Pages 공개 배포 · PWA(<code>manifest.json</code>·<code>sw.js</code>) · 추모카드 PNG 저장 · 칭호/엔딩 도감 · 명예의 전당 TOP 5 · <strong>🗓️ 오늘의 챌린지</strong> 결정적 시드 모드</li><li>실사용자 플레이 피드백 기반 난이도 곡선 튜닝 및 시즌 이벤트 확장</li></ul></div>
 </div>
 </div>
 
@@ -1036,7 +1039,7 @@
         </div>
         <div class="fcards">
             <div class="fc c1"><div class="fct">수집 파이프라인</div><ul><li>네이버 금융 시총순위 정적 HTML 파싱 + 공유 rate-limiter 기반 <code>asyncio.Semaphore</code> 비동기 수집</li><li>결측치(<code>N/A</code>)→<code>None</code> 명시적 처리 및 적자(PER≤0) 제외로 스크리닝 왜곡 제거</li><li>전일비 부호(<code>img alt</code>)·구분행 처리 후 CSV/JSON 구조화 저장</li></ul></div>
-            <div class="fc c1"><div class="fct">역공학 학습 · 품질 검증</div><ul><li>HTTP 세션·쿠키·CSRF + JS 암호화(Base64·AES·RSA) Python 재현</li><li>스냅샷 변동 추적 + 시장 대비 상대 PER·Watchlist·상세 드로어 HTML 리포트</li><li>pytest <span class="stat" data-count="33">33</span>건(파싱/비동기/스크리닝/스냅샷·상대 PER) · ruff · GitHub Actions CI</li></ul></div>
+            <div class="fc c1"><div class="fct">역공학 학습 · 품질 검증</div><ul><li>HTTP 세션·쿠키·CSRF + JS 암호화(Base64·AES·RSA) Python 재현</li><li>Modern Quant Terminal 테마 실시간 스크리너 + 네이버 모바일 JSON API 라이브 갱신 서버 · 스냅샷 변동·상대 PER·Watchlist</li><li>pytest <span class="stat" data-count="33">33</span>건(파싱/비동기/스크리닝/스냅샷·상대 PER) · ruff · GitHub Actions CI</li></ul></div>
         </div>
     </div>
     <div class="story">
@@ -1090,7 +1093,7 @@
         </div>
         <div class="fcards">
             <div class="fc c1"><div class="fct">모델</div><ul><li>2층 LSTM(128) + 27개 기술지표·60일 시퀀스</li><li>가중 손실함수로 「매수 신호가 드문」 데이터 불균형 대응</li><li>판정 기준값(Threshold)을 0.02→0.01로 낮춰 정확도 종합점수(F1) 0%→64.2%</li></ul></div>
-            <div class="fc c1"><div class="fct">백테스트·리스크관리</div><ul><li>수수료·매도세·슬리피지 실전 백테스트 + <strong>7종목 리밸런싱 포트폴리오·손절×익절 Sharpe 히트맵</strong></li><li>손절 -5%/익절 +10%/트레일링 -20%/히스테리시스 + Walk-Forward 시계열 검증</li><li>FastAPI 신호 API + Streamlit 대시보드(보수/균형/공격 프리셋) · pytest <span class="stat" data-count="46">46</span>건 · CI</li></ul></div>
+            <div class="fc c1"><div class="fct">백테스트·리스크관리</div><ul><li>수수료·매도세·슬리피지 실전 백테스트 + <strong>7종목 리밸런싱 포트폴리오·손절×익절 Sharpe 히트맵</strong></li><li>손절 -5%/익절 +10%/트레일링 -20%/히스테리시스 + Walk-Forward 시계열 검증</li><li>Institutional Research Desk 다크 UI · FastAPI 신호 API(미연결 시 Mock 자동 폴백) · pytest <span class="stat" data-count="46">46</span>건 · CI</li></ul></div>
         </div>
     </div>
     <div class="story">
@@ -1155,7 +1158,7 @@
         <div class="story-title">성과</div>
         <div class="fcards">
             <div class="fc c2"><div class="fct">정량적</div><ul><li>공고 자동 수집(94건+)·Sheets 저장·주간 다이제스트 + 이력서 A/B 매칭 &amp; 면접 준비 탭</li><li>pytest 55건 · ruff 0 errors · GitHub Actions CI + 주간 라이브 파서 헬스체크</li></ul></div>
-            <div class="fc c2"><div class="fct">정성적</div><ul><li>사이드바 기반 Streamlit 웹 UI(대시보드·수집·이력서 매칭·목록·마감·상태) + 연동 상태 모니터링</li><li>구직 공고 관리·우선순위 판별·파서 깨짐 조기 감지 일원화</li></ul></div>
+            <div class="fc c2"><div class="fct">정성적</div><ul><li>Clean Productivity Workspace(Linear/Notion 스타일) Streamlit UI + <code>credentials.json</code> 미존재 시 로컬 캐시·오프라인 샘플 자동 폴백</li><li>구직 공고 관리·우선순위 판별·파서 깨짐 조기 감지 일원화</li></ul></div>
         </div>
     </div>
     <div class="story">
@@ -1446,9 +1449,86 @@
     </div>
 </div>
 
+<!-- ═══ 1-MINUTE EXECUTIVE PRINT / PDF SUMMARY ═══ -->
+<section id="print-summary" class="print-only" aria-label="1분 요약 이력서">
+    <div class="ps-head">
+        <div>
+            <div class="ps-name">이기쁨 <span>Lee Gippeum (Rena)</span></div>
+            <div class="ps-role">AI Engineer · AI Automation &amp; AX</div>
+        </div>
+        <div class="ps-contact">
+            ldsjoy@naver.com · Seoul, KR<br>
+            github.com/rena-data · ldsjoy.tistory.com<br>
+            rena-data.github.io/portfolio
+        </div>
+    </div>
+
+    <div class="ps-kpis">
+        <div class="ps-kpi"><strong>6년+</strong><span>Total Experience</span></div>
+        <div class="ps-kpi"><strong>80%↓</strong><span>Core Manual Work</span></div>
+        <div class="ps-kpi"><strong>530+</strong><span>Automated Tests</span></div>
+        <div class="ps-kpi"><strong>$0/mo</strong><span>Live Ops Cost</span></div>
+    </div>
+
+    <div class="ps-sec">
+        <div class="ps-sec-title" data-i18n="print.sec.summary">Executive Summary</div>
+        <p class="ps-summary" data-i18n="print.summary">회계·재무 5년+의 도메인 감각 위에 AI 에이전트·RAG·업무 자동화 솔루션을 직접 기획·개발·운영하는 AX/AI 엔지니어입니다. 현재 야몬(Yamon) AI 개발자로 Langflow·멀티 에이전트·RAG·GitOps 파이프라인을 구축하고 있으며, 이전 에이원퍼포먼스팩토리에서 4개 대형 광고주 마케팅 자동화를 1인 개발·운영해 핵심 반복업무를 80% 절감했습니다.</p>
+    </div>
+
+    <div class="ps-sec">
+        <div class="ps-sec-title" data-i18n="print.sec.exp">Experience</div>
+        <div class="ps-exp">
+            <div class="ps-exp-head"><strong>야몬 (Yamon) — AI 개발자 (AI Engineer)</strong><span>2026.08 – Present</span></div>
+            <ul class="ps-list">
+                <li>Langflow 기반 AI 워크플로우·에이전트 파이프라인 설계 및 서비스 PoC 개발</li>
+                <li>Claude Code·Codex·ChatGPT 멀티 에이전트 코딩/리뷰 자동화 및 MCP 도구 연동 체계 구축</li>
+                <li>FastAPI·RAG·Ollama 로컬 LLM 서비스 기획·구현 및 Dokploy·GitOps 무중단 배포·운영</li>
+            </ul>
+        </div>
+        <div class="ps-exp">
+            <div class="ps-exp-head"><strong>에이원퍼포먼스팩토리 — 데이터인텔리전스팀 매니저</strong><span>2025.03 – 2025.12</span></div>
+            <ul class="ps-list">
+                <li>4개 대형 광고주 네이버 검색광고 API·7개 커머스 크롤링·모니터링 1인 기획·개발·운영</li>
+                <li>이용자 세그먼트 대량변경 80% 절감(월 20h→4h) · 광고 리포트 월 20시간 절감 · 장애 1시간 이내 복구</li>
+            </ul>
+        </div>
+        <div class="ps-exp">
+            <div class="ps-exp-head"><strong>주네스글로벌코리아 외 — 재경부 (자금·결산·세무)</strong><span>2015.06 – 2024.03</span></div>
+            <ul class="ps-list">
+                <li>재무·회계 5년 4개월+ 자금·결산·세무 관리, 전사 페이퍼리스 전환 및 결산 프로세스 표준화</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="ps-sec">
+        <div class="ps-sec-title" data-i18n="print.sec.proj">Selected Projects (8)</div>
+        <div class="ps-grid">
+            <div class="ps-proj"><div class="ps-proj-top"><strong>DoXA — Enterprise AI Search</strong><span>Recall@3 1.000 · 118 tests</span></div><p>10포맷 OCR·BM25+Dense+RRF+Rerank·SSE RAG 인용·JWT/ES ACL/OIDC · 전 구간 로컬 $0</p></div>
+            <div class="ps-proj"><div class="ps-proj-top"><strong>Beauty AI Analyze (LIVE)</strong><span>/health 200 · 102 tests</span></div><p>Gemini Vision 4모델 폴백·매거진 결과 6종·올리브영/무신사 커머스·Supabase /admin CTR</p></div>
+            <div class="ps-proj"><div class="ps-proj-top"><strong>Emoticon Studio (LIVE)</strong><span>10 Specs · 94 tests</span></div><p>프롬프트 내보내기 $0 · 순수 Pillow 배경제거 · /api/validate·/optimize · JSON 백업 · PWA</p></div>
+            <div class="ps-proj"><div class="ps-proj-top"><strong>Fintech Intelligence</strong><span>DuckDB↔BigQuery</span></div><p>4탭 경영 BI + 12개월 현금·런웨이 What-if 시뮬레이터 (7.5만 유저·190만 이벤트)</p></div>
+            <div class="ps-proj"><div class="ps-proj-top"><strong>JobMate AI</strong><span>94+ Jobs · 55 tests</span></div><p>멀티사이트 파싱+Gemini 폴백 · 이력서 A/B·면접 준비 · Clean Workspace UI · 오프라인 폴백</p></div>
+            <div class="ps-proj"><div class="ps-proj-top"><strong>Fin Scraper</strong><span>4,286 Stocks · 33 tests</span></div><p>전종목 비동기 수집 · Quant Terminal 실시간 스크리너 · 네이버 JSON API 라이브 갱신·상대 PER</p></div>
+            <div class="ps-proj"><div class="ps-proj-top"><strong>Stock Signal AI</strong><span>F1 64.2% · 46 tests</span></div><p>반도체 7종목 LSTM · Walk-Forward · 리밸런싱·Sharpe 히트맵 · Research Desk UI</p></div>
+            <div class="ps-proj"><div class="ps-proj-top"><strong>Raising Pet (PLAY LIVE)</strong><span>PWA · 82 tests</span></div><p>정통 레트로 핸드헬드 UI · 밸런스 튜닝 · 오늘의 챌린지 · 8비트 Web Audio SFX</p></div>
+        </div>
+    </div>
+
+    <div class="ps-sec">
+        <div class="ps-sec-title" data-i18n="print.sec.skills">Core Skills &amp; Education</div>
+        <div class="ps-skills">
+            <strong>AI / Agent:</strong> Langflow, Claude Code, Codex, ChatGPT, Gemini API, MCP, Ollama, RAG, n8n<br>
+            <strong>Backend / Infra:</strong> Python, FastAPI, Streamlit, Docker, Dokploy, GitOps, GitHub Actions, Supabase, Render, pytest<br>
+            <strong>Data / Analytics:</strong> SQL, Elasticsearch, DuckDB, PostgreSQL, Pandas, PyTorch, Playwright, GA4 (2026.04), Tableau<br>
+            <strong>Education:</strong> 스파르타코딩클럽 데이터 분석 부트캠프 (2024.11–2025.02 · SQL/Python/ML/Tableau 4개 프로젝트)
+        </div>
+    </div>
+</section>
+
 <footer><div class="container"><a href="javascript:void(0)" onclick="go('about')" style="text-decoration:none;cursor:pointer">이기쁨</a> | <a href="javascript:void(0)" onclick="openContact()" style="text-decoration:none;cursor:pointer">ldsjoy@naver.com</a> | <a href="https://github.com/rena-data" target="_blank" rel="noopener noreferrer">GitHub</a></div><div class="container" style="margin-top:.5rem;font-size:.66rem;opacity:.5">Icons by <a href="https://icons8.com" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Icons8</a></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js" integrity="sha512-jEnuDt6jfecCjthQAJ+ed0MTVA++5ZKmlUcmDGBv2vUI/REn6FuIdixLNnQT+vKusE2hhTk2is3cFvv5wA+Sgg==" crossorigin="anonymous"></script>
 <script src="app.js"></script>
+<script src="ai-assistant.js"></script>
 </body>
 </html>
