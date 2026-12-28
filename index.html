@@ -29,6 +29,7 @@
             <button class="nav-link" data-sec="sec-work" data-i18n="nav.work" onclick="goSection('sec-work')">Work</button>
             <button class="nav-link" data-sec="sec-projects" data-i18n="nav.projects" onclick="goSection('sec-projects')">Projects</button>
             <button class="nav-link" data-sec="sec-bootcamp" data-i18n="nav.bootcamp" onclick="goSection('sec-bootcamp')">Bootcamp</button>
+            <button class="nav-util nav-theme" id="theme-toggle" onclick="toggleTheme()" aria-label="다크 모드로 전환" title="라이트/다크 테마 전환">🌙</button>
             <button class="nav-util nav-lang" id="lang-toggle" data-lang="ko" onclick="toggleLanguage()" aria-label="Switch to English">EN</button>
             <button class="nav-util nav-print" id="print-btn" data-i18n="nav.print" onclick="printExecutiveSummary()">1분 요약 PDF</button>
             <button class="nav-cta" data-i18n="nav.contact" onclick="openContact()">Contact</button>
@@ -138,11 +139,14 @@
             </div>
         </div>
         <div class="qp-skills">
-            <div class="sk-cat"><span class="sk-cat-label" data-i18n="qp.sk.data">데이터</span><div class="sk-list"><span class="sk">Python</span><span class="sk">SQL</span><span class="sk">Pandas</span><span class="sk">Elasticsearch</span><span class="sk">MongoDB</span></div></div>
-            <div class="sk-cat"><span class="sk-cat-label" data-i18n="qp.sk.analytics">분석</span><div class="sk-list"><span class="sk">Tableau</span><span class="sk">GA4</span><span class="sk">NumPy</span><span class="sk">Plotly</span></div></div>
-            <div class="sk-cat"><span class="sk-cat-label" data-i18n="qp.sk.backend">백엔드</span><div class="sk-list"><span class="sk">FastAPI</span><span class="sk">Streamlit</span><span class="sk">Docker</span><span class="sk">Dokploy</span><span class="sk">GitOps</span><span class="sk">Supabase</span><span class="sk">Playwright</span></div></div>
-            <div class="sk-cat"><span class="sk-cat-label" data-i18n="qp.sk.ai">AI</span><div class="sk-list"><span class="sk">Langflow</span><span class="sk">Claude Code</span><span class="sk">Codex</span><span class="sk">ChatGPT</span><span class="sk">Gemini</span><span class="sk">MCP</span><span class="sk">Ollama</span><span class="sk">Cursor</span><span class="sk">n8n</span></div></div>
-            <div class="sk-cat"><span class="sk-cat-label" data-i18n="qp.sk.tools">도구</span><div class="sk-list"><span class="sk">Git</span><span class="sk">GitHub Actions</span><span class="sk">pytest</span><span class="sk">Linux</span><span class="sk">Jira</span><span class="sk">Slack</span></div></div>
+            <div class="qp-core-head">CORE STACK · TOP 5</div>
+            <div class="qp-core-list">
+                <div class="qp-core-item"><span class="qp-core-name">Python · FastAPI</span><span class="qp-core-sub">비동기 API · 업무 자동화</span></div>
+                <div class="qp-core-item"><span class="qp-core-name">RAG · Langflow · MCP</span><span class="qp-core-sub">AI 에이전트 · 하이브리드 검색</span></div>
+                <div class="qp-core-item"><span class="qp-core-name">Claude · Gemini · Ollama</span><span class="qp-core-sub">멀티 LLM · 로컬 모델 운영</span></div>
+                <div class="qp-core-item"><span class="qp-core-name">SQL · Elasticsearch</span><span class="qp-core-sub">데이터 파이프라인 · 정합성</span></div>
+                <div class="qp-core-item"><span class="qp-core-name">Docker · GitOps · CI/CD</span><span class="qp-core-sub">컨테이너 배포 · 무중단 운영</span></div>
+            </div>
         </div>
     </div>
 
