@@ -36,10 +36,10 @@
         .top-nav-inner{max-width:1100px;margin:0 auto;padding:.72rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
         .nav-brand{font-weight:800;font-size:.96rem;color:var(--text);letter-spacing:-.025em;cursor:pointer;display:inline-flex;align-items:center;gap:.55rem;background:none;border:none;font-family:inherit}
         .nav-brand span{color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:700;padding-left:.55rem;border-left:1px solid var(--border)}
-        .nav-links{display:flex;align-items:center;gap:.28rem;flex-wrap:wrap}
-        .nav-link{background:none;border:none;color:var(--sub);font-family:inherit;font-size:.82rem;font-weight:600;padding:.38rem .72rem;border-radius:8px;cursor:pointer;transition:color .2s,background .2s}
+        .nav-links{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+        .nav-link{display:inline-flex;align-items:center;justify-content:center;height:34px;line-height:1;background:none;border:1px solid transparent;color:var(--sub);font-family:inherit;font-size:.82rem;font-weight:600;padding:0 .72rem;border-radius:8px;cursor:pointer;transition:color .2s,background .2s;box-sizing:border-box}
         .nav-link:hover,.nav-link.active{color:var(--accent);background:var(--accent-soft)}
-        .nav-cta{padding:.4rem .92rem;border-radius:8px;background:var(--text);border:1px solid var(--text);color:#FFFFFF;font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+        .nav-cta{display:inline-flex;align-items:center;justify-content:center;height:34px;line-height:1;padding:0 .95rem;border-radius:8px;background:var(--text);border:1px solid var(--text);color:#FFFFFF;font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s,transform .2s;box-sizing:border-box}
         .nav-cta:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-1px)}
         .anchor-target{scroll-margin-top:76px}
 
@@ -388,8 +388,10 @@
         #img-lightbox img{max-width:96vw;max-height:94vh;border-radius:12px;box-shadow:0 24px 70px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18)}
         #img-lightbox .lb-close{position:absolute;top:18px;right:26px;font-size:1.7rem;color:#fff;opacity:.85;cursor:pointer;line-height:1}
 
-        /* ═══ NAV UTILITY CONTROLS (KO/EN & 1-MIN PDF) ═══ */
-        .nav-util{background:#FFFFFF;border:1px solid var(--border);color:var(--sub);font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:700;padding:.35rem .68rem;border-radius:7px;cursor:pointer;transition:border-color .2s,background .2s,color .2s;white-space:nowrap;flex-shrink:0}
+        /* ═══ NAV UTILITY CONTROLS (Uniform 34px Height: Theme / KO-EN / 1-Min PDF) ═══ */
+        .nav-util{display:inline-flex;align-items:center;justify-content:center;height:34px;line-height:1;background:#FFFFFF;border:1px solid var(--border);color:var(--sub);font-family:'JetBrains Mono',monospace;font-size:.75rem;font-weight:700;padding:0 .74rem;border-radius:8px;cursor:pointer;transition:border-color .2s,background .2s,color .2s;white-space:nowrap;flex-shrink:0;box-sizing:border-box}
+        .nav-util.nav-theme{width:34px;padding:0;font-size:.9rem}
+        .nav-util.nav-lang{min-width:38px;padding:0 .62rem}
         .nav-util:hover{border-color:var(--accent-border);background:var(--accent-soft);color:var(--accent-dark)}
         .nav-util.nav-lang[data-lang="en"]{border-color:var(--accent);color:var(--accent-dark);background:var(--accent-soft)}
         .hero-btns{flex-wrap:wrap}
