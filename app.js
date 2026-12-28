@@ -217,6 +217,7 @@ function filterProjects(cat,btn){
         const vis=feat.querySelectorAll('.cd:not(.is-hidden)').length;
         feat.classList.toggle('is-hidden',vis===0);
         feat.classList.toggle('is-single',vis===1);
+        feat.classList.toggle('is-two',vis===2);
     }
     const std=document.getElementById('side-projects-standard');
     if(std){
@@ -238,6 +239,7 @@ const DETAIL_ORDER=[
     {id:'p5',title:'06 · Stock Signal AI'},
     {id:'p2',title:'07 · Beauty AI Analyze'},
     {id:'p3',title:'08 · Raising Pet'},
+    {id:'pmbti',title:'09 · MBTI Persona Chat'},
     {id:'bp1',title:'B1 · 보험 데이터 분석'},
     {id:'bp2',title:'B2 · 배너 광고 성과 분석'},
     {id:'bp3',title:'B3 · 은행 고객 이탈 예측'},
@@ -308,6 +310,7 @@ window.addEventListener('load', ()=>{
     initCarousel('jobmate-carousel');
     initCarousel('stock-carousel');
     initCarousel('finscraper-carousel');
+    initCarousel('mbti-carousel');
     initLottie();
     initDetailPagers();
     initNavSpy();
@@ -509,7 +512,7 @@ const I18N_TEXT = {
         'work.3.desc': '스케줄러 운영, 카카오 토큰 재발급, 데이터 정합성 확인·재적재, 장애 핫픽스로 대규모 자동화를 안정적으로 운영.',
         'sec.proj.label': 'Side Projects',
         'sec.proj.title': '개인 프로젝트',
-        'filter.all': '전체 (8)',
+        'filter.all': '전체 (9)',
         'filter.ai': 'AI · RAG',
         'filter.data': '자동화 · 데이터',
         'filter.service': '웹 · 서비스',
@@ -521,11 +524,12 @@ const I18N_TEXT = {
         'proj.finscraper.desc': '국내 전종목(4,286) 비동기 수집 + Quant Terminal 실시간 스크리너·상대 PER·Watchlist · pytest 47건.',
         'proj.stock.desc': 'Research Desk 다크 UI · 반도체 7종목 LSTM + 리밸런싱 포트폴리오·Sharpe 히트맵 · pytest 73건.',
         'proj.pet.desc': '정통 레트로 핸드헬드 UI · 밸런스 튜닝 킹받는 펫 게임. PWA + 오늘의 챌린지 + 8비트 SFX · pytest 106건.',
+        'proj.pmbti.desc': '4축 양극 스펙트럼 로컬 0-LLM 진단 · Canvas PNG 공유 카드 · 16 페르소나 SSE 스트리밍 대화 · 친밀도 Lv · 강점 미션 · Vitest 64건.',
         'sec.boot.label': 'Bootcamp Projects',
         'sec.boot.title': '데이터 분석 프로젝트',
         'print.sec.summary': 'Executive Summary',
         'print.sec.exp': 'Experience',
-        'print.sec.proj': 'Selected Projects (8)',
+        'print.sec.proj': 'Selected Projects (9)',
         'print.sec.skills': 'Core Skills & Education',
         'print.summary': '회계·재무 5년+의 도메인 감각 위에 AI 에이전트·RAG·업무 자동화 솔루션을 직접 기획·개발·운영하는 AX/AI 엔지니어입니다. 현재 야몬(Yamon) AI 개발자로 Langflow·멀티 에이전트·RAG·GitOps 파이프라인을 구축하고 있으며, 이전 에이원퍼포먼스팩토리에서 4개 대형 광고주 마케팅 자동화를 1인 개발·운영해 핵심 반복업무를 80% 절감했습니다.'
     },
@@ -584,7 +588,7 @@ const I18N_TEXT = {
         'work.3.desc': 'Kept large-scale automation reliable through scheduler ops, Kakao token renewal, data integrity checks/backfills, and <1h incident hotfixes.',
         'sec.proj.label': 'Side Projects',
         'sec.proj.title': 'AI & Engineering Projects',
-        'filter.all': 'All (8)',
+        'filter.all': 'All (9)',
         'filter.ai': 'AI · RAG',
         'filter.data': 'Automation · Data',
         'filter.service': 'Web · Service',
@@ -596,11 +600,12 @@ const I18N_TEXT = {
         'proj.finscraper.desc': 'Async scraper for all 4,286 KRX stocks + Quant Terminal live screener, relative PER & Watchlist · 47 tests.',
         'proj.stock.desc': 'Research Desk dark UI · 7-stock semiconductor LSTM + rebalancing portfolio & Sharpe heatmap · 73 tests.',
         'proj.pet.desc': 'Retro handheld UI · difficulty-tuned viral pet game. PWA + deterministic Daily Challenge + 8-bit SFX · 106 tests.',
+        'proj.pmbti.desc': 'Local 0-LLM 4-axis bipolar MBTI diagnosis · Canvas PNG share card · 16-persona SSE streaming chat · affinity Lv & strength missions · 64 tests.',
         'sec.boot.label': 'Bootcamp Projects',
         'sec.boot.title': 'Data Analytics Projects',
         'print.sec.summary': 'Executive Summary',
         'print.sec.exp': 'Experience',
-        'print.sec.proj': 'Selected Projects (8)',
+        'print.sec.proj': 'Selected Projects (9)',
         'print.sec.skills': 'Core Skills & Education',
         'print.summary': 'AX & AI Engineer combining 5+ years of finance domain acumen with end-to-end AI agent, RAG, and automation engineering. Currently building Langflow multi-agent workflows, RAG services, and Dokploy GitOps pipelines at Yamon; previously solo-built marketing automation for 4 enterprise advertisers at A1 Performance Factory, cutting core manual work by 80%.'
     }

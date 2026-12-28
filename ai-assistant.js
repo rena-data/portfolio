@@ -1,6 +1,6 @@
 /**
  * Ask Rena AI — Lightweight, zero-dependency, XSS-safe floating RAG assistant.
- * Uses BM25-like token + Korean bigram scoring over Rena's career, skills, and 8 projects.
+ * Uses BM25-like token + Korean bigram scoring over Rena's career, skills, and 9 projects (720+ automated tests).
  */
 (function () {
     'use strict';
@@ -14,7 +14,7 @@
             closeAria: '도우미 닫기',
             placeholder: '경력, RAG 경험, 프로젝트, 기술 스택을 물어보세요…',
             send: '전송',
-            welcome: '안녕하세요! 이기쁨(Rena) 포트폴리오 AI 도우미입니다. 경력, 야몬(Yamon) 실무, 8개 AI·자동화 프로젝트와 기술 스택을 근거 기반으로 안내해 드립니다.',
+            welcome: '안녕하세요! 이기쁨(Rena) 포트폴리오 AI 도우미입니다. 경력, 야몬(Yamon) 실무, 9개 AI·자동화 프로젝트(720+ 테스트)와 기술 스택을 근거 기반으로 안내해 드립니다.',
             chips: [
                 '대표 AI 프로젝트 추천',
                 '야몬 실무 성과 요약',
@@ -34,7 +34,7 @@
             closeAria: 'Close assistant',
             placeholder: 'Ask about career, RAG, projects, or tech stack…',
             send: 'Send',
-            welcome: 'Hi! I am the Ask Rena AI portfolio assistant. Ask me about Gippeum (Rena) Lee’s AI Engineering work at Yamon, automation ROI, tech stack, or any of the 8 projects.',
+            welcome: 'Hi! I am the Ask Rena AI portfolio assistant. Ask me about Gippeum (Rena) Lee’s AI Engineering work at Yamon, automation ROI, tech stack, or any of the 9 projects (720+ tests).',
             chips: [
                 'Top AI Projects',
                 'Yamon Impact',
@@ -180,6 +180,17 @@
             summaryEn: 'Viral retro handheld pet game live on GitHub Pages with tuned cascade/fatigue difficulty curves, 5×4 pixel art moods, PWA, deterministic Daily Challenge, 8-bit Web Audio SFX, and 106 tests.',
             metrics: ['PLAY LIVE', 'PWA · 8-bit SFX', 'pytest 106건'],
             keywords: 'raising pet 게임 펫 pwa 레트로 핸드헬드 챌린지 바이럴 javascript live play'
+        },
+        {
+            id: 'proj-mbti',
+            category: 'project',
+            pageId: 'pmbti',
+            titleKo: 'MBTI Persona Chat (16 페르소나 SSE AI 대화 · $0 Vercel)',
+            titleEn: 'MBTI Persona Chat (16-Persona SSE AI Chat · $0 Vercel)',
+            summaryKo: '4축 양극 스펙트럼 MBTI 진단을 로컬 0-LLM으로 즉시 산출하고, 네이티브 Canvas PNG 공유 카드 및 16 페르소나 SSE 스트리밍 대화(서버사이드 프롬프트 조립·3단계 Gemini 폴백·친밀도 Lv·강점 미션)를 $0 Vercel Serverless와 Vitest 64건으로 구현했습니다.',
+            summaryEn: '4-axis bipolar MBTI diagnosis with 0-LLM local scoring, native Canvas PNG share card, and 16-persona SSE streaming AI chat (server-side prompt assembly, 3-tier Gemini fallback, affinity Lv & strength missions) on $0 Vercel Serverless with 64 Vitest tests.',
+            metrics: ['React 19 · Vercel', 'SSE · 3-Tier Fallback', 'Vitest 64건', '$0 Serverless'],
+            keywords: 'mbti persona chat 페르소나 대화 react 19 typescript vite vercel serverless sse 스트리밍 gemini 폴백 canvas png 공유 친밀도 미션 vitest 64 720 테스트'
         },
         {
             id: 'bootcamp-projects',

@@ -97,7 +97,10 @@
             '<b>pytest</b> 138',
             '<b>/health</b> 200',
             '<b>pytest</b> 114',
-            '<b>Ops Cost</b> $0'
+            '<b>Ops Cost</b> $0',
+            '<b>/health</b> 200',
+            '<b>Specs</b> 10',
+            '<b>pytest</b> 105'
         ];
         featKpis.forEach(function (el, idx) {
             if (featKpiEn[idx]) setHtml(el, featKpiEn[idx], lang);
@@ -725,6 +728,48 @@
                 '<strong>Google Sheets over a Dedicated Database</strong> — For dozens to hundreds of job entries, Sheets is free, zero-maintenance, and lets me inspect or edit rows directly.',
                 '<strong>Dedicated Parsers + Gemini Body-Only Fallback</strong> — Balances accuracy and cost by using deterministic parsers first (including JobKorea ld+json + iframe) and passing only trafilatura/BS4-cleaned body text to Gemini for new sites.',
                 '<strong>WAF-Compliant Text Paste Parser</strong> — Rather than bypassing CloudFront bot protection on sites like RocketPunch, added <code>text_paste.py</code> so any copied JD parses cleanly into the same pipeline.'
+            ]
+        },
+
+        'page-pmbti': {
+            ps: '4-Axis Bipolar Spectrum MBTI Diagnosis · 16-Persona SSE AI Chat · $0 Vercel Serverless · Personal Project',
+            storyTitles: ['Why Build This Project?', 'Diagnosis → Share Card → SSE Persona Chat', 'Key Results', 'Engineering Decisions & Tradeoffs'],
+            storyTexts: [
+                'Traditional MBTI quizzes end as a one-off text blurb, offering little reason to return or reflect.<br>I built a $0 serverless interactive AI service where users immediately chat with 16 MBTI personas over SSE streaming, build affinity levels, and complete strength missions.'
+            ],
+            callouts: [
+                '<strong>Problem:</strong> Low engagement of static MBTI result pages, plus API-key exposure, prompt tampering, and free-tier 429/503 quota errors when calling LLMs directly from the browser.',
+                '<strong>Solution:</strong> Run 4-axis bipolar spectrum scoring locally with 0-LLM latency/cost, and delegate chat to Vercel Serverless Functions that assemble 16-persona prompts server-side with 3-tier Gemini model fallback and SSE streaming at $0 ops cost.'
+            ],
+            captions: [
+                '<strong>Home · 4 Temperaments · 16 Persona Previews</strong> — Browse 4 temperament groups and 16 MBTI personas before jumping into diagnosis',
+                '<strong>4-Axis Bipolar Spectrum Result + Canvas PNG Share Card</strong> — Instant local 0-LLM scoring, 4-axis spectrum breakdown &amp; native browser Canvas PNG card export',
+                '<strong>SSE Streaming Persona Chat + Affinity Lv · Strength Missions</strong> — Real-time token streaming with server-assembled persona prompts, turn-based affinity leveling &amp; strength mission tracker'
+            ],
+            fct: ['0-LLM Diagnosis · Canvas Share Card', 'SSE Streaming · Affinity · Missions', 'Quantitative', 'Engineering'],
+            fcItems: [
+                'Pure client-side 4-axis bipolar spectrum scoring (E/I · S/N · T/F · J/P) — zero API cost &amp; latency',
+                '4-temperament · 16-persona preview explorer with native Canvas API PNG share card export',
+                'Responsive React 19 + TypeScript + Vite SPA built for snappy mobile &amp; desktop interaction',
+                'Vercel Serverless Functions assemble persona, affinity &amp; mission context server-side and stream via SSE',
+                '3-tier Gemini model fallback chain automatically recovers from free-tier 429/503 errors',
+                'Turn-accumulated Affinity Lv progression paired with a type-specific strength mission tracker',
+                '64 Vitest automated tests passing (diagnosis engine, SSE parser, prompt assembly &amp; UI state)',
+                '$0/mo Vercel Serverless operations combining 3-tier Gemini fallback with local 0-LLM diagnosis',
+                'Complete system-prompt &amp; strength-mission dataset covering all 4 temperaments and 16 personas',
+                'Server-side prompt assembly protects API keys and minimizes client prompt-injection surface',
+                'Native Canvas API generates crisp PNG share cards without heavy DOM-capture libraries',
+                'Graceful stream abort/error recovery and consistent UX across mobile viewports'
+            ],
+            decisions: [
+                '<strong>Server-Side Prompt Assembly (Vercel Serverless)</strong> — Sending system prompts from the client exposes API keys and allows prompt tampering; isolating 16-persona, affinity, and mission prompt assembly inside Vercel Serverless Functions protects both.',
+                '<strong>Local 0-LLM Diagnosis Engine</strong> — Because 4-axis MBTI scoring is deterministic, running it locally eliminates diagnosis latency and token spend, reserving free LLM quota for high-value streaming chat.',
+                '<strong>3-Tier Gemini Model Fallback + SSE Streaming</strong> — Chained 3 Gemini models to handle free-tier 429/503 spikes automatically, while SSE streaming minimizes perceived time-to-first-token.',
+                '<strong>Native Canvas API PNG Share Card</strong> — Chose direct Canvas drawing over heavy libraries like <code>html2canvas</code> to keep bundle size lean and avoid cross-OS font rendering glitches.'
+            ],
+            future: [
+                'Expand deep conversation scenarios, cross-type compatibility mode, and strength-mission rewards across all 16 personas',
+                'Add local chat history export, shareable deep links, and prompt tuning from real user feedback'
             ]
         },
 
