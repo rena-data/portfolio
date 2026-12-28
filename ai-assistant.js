@@ -100,8 +100,8 @@
             titleKo: 'DoXA — Enterprise AI Search (★ Flagship RAG)',
             titleEn: 'DoXA — Enterprise AI Search (★ Flagship RAG)',
             summaryKo: '10개 문서 포맷 파싱·Tesseract OCR, BM25+Dense+RRF+Cross-Encoder 하이브리드 검색(Recall@3 1.0000, P95 72.8ms), SSE 스트리밍 RAG·인용, FastAPI JWT/ES ACL/OIDC, Enterprise Knowledge Search 테마 UI까지 전 구간 로컬·$0로 구축했습니다.',
-            summaryEn: 'End-to-end local $0 enterprise search & RAG: 10 document formats + OCR, BM25+Dense+RRF+Cross-Encoder (Recall@3 1.0000, P95 72.8ms), SSE streaming citations, JWT/ACL/OIDC, Enterprise Knowledge Search UI, 118 tests.',
-            metrics: ['Recall@3 1.000', 'P95 72.8ms', 'pytest 118건', '$0 Local'],
+            summaryEn: 'End-to-end local $0 enterprise search & RAG: 10 document formats + OCR, BM25+Dense+RRF+Cross-Encoder (Recall@3 1.0000, P95 72.8ms), SSE streaming citations, JWT/ACL/OIDC, Enterprise Knowledge Search UI, 138 tests.',
+            metrics: ['Recall@3 1.000', 'P95 72.8ms', 'pytest 138건', '$0 Local'],
             keywords: 'doxa search-ai rag 검색 하이브리드 bm25 dense rrf cross-encoder elasticsearch ollama ocr sse 스트리밍 인용 jwt acl rbac oidc 대표 ai flagship 추천'
         },
         {
@@ -110,9 +110,9 @@
             pageId: 'p2',
             titleKo: 'Beauty AI Analyze (★ Flagship Live Service)',
             titleEn: 'Beauty AI Analyze (★ Flagship Live Service)',
-            summaryKo: '사진 1장으로 10초 퍼스널컬러 진단·실제 제품 추천까지 제공하는 운영비 $0 실서비스입니다. Gemini Vision 4모델 폴백·2 API 키 로테이션, 유료 컨설팅급 매거진 결과 페이지 6종, 올리브영·무신사 커머스 카드, Supabase 관측성 & /admin CTR/CSV 대시보드, pytest 102건을 갖췄습니다.',
-            summaryEn: 'Live $0/mo AI personal color analysis service using Gemini Vision (4-model fallback + 2-key rotation), 6 magazine-grade consulting result pages, Olive Young/Musinsa commerce cards, Supabase observability & /admin CTR/CSV dashboard, and 102 pytest tests.',
-            metrics: ['LIVE /health 200', 'pytest 102건', '운영비 $0/월'],
+            summaryKo: '사진 1장으로 10초 퍼스널컬러 진단·실제 제품 추천까지 제공하는 운영비 $0 실서비스입니다. Gemini Vision 4모델 폴백·2 API 키 로테이션, 유료 컨설팅급 매거진 결과 페이지 6종, 올리브영·무신사 커머스 카드, Supabase 관측성 & /admin CTR/CSV 대시보드, pytest 114건을 갖췄습니다.',
+            summaryEn: 'Live $0/mo AI personal color analysis service using Gemini Vision (4-model fallback + 2-key rotation), 6 magazine-grade consulting result pages, Olive Young/Musinsa commerce cards, Supabase observability & /admin CTR/CSV dashboard, and 114 pytest tests.',
+            metrics: ['LIVE /health 200', 'pytest 114건', '운영비 $0/월'],
             keywords: 'beauty ai 퍼스널컬러 vision gemini render supabase admin 관측성 매거진 올리브영 무신사 라이브 live 대표 flagship 추천'
         },
         {
@@ -121,9 +121,9 @@
             pageId: 'pemoticon',
             titleKo: 'Emoticon Studio (Live Creative Tool)',
             titleEn: 'Emoticon Studio (Live Creative Tool)',
-            summaryKo: '유료 이미지 API 없이 프롬프트 내보내기 아키텍처로 10개 플랫폼 규격 이모티콘·인스타툰을 제작하는 라이브 서비스입니다. Studio Tooling Light 모노크롬 UI, 순수 Pillow 배경제거, /api/validate 자동 검수·/api/optimize 보정, 1클릭 JSON 백업/복원, PWA, 94 tests를 지원합니다.',
-            summaryEn: 'Live $0-cost emoticon & Instatoon studio supporting 10 platform specs and 17 art styles via prompt-export architecture, Studio Tooling Light UI, pure Pillow background removal, /api/validate & /api/optimize, 1-click JSON backup, PWA, 94 tests.',
-            metrics: ['LIVE', '10종 규격 · 17화풍', 'pytest 94건', 'PWA'],
+            summaryKo: '유료 이미지 API 없이 프롬프트 내보내기 아키텍처로 10개 플랫폼 규격 이모티콘·인스타툰을 제작하는 라이브 서비스입니다. Studio Tooling Light 모노크롬 UI, 순수 Pillow 배경제거, /api/validate 자동 검수·/api/optimize 보정, 1클릭 JSON 백업/복원, PWA, 105 tests를 지원합니다.',
+            summaryEn: 'Live $0-cost emoticon & Instatoon studio supporting 10 platform specs and 17 art styles via prompt-export architecture, Studio Tooling Light UI, pure Pillow background removal, /api/validate & /api/optimize, 1-click JSON backup, PWA, 105 tests.',
+            metrics: ['LIVE', '10종 규격 · 17화풍', 'pytest 105건', 'PWA'],
             keywords: 'emoticon studio 이모티콘 인스타툰 pillow 배경제거 validate optimize pwa json 백업 live 라이브'
         },
         {
@@ -144,8 +144,8 @@
             titleKo: 'JobMate AI (채용공고 파싱 · 이력서 A/B · 면접 준비)',
             titleEn: 'JobMate AI (Job Parsing · Resume A/B · Interview Prep)',
             summaryKo: '원티드·사람인·잡코리아·그룹바이 전용 파서 + Gemini 폴백으로 채용공고를 수집하고, Clean Productivity Workspace UI에서 이력서 A/B 매칭, STAR 면접 준비, Google Sheets·Slack D-2 알림 및 오프라인 샘플 폴백을 제공합니다.',
-            summaryEn: 'Multi-site job parser (Wanted/Saramin/JobKorea/GroupBy + Gemini fallback) with Clean Productivity Workspace UI, Resume A/B matching, interview prep, Google Sheets & Slack D-2 alerts, offline sample fallback, and 55 tests.',
-            metrics: ['94건+ 수집', '이력서 A/B · 면접', 'pytest 55건'],
+            summaryEn: 'Multi-site job parser (Wanted/Saramin/JobKorea/GroupBy + Gemini fallback) with Clean Productivity Workspace UI, Resume A/B matching, interview prep, Google Sheets & Slack D-2 alerts, offline sample fallback, and 81 tests.',
+            metrics: ['94건+ 수집', '이력서 A/B · 면접', 'pytest 81건'],
             keywords: 'jobmate 채용 공고 이력서 매칭 면접 playwright gemini sheets slack 자동화 파서'
         },
         {
@@ -155,8 +155,8 @@
             titleKo: 'Fin Scraper (국내 전종목 비동기 수집 · Quant 스크리너)',
             titleEn: 'Fin Scraper (KRX/Naver 4,286-Stock Async Screener)',
             summaryKo: 'KOSPI+KOSDAQ 4,286 전종목을 비동기 수집하고, Modern Quant Terminal 테마 실시간 스크리너 대시보드·네이버 모바일 JSON API 라이브 갱신 서버·스냅샷 변동 추적·시장 대비 상대 PER·Watchlist를 구현했습니다.',
-            summaryEn: 'Async scraper for all 4,286 KOSPI/KOSDAQ stocks featuring a Modern Quant Terminal HTML screener, Naver mobile JSON API live refresh server, snapshot diff tracking, relative PER, watchlist, and 33 tests.',
-            metrics: ['4,286종목', 'Quant Terminal UI', 'pytest 33건'],
+            summaryEn: 'Async scraper for all 4,286 KOSPI/KOSDAQ stocks featuring a Modern Quant Terminal HTML screener, Naver mobile JSON API live refresh server, snapshot diff tracking, relative PER, watchlist, and 47 tests.',
+            metrics: ['4,286종목', 'Quant Terminal UI', 'pytest 47건'],
             keywords: 'fin scraper 주식 전종목 크롤링 asyncio beautifulsoup quant terminal 스크리너 per roe watchlist 데이터'
         },
         {
@@ -166,8 +166,8 @@
             titleKo: 'Stock Signal AI (반도체 7종목 LSTM 매매신호)',
             titleEn: 'Stock Signal AI (Semiconductor 7-Stock LSTM Signals)',
             summaryKo: '국내 반도체 7종목 3년 데이터 기반 2층 LSTM(F1 64.2%), Walk-Forward 시계열 검증, 수수료·슬리피지 반영 7종목 리밸런싱 포트폴리오·Sharpe 히트맵, Institutional Research Desk 다크 테마 및 Mock 자동 폴백을 구현했습니다.',
-            summaryEn: '2-layer LSTM (F1 64.2%) for 7 semiconductor stocks with Walk-Forward validation, transaction-cost backtesting, 7-stock rebalancing portfolio & Sharpe heatmap, Institutional Research Desk dark UI, Mock fallback, and 46 tests.',
-            metrics: ['F1 64.2%', 'Walk-Forward', 'pytest 46건'],
+            summaryEn: '2-layer LSTM (F1 64.2%) for 7 semiconductor stocks with Walk-Forward validation, transaction-cost backtesting, 7-stock rebalancing portfolio & Sharpe heatmap, Institutional Research Desk dark UI, Mock fallback, and 73 tests.',
+            metrics: ['F1 64.2%', 'Walk-Forward', 'pytest 73건'],
             keywords: 'stock signal ai lstm pytorch 반도체 매매신호 백테스트 walk-forward sharpe 히트맵 딥러닝'
         },
         {
@@ -176,9 +176,9 @@
             pageId: 'p3',
             titleKo: 'Raising Pet (Play Live · 레트로 핸드헬드 펫 게임)',
             titleEn: 'Raising Pet (Play Live · Retro Handheld Pet Game)',
-            summaryKo: '정통 레트로 핸드헬드(게임기) UI로 리디자인한 바이럴 펫 게임입니다. 연쇄붕괴·피로도 밸런스 튜닝, 5종×4기분 픽셀아트, PWA, 오늘의 챌린지(결정적 시드), 8비트 Web Audio SFX, 82개 테스트를 지원합니다.',
-            summaryEn: 'Viral retro handheld pet game live on GitHub Pages with tuned cascade/fatigue difficulty curves, 5×4 pixel art moods, PWA, deterministic Daily Challenge, 8-bit Web Audio SFX, and 82 tests.',
-            metrics: ['PLAY LIVE', 'PWA · 8-bit SFX', 'pytest 82건'],
+            summaryKo: '정통 레트로 핸드헬드(게임기) UI로 리디자인한 바이럴 펫 게임입니다. 연쇄붕괴·피로도 밸런스 튜닝, 5종×4기분 픽셀아트, PWA, 오늘의 챌린지(결정적 시드), 8비트 Web Audio SFX, 106개 테스트를 지원합니다.',
+            summaryEn: 'Viral retro handheld pet game live on GitHub Pages with tuned cascade/fatigue difficulty curves, 5×4 pixel art moods, PWA, deterministic Daily Challenge, 8-bit Web Audio SFX, and 106 tests.',
+            metrics: ['PLAY LIVE', 'PWA · 8-bit SFX', 'pytest 106건'],
             keywords: 'raising pet 게임 펫 pwa 레트로 핸드헬드 챌린지 바이럴 javascript live play'
         },
         {
