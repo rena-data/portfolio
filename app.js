@@ -650,6 +650,9 @@ function applyLanguage(lang){
         btn.setAttribute('aria-label', safeLang === 'ko' ? 'Switch to English' : '한국어로 전환');
     }
     try{ localStorage.setItem('portfolio-lang', safeLang); }catch(_e){}
+    if(window.applyDetailTranslations){
+        window.applyDetailTranslations(safeLang);
+    }
     if(window.RenaAssistant && typeof window.RenaAssistant.setLang === 'function'){
         window.RenaAssistant.setLang(safeLang);
     }
