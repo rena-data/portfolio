@@ -746,11 +746,11 @@
         <div class="story-title">색인 → 검색 → AI 답변 파이프라인</div>
         <div class="carousel" id="doxa-carousel">
             <div class="carousel-track">
-                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/doxa_01_dashboard.png" alt="DoXA 대시보드"></div><div class="gi-cap"><strong>대시보드</strong> — 문서 수·문서 조각(청크) 수·형식 분포(도넛)·누적 추이·최근 저장 파일을 한눈에(API·ES·Ollama 상태 표시)</div></div>
-                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/doxa_02_search.png" alt="검색 화면"></div><div class="gi-cap"><strong>검색</strong> — 스마트(의미)·키워드(BM25) 하이브리드. 검색어가 든 문장 발췌 + 파일명 목록, 미리보기로 문서 전체 확인</div></div>
-                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/doxa_03_documents.png" alt="문서 목록"></div><div class="gi-cap"><strong>문서 목록</strong> — 색인 문서 목록·미리보기·삭제/복구(내용 중복 자동 제거) · 개인정보라 파일명은 마스킹</div></div>
-                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/doxa_04_chatbot.png" alt="AI 도우미 챗봇"></div><div class="gi-cap"><strong>AI 도우미</strong> — 우측 하단 플로팅 챗봇 창. 문서를 근거로 질문에 답변</div></div>
-                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/doxa_05_chat.png" alt="RAG 답변"></div><div class="gi-cap"><strong>RAG 답변</strong> — 질문에 문서 근거로 번호 목록 답변 + 관련 파일·근거 접기(내 PC에서 실행되는 생성형 AI(LLM), qwen2.5:7b)</div></div>
+                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/doxa_00_login.png" alt="DoXA 워크스페이스 로그인"></div><div class="gi-cap"><strong>워크스페이스 로그인</strong> — RBAC · HS256 JWT 기반 사내 지식 검색 포털 인증 게이트 (Cobalt/Slate 프로 UI)</div></div>
+                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/doxa_01_dashboard.png" alt="DoXA 대시보드"></div><div class="gi-cap"><strong>대시보드</strong> — 문서 수·청크 수·형식 분포(도넛)·누적 추이 및 API·Elasticsearch·Ollama 실시간 상태 칩</div></div>
+                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/doxa_02_search.png" alt="하이브리드 검색"></div><div class="gi-cap"><strong>하이브리드 검색</strong> — 스마트(의미)·키워드(BM25) 통합 검색 + 하이라이트 발췌·원문 미리보기</div></div>
+                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/doxa_03_documents.png" alt="문서 목록"></div><div class="gi-cap"><strong>문서 목록</strong> — 색인 문서 목록·미리보기·삭제/복구(MD5 내용 중복 자동 제거) 관리</div></div>
+                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/doxa_05_chat.png" alt="4-Way 검색 벤치마크"></div><div class="gi-cap"><strong>4-Way 검색 벤치마크</strong> — BM25·Dense·Hybrid RRF·Rerank 정량 지표(MRR@5 0.9808 · Recall@3 1.0000 · P95 17.9ms) 및 트레이드오프 차트</div></div>
             </div>
             <button class="carousel-btn carousel-prev" aria-label="이전 슬라이드" onclick="slideCarousel('doxa-carousel',-1)">&#8249;</button>
             <button class="carousel-btn carousel-next" aria-label="다음 슬라이드" onclick="slideCarousel('doxa-carousel',1)">&#8250;</button>
@@ -1553,7 +1553,8 @@
 <footer><div class="container"><a href="javascript:void(0)" onclick="go('about')" style="text-decoration:none;cursor:pointer">이기쁨</a> | <a href="javascript:void(0)" onclick="openContact()" style="text-decoration:none;cursor:pointer">ldsjoy@naver.com</a> | <a href="https://github.com/rena-data" target="_blank" rel="noopener noreferrer">GitHub</a></div><div class="container" style="margin-top:.5rem;font-size:.66rem;opacity:.5">Icons by <a href="https://icons8.com" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Icons8</a></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js" integrity="sha512-jEnuDt6jfecCjthQAJ+ed0MTVA++5ZKmlUcmDGBv2vUI/REn6FuIdixLNnQT+vKusE2hhTk2is3cFvv5wA+Sgg==" crossorigin="anonymous"></script>
-<script src="app.js?v=20261228f"></script>
+<script src="i18n-details.js?v=20261228h"></script>
+<script src="app.js?v=20261228h"></script>
 <script src="ai-assistant.js?v=20261228f"></script>
 </body>
 </html>
