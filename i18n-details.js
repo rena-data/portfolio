@@ -89,21 +89,15 @@
             applyList(card, '.wc-m', cfg.metrics, lang, true);
         });
 
-        // Landing Flagship KPI chips
-        var featKpis = document.querySelectorAll('#side-projects-featured .cd-kpi');
-        var featKpiEn = [
-            '<b>Recall@3</b> 1.000',
-            '<b>P95</b> 72.8ms',
-            '<b>pytest</b> 138',
-            '<b>/health</b> 200',
-            '<b>pytest</b> 114',
-            '<b>Ops Cost</b> $0',
-            '<b>/health</b> 200',
-            '<b>Specs</b> 10',
-            '<b>pytest</b> 105'
-        ];
-        featKpis.forEach(function (el, idx) {
-            if (featKpiEn[idx]) setHtml(el, featKpiEn[idx], lang);
+        // Landing Flagship KPI chips (order-independent via data-proj-id for Role View Presets)
+        var featKpiByProj = {
+            pdoxa: ['<b>Recall@3</b> 1.000', '<b>P95</b> 72.8ms', '<b>pytest</b> 138'],
+            p2: ['<b>/health</b> 200', '<b>pytest</b> 114', '<b>Ops Cost</b> $0'],
+            pemoticon: ['<b>/health</b> 200', '<b>Specs</b> 10', '<b>pytest</b> 105']
+        };
+        Object.keys(featKpiByProj).forEach(function (projId) {
+            var card = document.querySelector('#side-projects-grid .cd[data-proj-id="' + projId + '"]');
+            if (card) applyList(card, '.cd-kpi', featKpiByProj[projId], lang, true);
         });
 
         // Landing Bootcamp cards

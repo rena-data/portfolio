@@ -203,27 +203,217 @@ function goSection(secId){
     }
 }
 
-// Side Projects category filter (supports Featured 2-col + Standard 3x2 grids)
-function filterProjects(cat,btn){
-    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.toggle('active',b===btn));
-    document.querySelectorAll('#side-projects-grid .cd').forEach(card=>{
-        const cats=(card.dataset.cat||'').split(' ');
-        const show=(cat==='all'||cats.includes(cat));
-        card.classList.toggle('is-hidden',!show);
+// Side Projects category filter + Recruiter Role View Presets
+let _activeProjCat = 'all';
+let _activeRolePreset = 'all';
+const _DEFAULT_FEATURED_IDS = ['pdoxa', 'p2', 'pemoticon'];
+const _DEFAULT_STANDARD_IDS = ['p1', 'p6', 'p4', 'p5', 'p3', 'pmbti'];
+
+const ROLE_PRESETS = {
+    all: {
+        order: _DEFAULT_FEATURED_IDS.concat(_DEFAULT_STANDARD_IDS),
+        highlight: [],
+        tag: { ko: '', en: '' },
+        kpi: { ko: '', en: '' }
+    },
+    ai: {
+        order: ['pdoxa', 'p2', 'pmbti', 'pemoticon', 'p5', 'p6', 'p1', 'p4', 'p3'],
+        highlight: ['pdoxa', 'p2', 'pmbti', 'pemoticon', 'p5'],
+        tag: { ko: 'AI ENGINEER', en: 'AI ENGINEER' },
+        kpi: {
+            ko: '핵심 지표: DoXA Hybrid RAG Recall@3 1.000 · P95 72.8ms | Beauty AI 4모델 폴백 | MBTI 3단계 SSE | 자동화 테스트 720+',
+            en: 'Key KPIs: DoXA Hybrid RAG Recall@3 1.000 · P95 72.8ms | Beauty AI 4-Model Fallback | MBTI 3-Tier SSE | 720+ Tests'
+        }
+    },
+    data: {
+        order: ['p1', 'p4', 'p5', 'pdoxa', 'p2', 'p6', 'pemoticon', 'pmbti', 'p3'],
+        highlight: ['p1', 'p4', 'p5', 'pdoxa', 'p2'],
+        tag: { ko: 'DATA ANALYST', en: 'DATA ANALYST' },
+        kpi: {
+            ko: '핵심 지표: Fintech 7.5만 유저·190만 이벤트 BI | 전종목 4,286 수집·스크리너 | LSTM F1 64.2% | Supabase 퍼널·CTR 대시보드',
+            en: 'Key KPIs: Fintech 75K Users·1.9M Events BI | 4,286-Stock Screener | LSTM F1 64.2% | Supabase Funnel & CTR Dashboard'
+        }
+    },
+    ax: {
+        order: ['p6', 'pemoticon', 'pdoxa', 'p4', 'p2', 'p1', 'pmbti', 'p5', 'p3'],
+        highlight: ['p6', 'pemoticon', 'pdoxa', 'p4', 'p2'],
+        tag: { ko: 'AX AUTOMATION', en: 'AX AUTOMATION' },
+        kpi: {
+            ko: '핵심 지표: 실무 반복업무 80%↓ · 광고주 4곳 1인 구축 | JobMate 멀티사이트 AI 파싱 | Emoticon 10규격 자동화 | 월 운영비 $0',
+            en: 'Key KPIs: 80% Manual Work Cut · 4 Enterprise Clients | JobMate Multi-Site AI Parsing | 10-Spec Emoticon Pipeline | $0/mo Ops'
+        }
+    }
+};
+
+function applyProjectFiltersAndRole(){
+    const feat = document.getElementById('side-projects-featured');
+    const std = document.getElementById('side-projects-standard');
+    const grid = document.getElementById('side-projects-grid');
+    if(!feat || !std || !grid) return;
+
+    const cardMap = {};
+    grid.querySelectorAll('.cd[data-proj-id]').forEach(c => {
+        cardMap[c.dataset.projId] = c;
+    });
+
+    const preset = ROLE_PRESETS[_activeRolePreset] || ROLE_PRESETS.all;
+    const isAllRole = _activeRolePreset === 'all';
+    const order = preset.order;
+
+    order.forEach((id, idx) => {
+        const card = cardMap[id];
+        if(!card) return;
+        const target = idx < 3 ? feat : std;
+        target.appendChild(card);
+        const isMatch = !isAllRole && preset.highlight.includes(id);
+        card.classList.toggle('role-match', isMatch);
+        card.classList.toggle('role-dim', !isAllRole && !isMatch);
+    });
+
+    grid.querySelectorAll('.cd').forEach(card => {
+        const cats = (card.dataset.cat || '').split(' ');
+        const show = (_activeProjCat === 'all' || cats.includes(_activeProjCat));
+        card.classList.toggle('is-hidden', !show);
         if(show) card.classList.add('in');
     });
-    const feat=document.getElementById('side-projects-featured');
-    if(feat){
-        const vis=feat.querySelectorAll('.cd:not(.is-hidden)').length;
-        feat.classList.toggle('is-hidden',vis===0);
-        feat.classList.toggle('is-single',vis===1);
-        feat.classList.toggle('is-two',vis===2);
+
+    const featVis = feat.querySelectorAll('.cd:not(.is-hidden)').length;
+    feat.classList.toggle('is-hidden', featVis === 0);
+    feat.classList.toggle('is-single', featVis === 1);
+    feat.classList.toggle('is-two', featVis === 2);
+
+    const stdVis = std.querySelectorAll('.cd:not(.is-hidden)').length;
+    std.classList.toggle('is-hidden', stdVis === 0);
+
+    updateRoleBanner();
+}
+
+function updateRoleBanner(){
+    const banner = document.getElementById('role-kpi-banner');
+    const tagEl = document.getElementById('role-kpi-tag');
+    const textEl = document.getElementById('role-kpi-text');
+    if(!banner || !tagEl || !textEl) return;
+    if(_activeRolePreset === 'all'){
+        banner.hidden = true;
+        return;
     }
-    const std=document.getElementById('side-projects-standard');
-    if(std){
-        const vis=std.querySelectorAll('.cd:not(.is-hidden)').length;
-        std.classList.toggle('is-hidden',vis===0);
-    }
+    const lang = document.documentElement.lang === 'en' ? 'en' : 'ko';
+    const preset = ROLE_PRESETS[_activeRolePreset];
+    if(!preset) return;
+    tagEl.textContent = preset.tag[lang];
+    textEl.textContent = preset.kpi[lang];
+    banner.hidden = false;
+}
+
+function selectRolePreset(role, btn){
+    _activeRolePreset = ROLE_PRESETS[role] ? role : 'all';
+    document.querySelectorAll('.role-btn').forEach(b => {
+        const on = b.dataset.role === _activeRolePreset;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    applyProjectFiltersAndRole();
+}
+
+function filterProjects(cat,btn){
+    _activeProjCat = cat || 'all';
+    document.querySelectorAll('#sec-projects + .proj-header .filter-btn').forEach(b=>b.classList.toggle('active',b===btn));
+    applyProjectFiltersAndRole();
+}
+
+// ═══ INTERACTIVE ARCHITECTURE MINI-DIAGRAMS ═══
+const ARCH_DIAGRAMS = {
+    doxa: [
+        {
+            ko: { name: '10포맷 파서 · OCR', sub: 'PyMuPDF · Tesseract · MD5', detail: 'PDF·HWP·Word 등 10개 포맷을 파싱하고 300dpi 흑백/대비 전처리 OCR + MD5 내용 해시 중복 제거로 노이즈 없는 청크를 생성합니다.' },
+            en: { name: '10-Format Parser / OCR', sub: 'PyMuPDF · Tesseract · MD5', detail: 'Parses 10 formats (PDF/HWP/Word/scans) with 300dpi grayscale/contrast OCR preprocessing and MD5 content-hash deduplication.' }
+        },
+        {
+            ko: { name: '하이브리드 ES 검색', sub: 'BM25 + Dense + RRF', detail: 'Elasticsearch nori 형태소 BM25와 ko-sroberta Dense kNN을 RRF로 결합하고, ES 네이티브 knn.filter로 부서별 ACL을 강제합니다 (P95 72.8ms).' },
+            en: { name: 'Hybrid ES BM25+Dense+RRF', sub: 'nori · ko-sroberta · RRF', detail: 'Fuses Elasticsearch nori BM25 and ko-sroberta Dense kNN via RRF with native ES knn.filter department ACLs (P95 72.8ms).' }
+        },
+        {
+            ko: { name: 'Cross-Encoder 재랭킹', sub: 'Recall@3 1.000 · CI Eval', detail: '고정밀 질의 시 Cross-Encoder 재랭킹을 선택 적용해 골든 QA 32건 기준 Recall@3 1.0000을 달성하고 GitHub Actions Eval Gate로 회귀를 차단합니다.' },
+            en: { name: 'Cross-Encoder Rerank', sub: 'Recall@3 1.000 · CI Eval', detail: 'Optionally applies Cross-Encoder reranking on high-precision queries to reach 1.0000 Recall@3 across 32 golden QAs with a CI Eval Gate.' }
+        },
+        {
+            ko: { name: '로컬 Ollama 인용 RAG', sub: 'qwen2.5:7b · SSE · $0', detail: '로컬 Ollama(qwen2.5:7b)가 /ask/stream SSE 토큰 스트리밍과 [1] 근거 청크 인용을 실시간 생성하며 외부 데이터 유출·API 비용 모두 $0입니다.' },
+            en: { name: 'Local Ollama Cited RAG', sub: 'qwen2.5:7b · SSE · $0', detail: 'Local Ollama (qwen2.5:7b) streams answers over /ask/stream SSE with [1] inline chunk citations at $0 API cost and zero data egress.' }
+        }
+    ],
+    beauty: [
+        {
+            ko: { name: '클라이언트 품질 게이트', sub: 'EXIF · Lighting Check', detail: '브라우저에서 조명·밝기·해상도를 사전 점검하고 서버에서 EXIF 회전 보정 및 Pillow 품질 게이트를 수행해 오진단을 줄입니다.' },
+            en: { name: 'Client Quality Gate', sub: 'EXIF · Lighting Check', detail: 'Pre-validates lighting, brightness, and resolution in-browser, then runs EXIF rotation fix and Pillow quality checks server-side.' }
+        },
+        {
+            ko: { name: 'FastAPI 4모델 폴백', sub: 'Gemini · 2-Key · Pydantic', detail: '공통 gemini_client가 4개 Vision 모델 + 분리된 2개 API 키를 자동 순환(일 3,000건)하고 Pydantic v2 + 3단계 JSON 자동 복구로 응답을 보장합니다.' },
+            en: { name: 'FastAPI 4-Model Fallback', sub: 'Gemini · 2-Key · Pydantic', detail: 'Unified gemini_client rotates 4 Vision models across 2 isolated API keys (3,000 req/day) with Pydantic v2 and 3-stage JSON auto-repair.' }
+        },
+        {
+            ko: { name: '베이지안 CTR 재랭커', sub: 'Olive Young · Musinsa', detail: '퍼스널컬러 매칭 점수에 실사용 클릭 데이터를 베이지안 스무딩으로 반영해 올리브영 80종·무신사 37종 커머스 카드를 개인화 정렬합니다.' },
+            en: { name: 'Bayesian CTR Reranker', sub: 'Olive Young · Musinsa', detail: 'Blends personal-color match scores with Bayesian-smoothed click signals to rank 80 Olive Young and 37 Musinsa commerce cards.' }
+        },
+        {
+            ko: { name: 'Supabase · B2B 위젯', sub: '/admin CTR · $0 Render', detail: 'Supabase 전환 퍼널·/admin 기간별 CTR/CSV 대시보드와 임베드 진단 위젯을 Render Free + UptimeRobot으로 월 $0 무중단 운영합니다.' },
+            en: { name: 'Supabase / B2B Widget', sub: '/admin CTR · $0 Render', detail: 'Operates Supabase funnel telemetry, /admin CTR/CSV analytics, and embeddable diagnosis views at $0/mo on Render Free + UptimeRobot.' }
+        }
+    ],
+    mbti: [
+        {
+            ko: { name: '4~7턴 로컬 0-LLM 진단', sub: '4-Axis · 0ms · $0', detail: '4축 양극 스펙트럼(E/I·S/N·T/F·J/P)을 4~7턴 로컬 결정적 엔진으로 즉시 채점해 API 비용·지연 0ms로 진단 결과를 산출합니다.' },
+            en: { name: '4–7 Turn Local 0-LLM Diagnosis', sub: '4-Axis · 0ms · $0', detail: 'Scores the 4-axis bipolar spectrum (E/I·S/N·T/F·J/P) locally in 4–7 turns with deterministic logic—0ms latency and $0 LLM spend.' }
+        },
+        {
+            ko: { name: '서버 프롬프트 조립 · 제한', sub: 'Vercel Serverless · Safe', detail: 'Vercel Serverless Function 내부에서 16 페르소나·친밀도·미션 프롬프트를 조립하고 요청 속도 제한을 적용해 API 키와 프롬프트를 보호합니다.' },
+            en: { name: 'Server Prompt Assembly & Limit', sub: 'Vercel Serverless · Safe', detail: 'Assembles 16-persona, affinity, and mission system prompts inside Vercel Serverless Functions with rate limiting to protect keys.' }
+        },
+        {
+            ko: { name: '3단계 Gemini SSE 스트리밍', sub: '429/503 Fallback · TTFT↓', detail: '무료 티어 429/503 오류 시 3개 Gemini 모델을 자동 전환하며 SSE 실시간 토큰 스트리밍과 중단/에러 복구로 빠른 체감 응답을 제공합니다.' },
+            en: { name: '3-Tier Gemini SSE Streaming', sub: '429/503 Fallback · TTFT↓', detail: 'Automatically fails over across 3 Gemini models on 429/503 spikes while streaming tokens over SSE with graceful abort recovery.' }
+        },
+        {
+            ko: { name: 'Canvas PNG · 페어 토크', sub: 'Native Canvas · Affinity Lv', detail: '외부 라이브러리 없이 네이티브 Canvas API로 고해상도 PNG 공유 카드를 생성하고, 16 페르소나 페어 대화·친밀도 Lv·강점 미션으로 몰입도를 높입니다.' },
+            en: { name: 'Canvas PNG & Pair Talk', sub: 'Native Canvas · Affinity Lv', detail: 'Generates crisp PNG share cards via native Canvas API without heavy libs, paired with persona pair talk, Affinity Lv, and strength missions.' }
+        }
+    ]
+};
+
+const _archState = { doxa: 0, beauty: 0, mbti: 0 };
+
+function selectArchNode(archId, stepIdx){
+    const steps = ARCH_DIAGRAMS[archId];
+    if(!steps || !steps[stepIdx]) return;
+    _archState[archId] = stepIdx;
+    const box = document.querySelector('.arch-box[data-arch="' + archId + '"]');
+    if(!box) return;
+    const lang = document.documentElement.lang === 'en' ? 'en' : 'ko';
+    box.querySelectorAll('.arch-node').forEach((btn, idx) => {
+        const on = idx === stepIdx;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    const badge = box.querySelector('.arch-detail-badge');
+    const text = box.querySelector('.arch-detail-text');
+    if(badge) badge.textContent = 'STEP 0' + (stepIdx + 1);
+    if(text) text.textContent = steps[stepIdx][lang].detail;
+}
+
+function updateArchLanguage(lang){
+    const safeLang = lang === 'en' ? 'en' : 'ko';
+    Object.keys(ARCH_DIAGRAMS).forEach(archId => {
+        const box = document.querySelector('.arch-box[data-arch="' + archId + '"]');
+        if(!box) return;
+        const steps = ARCH_DIAGRAMS[archId];
+        box.querySelectorAll('.arch-node').forEach((btn, idx) => {
+            if(!steps[idx]) return;
+            const nameEl = btn.querySelector('.arch-name');
+            const subEl = btn.querySelector('.arch-sub');
+            if(nameEl) nameEl.textContent = steps[idx][safeLang].name;
+            if(subEl) subEl.textContent = steps[idx][safeLang].sub;
+        });
+        selectArchNode(archId, _archState[archId] || 0);
+    });
 }
 
 // Detail page sequential prev/next navigation
@@ -519,6 +709,18 @@ const I18N_TEXT = {
         'filter.ai': 'AI · RAG',
         'filter.data': '자동화 · 데이터',
         'filter.service': '웹 · 서비스',
+        'role.label': 'RECRUITER VIEW',
+        'role.all': '전체 보기',
+        'role.ai': 'AI 엔지니어 뷰',
+        'role.data': '데이터 분석가 뷰',
+        'role.ax': 'AX 자동화 뷰',
+        'role.reset': '초기화',
+        'tip.title': '⚡ 30초 체험 가이드',
+        'tip.beauty': '1) Live ↗ 클릭 → 2) 셀카 1장 업로드(또는 샘플) → 3) 10초 내 4계절 매거진 리포트 & 올리브영/무신사 추천 확인',
+        'tip.emoticon': '1) Live ↗ 클릭 → 2) 카카오·라인 10종 규격 선택 → 3) 이미지 업로드로 순수 Pillow 배경제거 & QA 자동 검증 체험',
+        'tip.pet': '1) Play ↗ 클릭 → 2) 펫 5종 선택 후 밥/놀기/청소 3턴 진행 → 3) 8비트 SFX·오늘의 챌린지·사망 진단서 확인',
+        'arch.title': 'Interactive Architecture Flow',
+        'arch.hint': '노드를 클릭해 엔지니어링 상세 확인',
         'proj.doxa.desc': '사내 문서(10개 포맷)를 OCR·하이브리드 검색(BM25+Dense+RRF)으로 찾고 SSE 스트리밍 RAG·인용 답변까지. Enterprise Knowledge Search UI · 전 구간 로컬·비용 $0.',
         'proj.beauty.desc': 'AI Vision 10초 퍼스널컬러 진단·매거진 결과 페이지 6종·올리브영/무신사 커머스 카드 추천까지. 실서비스 운영 중, 월 운영비 $0.',
         'proj.emoticon.desc': '스케치·아이디어 → 10개 플랫폼 규격 이모티콘·인스타툰. Studio Tooling UI · 순수 Pillow 배경제거 · JSON 백업 · pytest 105건.',
@@ -595,6 +797,18 @@ const I18N_TEXT = {
         'filter.ai': 'AI · RAG',
         'filter.data': 'Automation · Data',
         'filter.service': 'Web · Service',
+        'role.label': 'RECRUITER VIEW',
+        'role.all': 'All Roles',
+        'role.ai': 'AI Engineer View',
+        'role.data': 'Data Analyst View',
+        'role.ax': 'AX Automation View',
+        'role.reset': 'Reset',
+        'tip.title': '⚡ 30s Quick-Try Guide',
+        'tip.beauty': '1) Click Live ↗ → 2) Upload 1 selfie (or sample) → 3) Get your 4-season magazine report & Olive Young/Musinsa picks in 10s',
+        'tip.emoticon': '1) Click Live ↗ → 2) Pick from 10 Kakao/LINE specs → 3) Upload an image to test pure Pillow BG removal & QA validation',
+        'tip.pet': '1) Click Play ↗ → 2) Pick 1 of 5 pets & play 3 turns → 3) Try 8-bit SFX, Daily Challenge & shareable memorial card',
+        'arch.title': 'Interactive Architecture Flow',
+        'arch.hint': 'Click any node to inspect engineering details',
         'proj.doxa.desc': 'Local $0 enterprise search across 10 document formats with OCR, BM25+Dense+RRF hybrid retrieval, and SSE streaming RAG with citations.',
         'proj.beauty.desc': '10-second AI Vision personal color diagnosis with 6 magazine-style result pages and Olive Young/Musinsa commerce cards. Live at $0/mo.',
         'proj.emoticon.desc': 'Sketch/idea to 10-platform emoticons & Instatoons. Studio Tooling UI · pure Pillow background removal · JSON backup · 105 tests.',
@@ -658,6 +872,8 @@ function applyLanguage(lang){
         btn.setAttribute('aria-label', safeLang === 'ko' ? 'Switch to English' : '한국어로 전환');
     }
     try{ localStorage.setItem('portfolio-lang', safeLang); }catch(_e){}
+    updateArchLanguage(safeLang);
+    updateRoleBanner();
     if(window.applyDetailTranslations){
         window.applyDetailTranslations(safeLang);
     }
@@ -686,11 +902,35 @@ function printExecutiveSummary(){
     window.print();
 }
 
-// ═══ LIVE PRODUCTION HEALTH STATUS BADGES ═══
+// ═══ LIVE PRODUCTION HEALTH STATUS BADGES + 30s TOOLTIP ═══
 function initLiveHealthBadges(){
     var badges = document.querySelectorAll('.cd-live[data-health-url]');
-    if(!badges.length || typeof window.fetch !== 'function') return;
-    if(navigator.onLine === false) return;
+    if(!badges.length) return;
+
+    // Mobile/keyboard click toggle for 30s Quick-Try tooltip
+    badges.forEach(function(badge){
+        var wrap = badge.closest('.cd-live-wrap');
+        if(wrap){
+            badge.addEventListener('click', function(e){
+                e.stopPropagation();
+                var wasOpen = wrap.classList.contains('is-open');
+                document.querySelectorAll('.cd-live-wrap.is-open').forEach(function(w){ w.classList.remove('is-open'); });
+                if(!wasOpen) wrap.classList.add('is-open');
+            });
+        }
+    });
+    document.addEventListener('click', function(e){
+        if(!e.target.closest || !e.target.closest('.cd-live-wrap')){
+            document.querySelectorAll('.cd-live-wrap.is-open').forEach(function(w){ w.classList.remove('is-open'); });
+        }
+    });
+    document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape'){
+            document.querySelectorAll('.cd-live-wrap.is-open').forEach(function(w){ w.classList.remove('is-open'); });
+        }
+    });
+
+    if(typeof window.fetch !== 'function' || navigator.onLine === false) return;
 
     badges.forEach(function(badge){
         var url = badge.getAttribute('data-health-url');
@@ -709,18 +949,13 @@ function initLiveHealthBadges(){
             signal: controller ? controller.signal : undefined
         }).then(function(resp){
             clearTimeout(timer);
-            if(!resp || !resp.ok){
-                badge.setAttribute('title', 'Live Deployment (Standby / Unverified)');
-                return;
-            }
+            if(!resp || !resp.ok) return;
             var ms = Math.max(1, Date.now() - started);
             badge.classList.add('is-verified');
-            badge.setAttribute('title', 'Production Verified (HTTP ' + resp.status + ', ' + ms + 'ms)');
+            badge.setAttribute('data-health-ms', String(ms));
             if(statusSpan) statusSpan.textContent = '· ONLINE';
         }).catch(function(){
             clearTimeout(timer);
-            // Graceful fallback: keep default LIVE/PLAY badge without marking verified/online
-            badge.setAttribute('title', 'Live Deployment (Standby / Offline view)');
         });
     });
 }
