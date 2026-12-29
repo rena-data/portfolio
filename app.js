@@ -311,6 +311,9 @@ window.addEventListener('load', ()=>{
     initCarousel('stock-carousel');
     initCarousel('finscraper-carousel');
     initCarousel('mbti-carousel');
+    initCarousel('bp1-carousel');
+    initCarousel('bp2-carousel');
+    initCarousel('bp3-carousel');
     initLottie();
     initDetailPagers();
     initNavSpy();

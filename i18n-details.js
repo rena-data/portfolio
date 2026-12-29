@@ -784,6 +784,13 @@
                 '<strong>Problem:</strong> Unclear weightings across risk factors made data-backed premium pricing difficult.',
                 '<strong>Approach:</strong> Used SQL aggregations to measure correlation across age, sex, BMI, children, smoking, and region → cross-analyzed with smoking held constant → derived risk weights and marketing proposals.'
             ],
+            captions: [
+                '<strong>Average Charges by Age</strong> — SQL GROUP BY &amp; AVG analysis quantifying steady premium increases from ages 20s to 60s',
+                '<strong>Smoking, Children &amp; Region Breakdown</strong> — Smokers averaged $32,050 vs. $8,434 for non-smokers (~3.8x gap), identifying the #1 risk driver',
+                '<strong>Risk Factor Weighting Model</strong> — Derived premium pricing weights: Smoking (35), Age (20), BMI (20), Region (10), Children (10), Sex (5)',
+                '<strong>Cross-Factor Visualization</strong> — Combined smoker × BMI × age analysis pinpointing sharp premium surge thresholds',
+                '<strong>Targeted Marketing Strategy</strong> — Proposed anti-smoking prevention campaigns and onboarding discount promotions to drive acquisition'
+            ],
             fct: ['Key Findings', 'My Role & Contributions'],
             fcItems: [
                 'Smoking status is the #1 cost driver (3x+ higher charges than non-smokers)',
@@ -808,6 +815,13 @@
             callouts: [
                 '<strong>Hypothesis:</strong> “Internal banner ads yield higher profitability than external banner ads.”',
                 '<strong>Measured Result:</strong> Internal revenue KRW 83M vs. External KRW 74M. <strong>Proposal:</strong> Segment-based hybrid allocation estimated to reach up to KRW 88M (~+7% upside, projected scenario).'
+            ],
+            captions: [
+                '<strong>Daily CTR &amp; CVR Time Series</strong> — Across 5 product lines, Clothes consistently outperformed in both click-through and conversion rates',
+                '<strong>Monthly Internal Ad Trend</strong> — Detected May anomaly where CTR rose to 16.03% while CVR dropped sharply to 12.36%',
+                '<strong>RFM Customer Segmentation</strong> — Recency boxplot and Frequency heatmap identifying Champions, At-Risk, and Hibernating cohorts',
+                '<strong>Internal vs. External ROI Comparison</strong> — Internal CPC KRW 100 (KRW 83M) vs. External CPC KRW 500 (KRW 74M), demonstrating hybrid upside',
+                '<strong>Hybrid Banner Optimization Strategy</strong> — Retaining internal ads for core users (5.6%) and shifting non-core to external projects up to KRW 88M (+7%)'
             ],
             fct: ['Key Findings', 'My Role & Contributions'],
             fcItems: [
@@ -834,6 +848,13 @@
             callouts: [
                 '<strong>Goals:</strong> (1) Build a high-recall ML churn prediction model (2) Translate predictions into targeted customer retention playbooks.',
                 '<strong>Result:</strong> Final LightGBM model achieved <strong>80.3% Recall</strong> (catching 4 out of 5 churning customers). K-means clustering segmented 4 churn personas with tailored retention plans.'
+            ],
+            captions: [
+                '<strong>Key EDA Finding</strong> — Discovered a counter-intuitive spike in churn as product count increases, directly informing feature engineering',
+                '<strong>6-Model Baseline Recall Benchmark</strong> — Evaluated Logistic Regression, KNN, GBM, XGBoost, CatBoost, and LightGBM (0.41–0.58 initial Recall)',
+                '<strong>Upgraded Tree Model Results</strong> — Derived features, SMOTE, Optuna tuning, and threshold optimization lifted LightGBM Recall from 0.5776 to 0.8031',
+                '<strong>4 Churn Personas via K-Means</strong> — Segmented predicted churners by tenure and drivers into 4 actionable customer cohorts',
+                '<strong>Phased Retention Roadmap</strong> — Set progressive churn reduction targets from 21% baseline → 18% (short-term) → 15% (mid-term) → &lt;10% (long-term)'
             ],
             fct: ['Model Performance', 'Churn Personas & Strategy', 'My Role & Contributions', 'Limitations & Next Steps'],
             fcItems: [
