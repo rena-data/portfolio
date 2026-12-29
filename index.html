@@ -37,7 +37,7 @@
     <meta name="twitter:image" content="https://rena-data.github.io/portfolio/og-image.png">
     <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261229a">
+    <link rel="stylesheet" href="styles.css?v=20261229b">
 </head>
 <body>
 
@@ -72,7 +72,7 @@
                 <p class="hero-desc" data-i18n="hero.desc">회계·재무 5년의 비즈니스 감각 위에, AI 에이전트·워크플로우와 자동화 솔루션을 직접 기획·개발·운영합니다. 문제 정의부터 배포·운영까지 직무 경계 없이 해결합니다.</p>
                 <div class="hero-timeline">
                     <div class="ht-row"><span>[2026.08~]</span><span class="ht-text" data-i18n="hero.tl.1">야몬(Yamon) AI 개발자 · 멀티 에이전트·RAG 구축</span></div>
-                    <div class="ht-row"><span>[2026.05~]</span><span class="ht-text" data-i18n="hero.tl.2">$0 운영비 AI 실서비스 3종 라이브 (Beauty·Emoticon·Pet)</span></div>
+                    <div class="ht-row"><span>[2026.05~]</span><span class="ht-text" data-i18n="hero.tl.2">$0 운영비 AI 실서비스 4종 라이브 (Beauty·Emoticon·Pet·MBTI)</span></div>
                     <div class="ht-row"><span>[2025.03~]</span><span class="ht-text" data-i18n="hero.tl.3">에이원퍼포먼스팩토리 · 광고주 4곳 자동화 1인 구축 (80%↓)</span></div>
                     <div class="ht-row"><span>[2019~2024]</span><span class="ht-text" data-i18n="hero.tl.4">주네스글로벌코리아 재경부 5년 4개월 · 자금·결산</span></div>
                 </div>
@@ -111,7 +111,7 @@
                     </div>
                     <div class="hi-metrics">
                         <div class="hi-metric"><strong>80%</strong><span data-i18n="hero.m1">업무 절감</span></div>
-                        <div class="hi-metric"><strong>720+</strong><span data-i18n="hero.m2">자동화 테스트</span></div>
+                        <div class="hi-metric"><strong>840+</strong><span data-i18n="hero.m2">자동화 테스트</span></div>
                         <div class="hi-metric"><strong>$0</strong><span data-i18n="hero.m3">운영비</span></div>
                     </div>
                 </div>
@@ -361,14 +361,24 @@
                 </div>
             </div>
             <div class="cd reveal" data-proj-id="pmbti" data-cat="ai service" onclick="go('pmbti')">
+                <div class="cd-live-wrap" onclick="event.stopPropagation()">
+                    <button type="button" class="cd-live" data-health-url="https://mbti-persona-chat.vercel.app/" aria-describedby="tip-mbti" aria-label="MBTI Persona Chat 라이브 상태 및 30초 체험 가이드"><span class="live-dot" aria-hidden="true"></span>LIVE<span class="live-status"></span><span class="live-help" aria-hidden="true">30s?</span></button>
+                    <div class="cd-live-tip" id="tip-mbti" role="tooltip">
+                        <div class="cd-live-tip-title" data-i18n="tip.title">⚡ 30초 체험 가이드</div>
+                        <div class="cd-live-tip-body" data-i18n="tip.mbti">1) Live ↗ 클릭 → 2) 4~7턴 대화형 진단 완료 후 4축 스펙트럼·PNG 카드 확인 → 3) AI 단짝 대화 또는 친구 궁합 초대 링크 체험</div>
+                    </div>
+                </div>
                 <div class="ci"><img src="screenshots/mbti_01_home.png" alt="MBTI Persona Chat"></div>
                 <div class="cb">
                     <div class="cn">PROJECT 09</div>
                     <div class="ct">MBTI Persona Chat</div>
-                    <div class="cdesc" data-i18n="proj.pmbti.desc">4축 양극 스펙트럼 로컬 0-LLM 진단 · Canvas PNG 공유 카드 · 16 페르소나 SSE 스트리밍 대화 · 친밀도 Lv · 강점 미션 · Vitest 64건.</div>
-                    <div class="ctags"><span class="ctag">React 19</span><span class="ctag">Vercel</span><span class="ctag">SSE</span><span class="ctag">64 tests</span></div>
+                    <div class="cdesc" data-i18n="proj.pmbti.desc">4축 양극 스펙트럼 로컬 0-LLM 진단 · 친구 궁합 초대·듀얼 토크 · 16 페르소나 SSE 대화 · Vercel 라이브 · Vitest 76건.</div>
+                    <div class="ctags"><span class="ctag">React 19</span><span class="ctag">Vercel</span><span class="ctag">SSE</span><span class="ctag">76 tests</span></div>
                     <div class="cd-footer">
-                        <div class="cd-links"><a class="cd-ext" href="https://github.com/rena-data/mbti-persona-chat" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">GitHub ↗</a></div>
+                        <div class="cd-links">
+                            <a class="cd-ext live" href="https://mbti-persona-chat.vercel.app/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Live ↗</a>
+                            <a class="cd-ext" href="https://github.com/rena-data/mbti-persona-chat" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">GitHub ↗</a>
+                        </div>
                         <span class="cd-more">상세 보기 →</span>
                     </div>
                 </div>
@@ -1324,7 +1334,7 @@
 <div class="page" id="page-pmbti">
 <div class="container" style="padding:3rem 2rem">
     <button class="back" onclick="go('landing')">← 돌아가기</button>
-    <div class="ph"><div class="pn">09</div><div class="pt">MBTI Persona Chat</div><div class="ps">4축 양극 스펙트럼 MBTI 진단 · 16 페르소나 SSE AI 대화 · $0 Vercel Serverless · 개인 프로젝트</div><div class="ph-links"><a class="ph-link" href="https://github.com/rena-data/mbti-persona-chat" target="_blank" rel="noopener noreferrer">GitHub 레포지토리 ↗</a></div></div>
+    <div class="ph"><div class="pn">09</div><div class="pt">MBTI Persona Chat</div><div class="ps">4축 양극 스펙트럼 MBTI 진단 · 16 페르소나 SSE AI 대화 · $0 Vercel Serverless · 개인 프로젝트</div><div class="ph-links"><a class="ph-link" href="https://mbti-persona-chat.vercel.app/" target="_blank" rel="noopener noreferrer">라이브 서비스 ↗</a><a class="ph-link" href="https://github.com/rena-data/mbti-persona-chat" target="_blank" rel="noopener noreferrer">GitHub 레포지토리 ↗</a></div></div>
 
     <div class="story">
         <div class="story-label">Background</div>
@@ -1803,8 +1813,8 @@
 <footer><div class="container"><a href="javascript:void(0)" onclick="go('about')" style="text-decoration:none;cursor:pointer">이기쁨</a> | <a href="javascript:void(0)" onclick="openContact()" style="text-decoration:none;cursor:pointer">ldsjoy@naver.com</a> | <a href="https://github.com/rena-data" target="_blank" rel="noopener noreferrer">GitHub</a></div><div class="container" style="margin-top:.5rem;font-size:.66rem;opacity:.5">Icons by <a href="https://icons8.com" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Icons8</a></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js" integrity="sha512-jEnuDt6jfecCjthQAJ+ed0MTVA++5ZKmlUcmDGBv2vUI/REn6FuIdixLNnQT+vKusE2hhTk2is3cFvv5wA+Sgg==" crossorigin="anonymous"></script>
-<script src="i18n-details.js?v=20261229a"></script>
-<script src="app.js?v=20261229a"></script>
-<script src="ai-assistant.js?v=20261229a"></script>
+<script src="i18n-details.js?v=20261229b"></script>
+<script src="app.js?v=20261229b"></script>
+<script src="ai-assistant.js?v=20261229b"></script>
 </body>
 </html>
