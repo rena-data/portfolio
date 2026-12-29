@@ -37,7 +37,7 @@
     <meta name="twitter:image" content="https://rena-data.github.io/portfolio/og-image.png">
     <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261228j">
+    <link rel="stylesheet" href="styles.css?v=20261229a">
 </head>
 <body>
 
@@ -206,9 +206,25 @@
             <button class="filter-btn" data-i18n="filter.service" onclick="filterProjects('service',this)">웹 · 서비스</button>
         </div>
     </div>
+    <div class="role-preset-wrap reveal">
+        <div class="role-preset-bar" role="group" aria-label="채용 직무별 추천 뷰">
+            <span class="role-preset-label" data-i18n="role.label">RECRUITER VIEW</span>
+            <div class="role-preset-btns">
+                <button type="button" class="role-btn active" data-role="all" data-i18n="role.all" aria-pressed="true" onclick="selectRolePreset('all',this)">전체 보기</button>
+                <button type="button" class="role-btn" data-role="ai" data-i18n="role.ai" aria-pressed="false" onclick="selectRolePreset('ai',this)">AI 엔지니어 뷰</button>
+                <button type="button" class="role-btn" data-role="data" data-i18n="role.data" aria-pressed="false" onclick="selectRolePreset('data',this)">데이터 분석가 뷰</button>
+                <button type="button" class="role-btn" data-role="ax" data-i18n="role.ax" aria-pressed="false" onclick="selectRolePreset('ax',this)">AX 자동화 뷰</button>
+            </div>
+        </div>
+        <div class="role-kpi-banner" id="role-kpi-banner" role="status" aria-live="polite" hidden>
+            <span class="role-kpi-tag" id="role-kpi-tag"></span>
+            <span class="role-kpi-text" id="role-kpi-text"></span>
+            <button type="button" class="role-kpi-reset" data-i18n="role.reset" onclick="selectRolePreset('all')">초기화</button>
+        </div>
+    </div>
     <div class="proj-grid-wrap" id="side-projects-grid">
         <div class="cg cg-featured" id="side-projects-featured">
-            <div class="cd featured reveal" data-cat="ai" onclick="go('pdoxa')">
+            <div class="cd featured reveal" data-proj-id="pdoxa" data-cat="ai" onclick="go('pdoxa')">
                 <div class="ci ci-contain"><img src="screenshots/doxa_card.png" alt="DoXA Enterprise AI Search"></div>
                 <div class="cb">
                     <div class="cd-flag-row"><div class="cn">PROJECT 02</div><span class="cd-flagship">★ FLAGSHIP</span></div>
@@ -222,8 +238,14 @@
                     </div>
                 </div>
             </div>
-            <div class="cd featured reveal" data-cat="ai service" onclick="go('p2')">
-                <span class="cd-live" data-health-url="https://beauty-ai-analyze.onrender.com/health" title="Live Production Service"><span class="live-dot"></span>LIVE<span class="live-status"></span></span>
+            <div class="cd featured reveal" data-proj-id="p2" data-cat="ai service" onclick="go('p2')">
+                <div class="cd-live-wrap" onclick="event.stopPropagation()">
+                    <button type="button" class="cd-live" data-health-url="https://beauty-ai-analyze.onrender.com/health" aria-describedby="tip-beauty" aria-label="Beauty AI 라이브 상태 및 30초 체험 가이드"><span class="live-dot" aria-hidden="true"></span>LIVE<span class="live-status"></span><span class="live-help" aria-hidden="true">30s?</span></button>
+                    <div class="cd-live-tip" id="tip-beauty" role="tooltip">
+                        <div class="cd-live-tip-title" data-i18n="tip.title">⚡ 30초 체험 가이드</div>
+                        <div class="cd-live-tip-body" data-i18n="tip.beauty">1) Live ↗ 클릭 → 2) 셀카 1장 업로드(또는 샘플) → 3) 10초 내 4계절 매거진 리포트 &amp; 올리브영/무신사 추천 확인</div>
+                    </div>
+                </div>
                 <div class="ci"><img src="screenshots/beauty_card.png" alt="Beauty AI Analyze"></div>
                 <div class="cb">
                     <div class="cd-flag-row"><div class="cn">PROJECT 07</div><span class="cd-flagship">★ FLAGSHIP</span></div>
@@ -240,8 +262,14 @@
                     </div>
                 </div>
             </div>
-            <div class="cd featured reveal" data-cat="ai service" onclick="go('pemoticon')">
-                <span class="cd-live" data-health-url="https://emoticon-studio-ieqs.onrender.com/health" title="Live Production Service"><span class="live-dot"></span>LIVE<span class="live-status"></span></span>
+            <div class="cd featured reveal" data-proj-id="pemoticon" data-cat="ai service" onclick="go('pemoticon')">
+                <div class="cd-live-wrap" onclick="event.stopPropagation()">
+                    <button type="button" class="cd-live" data-health-url="https://emoticon-studio-ieqs.onrender.com/health" aria-describedby="tip-emoticon" aria-label="Emoticon Studio 라이브 상태 및 30초 체험 가이드"><span class="live-dot" aria-hidden="true"></span>LIVE<span class="live-status"></span><span class="live-help" aria-hidden="true">30s?</span></button>
+                    <div class="cd-live-tip" id="tip-emoticon" role="tooltip">
+                        <div class="cd-live-tip-title" data-i18n="tip.title">⚡ 30초 체험 가이드</div>
+                        <div class="cd-live-tip-body" data-i18n="tip.emoticon">1) Live ↗ 클릭 → 2) 카카오·라인 10종 규격 선택 → 3) 이미지 업로드로 순수 Pillow 배경제거 &amp; QA 자동 검증 체험</div>
+                    </div>
+                </div>
                 <div class="ci ci-contain"><img src="screenshots/emoticon_card.png" alt="Emoticon Studio"></div>
                 <div class="cb">
                     <div class="cd-flag-row"><div class="cn">PROJECT 01</div><span class="cd-flagship">★ FLAGSHIP</span></div>
@@ -260,7 +288,7 @@
             </div>
         </div>
         <div class="cg cg-standard" id="side-projects-standard">
-            <div class="cd reveal" data-cat="data" onclick="go('p1')">
+            <div class="cd reveal" data-proj-id="p1" data-cat="data" onclick="go('p1')">
                 <div class="ci ci-framed"><img src="screenshots/fintech_dashboard.png" alt="Fintech Intelligence 대시보드"></div>
                 <div class="cb">
                     <div class="cn">PROJECT 03</div>
@@ -270,7 +298,7 @@
                     <div class="cd-footer"><span class="cd-more">상세 보기 →</span></div>
                 </div>
             </div>
-            <div class="cd reveal" data-cat="ai data" onclick="go('p6')">
+            <div class="cd reveal" data-proj-id="p6" data-cat="ai data" onclick="go('p6')">
                 <div class="ci"><img src="screenshots/jobmate_card.jpg" alt="JobMate AI 채용공고 수집"></div>
                 <div class="cb">
                     <div class="cn">PROJECT 04</div>
@@ -283,7 +311,7 @@
                     </div>
                 </div>
             </div>
-            <div class="cd reveal" data-cat="data" onclick="go('p4')">
+            <div class="cd reveal" data-proj-id="p4" data-cat="data" onclick="go('p4')">
                 <div class="ci"><img src="screenshots/finscraper_card.jpg" alt="Fin Scraper 수집 대시보드"></div>
                 <div class="cb">
                     <div class="cn">PROJECT 05</div>
@@ -296,7 +324,7 @@
                     </div>
                 </div>
             </div>
-            <div class="cd reveal" data-cat="ai data" onclick="go('p5')">
+            <div class="cd reveal" data-proj-id="p5" data-cat="ai data" onclick="go('p5')">
                 <div class="ci"><img src="screenshots/stock_card.jpg" alt="Stock Signal AI 대시보드"></div>
                 <div class="cb">
                     <div class="cn">PROJECT 06</div>
@@ -309,8 +337,14 @@
                     </div>
                 </div>
             </div>
-            <div class="cd reveal" data-cat="service" onclick="go('p3')">
-                <span class="cd-live" data-health-url="https://rena-data.github.io/raising-pet/" title="Live Playable Web App"><span class="live-dot"></span>PLAY<span class="live-status"></span></span>
+            <div class="cd reveal" data-proj-id="p3" data-cat="service" onclick="go('p3')">
+                <div class="cd-live-wrap" onclick="event.stopPropagation()">
+                    <button type="button" class="cd-live" data-health-url="https://rena-data.github.io/raising-pet/" aria-describedby="tip-pet" aria-label="Raising Pet 라이브 상태 및 30초 체험 가이드"><span class="live-dot" aria-hidden="true"></span>LIVE<span class="live-status"></span><span class="live-help" aria-hidden="true">30s?</span></button>
+                    <div class="cd-live-tip" id="tip-pet" role="tooltip">
+                        <div class="cd-live-tip-title" data-i18n="tip.title">⚡ 30초 체험 가이드</div>
+                        <div class="cd-live-tip-body" data-i18n="tip.pet">1) Play ↗ 클릭 → 2) 펫 5종 선택 후 밥/놀기/청소 3턴 진행 → 3) 8비트 SFX·오늘의 챌린지·사망 진단서 확인</div>
+                    </div>
+                </div>
                 <div class="ci"><img src="screenshots/pet_card.png" alt="Raising Pet"></div>
                 <div class="cb">
                     <div class="cn">PROJECT 08</div>
@@ -326,7 +360,7 @@
                     </div>
                 </div>
             </div>
-            <div class="cd reveal" data-cat="ai service" onclick="go('pmbti')">
+            <div class="cd reveal" data-proj-id="pmbti" data-cat="ai service" onclick="go('pmbti')">
                 <div class="ci"><img src="screenshots/mbti_01_home.png" alt="MBTI Persona Chat"></div>
                 <div class="cb">
                     <div class="cn">PROJECT 09</div>
@@ -770,6 +804,41 @@
             <button class="carousel-btn carousel-next" aria-label="다음 슬라이드" onclick="slideCarousel('doxa-carousel',1)">&#8250;</button>
             <div class="carousel-thumbs" id="doxa-carousel-thumbs"></div>
         </div>
+        <div class="arch-box" data-arch="doxa" aria-label="DoXA 인터랙티브 아키텍처 플로우">
+            <div class="arch-head">
+                <div class="arch-title" data-i18n="arch.title">Interactive Architecture Flow</div>
+                <span class="arch-hint" data-i18n="arch.hint">노드를 클릭해 엔지니어링 상세 확인</span>
+            </div>
+            <div class="arch-flow" role="group" aria-label="DoXA 4단계 파이프라인">
+                <button type="button" class="arch-node active" data-step="0" aria-pressed="true" onclick="selectArchNode('doxa',0)">
+                    <span class="arch-step">01</span>
+                    <span class="arch-name">10포맷 파서 · OCR</span>
+                    <span class="arch-sub">PyMuPDF · Tesseract · MD5</span>
+                </button>
+                <span class="arch-arrow" aria-hidden="true">→</span>
+                <button type="button" class="arch-node" data-step="1" aria-pressed="false" onclick="selectArchNode('doxa',1)">
+                    <span class="arch-step">02</span>
+                    <span class="arch-name">하이브리드 ES 검색</span>
+                    <span class="arch-sub">BM25 + Dense + RRF</span>
+                </button>
+                <span class="arch-arrow" aria-hidden="true">→</span>
+                <button type="button" class="arch-node" data-step="2" aria-pressed="false" onclick="selectArchNode('doxa',2)">
+                    <span class="arch-step">03</span>
+                    <span class="arch-name">Cross-Encoder 재랭킹</span>
+                    <span class="arch-sub">Recall@3 1.000 · CI Eval</span>
+                </button>
+                <span class="arch-arrow" aria-hidden="true">→</span>
+                <button type="button" class="arch-node" data-step="3" aria-pressed="false" onclick="selectArchNode('doxa',3)">
+                    <span class="arch-step">04</span>
+                    <span class="arch-name">로컬 Ollama 인용 RAG</span>
+                    <span class="arch-sub">qwen2.5:7b · SSE · $0</span>
+                </button>
+            </div>
+            <div class="arch-detail" role="status" aria-live="polite">
+                <span class="arch-detail-badge">STEP 01</span>
+                <span class="arch-detail-text">PDF·HWP·Word 등 10개 포맷을 파싱하고 300dpi 흑백/대비 전처리 OCR + MD5 내용 해시 중복 제거로 노이즈 없는 청크를 생성합니다.</span>
+            </div>
+        </div>
         <div class="fcards">
             <div class="fc c1"><div class="fct">10개 포맷 파서 + OCR</div><ul><li>PDF·Word·PPT·Excel·CSV·MD·TXT·HWP·Jupyter·이미지</li><li>스캔/이미지는 Tesseract OCR(흑백·대비·업스케일 전처리로 인식률↑)</li></ul></div>
             <div class="fc c1"><div class="fct">하이브리드 검색 + 4-Way Eval</div><ul><li>키워드(BM25) + 의미(Dense) + RRF + cross-encoder 재랭킹</li><li>골든 QA 32건 기반 4-Way 정량 벤치마크(Recall/MRR/NDCG/p95) & CI 회귀 게이트</li></ul></div>
@@ -964,6 +1033,41 @@
     <div class="story">
         <div class="story-label">Architecture</div>
         <div class="story-title">기술적 챌린지 · 프로덕션 견고화</div>
+        <div class="arch-box" data-arch="beauty" aria-label="Beauty AI 인터랙티브 아키텍처 플로우">
+            <div class="arch-head">
+                <div class="arch-title" data-i18n="arch.title">Interactive Architecture Flow</div>
+                <span class="arch-hint" data-i18n="arch.hint">노드를 클릭해 엔지니어링 상세 확인</span>
+            </div>
+            <div class="arch-flow" role="group" aria-label="Beauty AI 4단계 파이프라인">
+                <button type="button" class="arch-node active" data-step="0" aria-pressed="true" onclick="selectArchNode('beauty',0)">
+                    <span class="arch-step">01</span>
+                    <span class="arch-name">클라이언트 품질 게이트</span>
+                    <span class="arch-sub">EXIF · Lighting Check</span>
+                </button>
+                <span class="arch-arrow" aria-hidden="true">→</span>
+                <button type="button" class="arch-node" data-step="1" aria-pressed="false" onclick="selectArchNode('beauty',1)">
+                    <span class="arch-step">02</span>
+                    <span class="arch-name">FastAPI 4모델 폴백</span>
+                    <span class="arch-sub">Gemini · 2-Key · Pydantic</span>
+                </button>
+                <span class="arch-arrow" aria-hidden="true">→</span>
+                <button type="button" class="arch-node" data-step="2" aria-pressed="false" onclick="selectArchNode('beauty',2)">
+                    <span class="arch-step">03</span>
+                    <span class="arch-name">베이지안 CTR 재랭커</span>
+                    <span class="arch-sub">Olive Young · Musinsa</span>
+                </button>
+                <span class="arch-arrow" aria-hidden="true">→</span>
+                <button type="button" class="arch-node" data-step="3" aria-pressed="false" onclick="selectArchNode('beauty',3)">
+                    <span class="arch-step">04</span>
+                    <span class="arch-name">Supabase · B2B 위젯</span>
+                    <span class="arch-sub">/admin CTR · $0 Render</span>
+                </button>
+            </div>
+            <div class="arch-detail" role="status" aria-live="polite">
+                <span class="arch-detail-badge">STEP 01</span>
+                <span class="arch-detail-text">브라우저에서 조명·밝기·해상도를 사전 점검하고 서버에서 EXIF 회전 보정 및 Pillow 품질 게이트를 수행해 오진단을 줄입니다.</span>
+            </div>
+        </div>
         <div class="fcards">
             <div class="fc c2"><div class="fct">모델 폴백 + 스키마 검증</div><ul><li>공통 <code>gemini_client</code>로 4모델 폴백 + 2 API 키 로테이션 통합(일 3,000건 설계)</li><li>Pydantic v2 스키마 검증 + 3단계 JSON 자동 복구</li><li>EXIF 회전 보정 + Pillow 이미지 품질/조명 사전 가이드</li></ul></div>
             <div class="fc c2"><div class="fct">$0 인프라 + 관측성·CI</div><ul><li>Render Free(<code>/health</code> 200 + <code>prompt_version</code>) + UptimeRobot + Supabase + Dockerfile</li><li>Supabase 관측성/퍼널 + 관리자 <code>/admin</code> 기간 필터·CSV 내보내기 + 모바일 스티키 CTA 바</li><li>pytest <span class="stat" data-count="114">114</span>건(100% 오프라인 모킹) · ruff · GitHub Actions CI · 보안 핫픽스(XSS/UUID/RateLimiter)</li></ul></div>
@@ -1242,6 +1346,41 @@
             <button class="carousel-btn carousel-prev" aria-label="이전 슬라이드" onclick="slideCarousel('mbti-carousel',-1)">&#8249;</button>
             <button class="carousel-btn carousel-next" aria-label="다음 슬라이드" onclick="slideCarousel('mbti-carousel',1)">&#8250;</button>
             <div class="carousel-thumbs" id="mbti-carousel-thumbs"></div>
+        </div>
+        <div class="arch-box" data-arch="mbti" aria-label="MBTI Persona Chat 인터랙티브 아키텍처 플로우">
+            <div class="arch-head">
+                <div class="arch-title" data-i18n="arch.title">Interactive Architecture Flow</div>
+                <span class="arch-hint" data-i18n="arch.hint">노드를 클릭해 엔지니어링 상세 확인</span>
+            </div>
+            <div class="arch-flow" role="group" aria-label="MBTI Persona Chat 4단계 파이프라인">
+                <button type="button" class="arch-node active" data-step="0" aria-pressed="true" onclick="selectArchNode('mbti',0)">
+                    <span class="arch-step">01</span>
+                    <span class="arch-name">4~7턴 로컬 0-LLM 진단</span>
+                    <span class="arch-sub">4-Axis · 0ms · $0</span>
+                </button>
+                <span class="arch-arrow" aria-hidden="true">→</span>
+                <button type="button" class="arch-node" data-step="1" aria-pressed="false" onclick="selectArchNode('mbti',1)">
+                    <span class="arch-step">02</span>
+                    <span class="arch-name">서버 프롬프트 조립 · 제한</span>
+                    <span class="arch-sub">Vercel Serverless · Safe</span>
+                </button>
+                <span class="arch-arrow" aria-hidden="true">→</span>
+                <button type="button" class="arch-node" data-step="2" aria-pressed="false" onclick="selectArchNode('mbti',2)">
+                    <span class="arch-step">03</span>
+                    <span class="arch-name">3단계 Gemini SSE 스트리밍</span>
+                    <span class="arch-sub">429/503 Fallback · TTFT↓</span>
+                </button>
+                <span class="arch-arrow" aria-hidden="true">→</span>
+                <button type="button" class="arch-node" data-step="3" aria-pressed="false" onclick="selectArchNode('mbti',3)">
+                    <span class="arch-step">04</span>
+                    <span class="arch-name">Canvas PNG · 페어 토크</span>
+                    <span class="arch-sub">Native Canvas · Affinity Lv</span>
+                </button>
+            </div>
+            <div class="arch-detail" role="status" aria-live="polite">
+                <span class="arch-detail-badge">STEP 01</span>
+                <span class="arch-detail-text">4축 양극 스펙트럼(E/I·S/N·T/F·J/P)을 4~7턴 로컬 결정적 엔진으로 즉시 채점해 API 비용·지연 0ms로 진단 결과를 산출합니다.</span>
+            </div>
         </div>
         <div class="fcards">
             <div class="fc c1"><div class="fct">0-LLM 진단 · Canvas 공유 카드</div><ul><li>4축 양극 스펙트럼(E/I · S/N · T/F · J/P) 로컬 순수 로직 채점 — API 비용·지연 0</li><li>4 기질 · 16 페르소나 성향 카드 탐색 및 브라우저 네이티브 Canvas PNG 공유 카드 자동 생성</li><li>반응형 UI · React 19 + TypeScript + Vite 기반 빠른 클라이언트 인터랙션</li></ul></div>
@@ -1664,8 +1803,8 @@
 <footer><div class="container"><a href="javascript:void(0)" onclick="go('about')" style="text-decoration:none;cursor:pointer">이기쁨</a> | <a href="javascript:void(0)" onclick="openContact()" style="text-decoration:none;cursor:pointer">ldsjoy@naver.com</a> | <a href="https://github.com/rena-data" target="_blank" rel="noopener noreferrer">GitHub</a></div><div class="container" style="margin-top:.5rem;font-size:.66rem;opacity:.5">Icons by <a href="https://icons8.com" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Icons8</a></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js" integrity="sha512-jEnuDt6jfecCjthQAJ+ed0MTVA++5ZKmlUcmDGBv2vUI/REn6FuIdixLNnQT+vKusE2hhTk2is3cFvv5wA+Sgg==" crossorigin="anonymous"></script>
-<script src="i18n-details.js?v=20261228j"></script>
-<script src="app.js?v=20261228j"></script>
-<script src="ai-assistant.js?v=20261228i"></script>
+<script src="i18n-details.js?v=20261229a"></script>
+<script src="app.js?v=20261229a"></script>
+<script src="ai-assistant.js?v=20261229a"></script>
 </body>
 </html>
