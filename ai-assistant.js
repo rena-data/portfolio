@@ -1,6 +1,6 @@
 /**
  * Ask Rena AI — Lightweight, zero-dependency, XSS-safe floating RAG assistant.
- * Uses BM25-like token + Korean bigram scoring over Rena's career, skills, and 9 projects (720+ automated tests).
+ * Uses BM25-like token + Korean bigram scoring over Rena's career, skills, and 9 projects (840+ automated tests).
  */
 (function () {
     'use strict';
@@ -14,7 +14,7 @@
             closeAria: '도우미 닫기',
             placeholder: '경력, RAG 경험, 프로젝트, 기술 스택을 물어보세요…',
             send: '전송',
-            welcome: '안녕하세요! 이기쁨(Rena) 포트폴리오 AI 도우미입니다. 경력, 야몬(Yamon) 실무, 9개 AI·자동화 프로젝트(720+ 테스트)와 기술 스택을 근거 기반으로 안내해 드립니다.',
+            welcome: '안녕하세요! 이기쁨(Rena) 포트폴리오 AI 도우미입니다. 경력, 야몬(Yamon) 실무, 9개 AI·자동화 프로젝트(840+ 테스트)와 기술 스택을 근거 기반으로 안내해 드립니다.',
             chips: [
                 '대표 AI 프로젝트 추천',
                 '야몬 실무 성과 요약',
@@ -34,7 +34,7 @@
             closeAria: 'Close assistant',
             placeholder: 'Ask about career, RAG, projects, or tech stack…',
             send: 'Send',
-            welcome: 'Hi! I am the Ask Rena AI portfolio assistant. Ask me about Gippeum (Rena) Lee’s AI Engineering work at Yamon, automation ROI, tech stack, or any of the 9 projects (720+ tests).',
+            welcome: 'Hi! I am the Ask Rena AI portfolio assistant. Ask me about Gippeum (Rena) Lee’s AI Engineering work at Yamon, automation ROI, tech stack, or any of the 9 projects (840+ tests).',
             chips: [
                 'Top AI Projects',
                 'Yamon Impact',
