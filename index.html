@@ -37,7 +37,7 @@
     <meta name="twitter:image" content="https://rena-data.github.io/portfolio/og-image.png">
     <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261228i">
+    <link rel="stylesheet" href="styles.css?v=20261228j">
 </head>
 <body>
 
@@ -1293,6 +1293,18 @@
     <div class="story">
         <div class="story-label">Key Insights</div>
         <div class="story-title">분석 결과 & 인사이트</div>
+        <div class="carousel" id="bp1-carousel">
+            <div class="carousel-track">
+                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/bp1_01.png" alt="연령대별 평균 보험료 SQL 분석"></div><div class="gi-cap"><strong>연령대별 평균 보험료</strong> — SQL GROUP BY·AVG 집계로 20대→60대 연령 증가에 따른 의료 보험료 상승 추이 규명</div></div>
+                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/bp1_02.png" alt="흡연 여부·자녀수·지역별 평균 보험료"></div><div class="gi-cap"><strong>흡연·자녀수·지역별 요금 격차</strong> — 흡연자 평균 $32,050 vs 비흡연자 $8,434(약 3.8배)로 최대 영향 변수 도출</div></div>
+                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/bp1_03.png" alt="변수별 보험료 가중치 산정"></div><div class="gi-cap"><strong>보험료 산정 가중치 모델</strong> — 흡연(35)·연령(20)·BMI(20)·지역(10)·자녀(10)·성별(5) 리스크 가중치 구성</div></div>
+                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/bp1_04.png" alt="흡연·BMI·연령 통합 시각화"></div><div class="gi-cap"><strong>교차 변수 통합 시각화</strong> — 흡연 여부 고정 상태에서 BMI·연령 증가에 따른 보험료 급등 구간 확인</div></div>
+                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/bp1_05.png" alt="타깃 마케팅 방안 및 기대효과"></div><div class="gi-cap"><strong>건강 위험군 마케팅 전략</strong> — 금연 예방 캠페인 및 신규 가입 할인 프로모션 기반 유입 증대 전략 제안</div></div>
+            </div>
+            <button class="carousel-btn carousel-prev" aria-label="이전 슬라이드" onclick="slideCarousel('bp1-carousel',-1)">&#8249;</button>
+            <button class="carousel-btn carousel-next" aria-label="다음 슬라이드" onclick="slideCarousel('bp1-carousel',1)">&#8250;</button>
+            <div class="carousel-thumbs" id="bp1-carousel-thumbs"></div>
+        </div>
         <div class="fcards">
             <div class="fc c1">
                 <div class="fct">주요 발견</div>
@@ -1337,6 +1349,18 @@
     <div class="story">
         <div class="story-label">Key Insights</div>
         <div class="story-title">분석 결과 & 인사이트</div>
+        <div class="carousel" id="bp2-carousel">
+            <div class="carousel-track">
+                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/bp2_01.png" alt="제품군별 일별 배너 CTR·CVR 시계열"></div><div class="gi-cap"><strong>일별 배너 CTR·CVR 시계열</strong> — 5개 제품군 중 Clothes가 클릭률(CTR)·전환율(CVR) 모두 일관된 최상위 기록</div></div>
+                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/bp2_02.png" alt="월별 내부 광고 CTR·CVR 추이"></div><div class="gi-cap"><strong>월별 내부 광고 추이</strong> — 5월 CTR은 16.03%로 상승했으나 CVR이 12.36%로 급락하는 이탈 이상 징후 포착</div></div>
+                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/bp2_03.png" alt="RFM 구매 유저 세그먼트 및 히트맵"></div><div class="gi-cap"><strong>RFM 고객 세그먼트 분석</strong> — Recency 박스플롯·Frequency 히트맵으로 Champions·At Risk·Hibernating 군집 도출</div></div>
+                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/bp2_04.png" alt="내부 vs 외부 배너 광고 수익 비교"></div><div class="gi-cap"><strong>내부 vs 외부 수익 비교</strong> — 내부 CPC 100원(수익 8,300만) vs 외부 CPC 500원(7,400만) → 혼합 시 +3~7% 개선</div></div>
+                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/bp2_05.png" alt="세그먼트 기반 혼합 배너 운영 전략"></div><div class="gi-cap"><strong>최적 혼합 배너 전략</strong> — 코어 유저(5.6%) 내부 유지·비코어 유저 외부 전환으로 최대 8,800만(+7%) 시나리오 도출</div></div>
+            </div>
+            <button class="carousel-btn carousel-prev" aria-label="이전 슬라이드" onclick="slideCarousel('bp2-carousel',-1)">&#8249;</button>
+            <button class="carousel-btn carousel-next" aria-label="다음 슬라이드" onclick="slideCarousel('bp2-carousel',1)">&#8250;</button>
+            <div class="carousel-thumbs" id="bp2-carousel-thumbs"></div>
+        </div>
         <div class="fcards">
             <div class="fc c1">
                 <div class="fct">주요 발견</div>
@@ -1382,6 +1406,18 @@
     <div class="story">
         <div class="story-label">Key Insights</div>
         <div class="story-title">분석 결과 & 인사이트</div>
+        <div class="carousel" id="bp3-carousel">
+            <div class="carousel-track">
+                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/bp3_01.png" alt="EDA 보유 상품 수별 이탈률 패턴"></div><div class="gi-cap"><strong>EDA 핵심 발견</strong> — 보유 상품 수가 많을수록 이탈률이 높아지는 반직관적 패턴 발견 및 피처 설계 반영</div></div>
+                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/bp3_02.png" alt="6개 분류 모델 베이스라인 Recall 비교"></div><div class="gi-cap"><strong>베이스라인 6종 Recall 비교</strong> — Logistic·KNN·GBM·XGB·CatBoost·LightGBM 초기 Recall(0.41~0.58) 벤치마크</div></div>
+                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/bp3_03.png" alt="LightGBM 피처 엔지니어링 및 튜닝 후 Recall 80.3%"></div><div class="gi-cap"><strong>트리 모델 고도화 결과</strong> — 파생변수·SMOTE·Optuna·임계값 최적화로 LightGBM Recall 0.5776 → 0.8031 달성</div></div>
+                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/bp3_04.png" alt="K-means 이탈 예상 고객 4개 군집 페르소나"></div><div class="gi-cap"><strong>이탈 예상 고객 4유형 군집화</strong> — 가입기간·이탈요인 기반 금사빠·변덕쟁이·권태기·속앓이 페르소나 정의</div></div>
+                <div class="carousel-slide"><div class="carousel-slide-frame"><img src="screenshots/bp3_05.png" alt="단계적 이탈률 감소 목표 및 기대효과"></div><div class="gi-cap"><strong>단계적 이탈 방지 목표</strong> — 유형별 맞춤 리텐션 전략 적용 시 단기 18% → 중기 15% → 장기 10% 미만 목표 수립</div></div>
+            </div>
+            <button class="carousel-btn carousel-prev" aria-label="이전 슬라이드" onclick="slideCarousel('bp3-carousel',-1)">&#8249;</button>
+            <button class="carousel-btn carousel-next" aria-label="다음 슬라이드" onclick="slideCarousel('bp3-carousel',1)">&#8250;</button>
+            <div class="carousel-thumbs" id="bp3-carousel-thumbs"></div>
+        </div>
         <div class="fcards">
             <div class="fc c1">
                 <div class="fct">모델 성과</div>
@@ -1628,8 +1664,8 @@
 <footer><div class="container"><a href="javascript:void(0)" onclick="go('about')" style="text-decoration:none;cursor:pointer">이기쁨</a> | <a href="javascript:void(0)" onclick="openContact()" style="text-decoration:none;cursor:pointer">ldsjoy@naver.com</a> | <a href="https://github.com/rena-data" target="_blank" rel="noopener noreferrer">GitHub</a></div><div class="container" style="margin-top:.5rem;font-size:.66rem;opacity:.5">Icons by <a href="https://icons8.com" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Icons8</a></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js" integrity="sha512-jEnuDt6jfecCjthQAJ+ed0MTVA++5ZKmlUcmDGBv2vUI/REn6FuIdixLNnQT+vKusE2hhTk2is3cFvv5wA+Sgg==" crossorigin="anonymous"></script>
-<script src="i18n-details.js?v=20261228i"></script>
-<script src="app.js?v=20261228i"></script>
+<script src="i18n-details.js?v=20261228j"></script>
+<script src="app.js?v=20261228j"></script>
 <script src="ai-assistant.js?v=20261228i"></script>
 </body>
 </html>
