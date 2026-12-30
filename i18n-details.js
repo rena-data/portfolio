@@ -524,20 +524,14 @@
                 '<strong>Production Impact:</strong> Live on Render (<code>/health</code> 200) | $0/mo ops | 114 pytest cases · GitHub Actions CI | 6 magazine-style result pages · Olive Young/Musinsa commerce cards | Supabase observability &amp; <code>/admin</code> CTR/CSV dashboard'
             ],
             captions: [
-                'Landing Page — Photo upload, lighting guide &amp; quick profile input',
-                'Profile &amp; Diagnosis — 4-season match scores with confidence tier',
-                'Color Draping — 4-season comparison, Best/Worst simulation &amp; curated colors',
-                'Facial Feature Analysis — Skin/eye/contrast radar chart with strengths &amp; tips',
-                'Color Palette — 4-tier palette (Base/Main/Accent/Neutral) + Best/Worst swatches',
-                'Styling Guide — Coordinated makeup, hair, fashion &amp; accessory palettes',
-                'Beauty Picks — Tailored lip &amp; eye makeup recommendations with buy links',
-                'Fashion Picks — Matched tops &amp; bottoms with direct store links',
-                'Deep-Dive Report — Undertone reasoning, analysis logic &amp; celebrity matches',
-                'Outfit Matcher — Upload a clothing photo for live AI color compatibility check',
-                'Outfit Match Result — Grade A (88 pts), wearing effect &amp; styling suggestions',
-                'Result Sharing — Report preview + KakaoTalk, Threads, X, Facebook &amp; URL share',
-                'Full Magazine Report — 8-subtype draping, eyeshadow/lip picks &amp; styling',
-                'Admin Observability Dashboard (/admin) — 7/14/30-day filters, AI health, funnel, recommendation CTR &amp; CSV export'
+                '<strong>Editorial Landing</strong> — Photo upload, natural-light guide &amp; skeletal body-type profile (Live UI)',
+                '<strong>6-Part Magazine Result</strong> — 4-season match scores, confidence tier &amp; editorial hero',
+                '<strong>Color Draping</strong> — 4-season comparison, Best/Worst live draping simulation &amp; curated colors',
+                '<strong>4-Tier Color Palette</strong> — Base, Main, Accent &amp; Neutral swatches + Best/Worst guide',
+                '<strong>Beauty &amp; Fashion Commerce</strong> — Bayesian CTR reranking + Olive Young &amp; Musinsa affiliate buy links',
+                '<strong>1-Click 3D Mannequin Virtual Fitting</strong> — Straight/Wave/Natural skeletal guide + live 3D draping &amp; 2-axis score',
+                '<strong>Style Book PDF &amp; Sharing</strong> — Premium 10-section Style Book PDF (₩2,900) &amp; 4-channel story cards',
+                '<strong>B2B Partner Widget SaaS (/b2b)</strong> — 1-line embed customizer, live preview &amp; monthly subscription onboarding'
             ],
             fct: ['AI Analysis', 'Commerce & Actions', 'Model Fallback + Schema Validation', '$0 Infra + Observability · CI'],
             fcItems: [
