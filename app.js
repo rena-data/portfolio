@@ -26,15 +26,18 @@ function initCarousel(id){
 }
 function updateCarousel(id){
     const el=document.getElementById(id);if(!el)return;
+    el.scrollLeft=0;
     el.querySelector('.carousel-track').style.transform='translateX(-'+el._idx*100+'%)';
     var counter=el.querySelector('.carousel-counter');
     if(counter) counter.textContent=(el._idx+1)+' / '+el._total;
+    var thumbsWrap=el.querySelector('[id$="-thumbs"]');
     el.querySelectorAll('.carousel-thumb').forEach((t,i)=>{
         var on=i===el._idx;
         t.classList.toggle('active',on);
         t.setAttribute('aria-current',on?'true':'false');
-        if(on && typeof t.scrollIntoView==='function'){
-            t.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+        if(on && thumbsWrap && thumbsWrap.scrollWidth > thumbsWrap.clientWidth){
+            var targetLeft=t.offsetLeft-(thumbsWrap.clientWidth-t.offsetWidth)/2;
+            thumbsWrap.scrollTo({left:Math.max(0,targetLeft),behavior:'smooth'});
         }
     });
 }
